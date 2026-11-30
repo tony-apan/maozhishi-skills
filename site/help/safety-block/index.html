@@ -77,9 +77,9 @@
     <div class="farrow">↓</div>
     <div class="fbox">第 1 步：界面设成中文<small>设置 → 通用 → 语言</small></div>
     <div class="farrow">↓</div>
-    <div class="fbox">第 2 步：批准官网访问<small>设置 → 权限 → 网站 → skill.maozhishi.com</small></div>
+    <div class="fbox">第 2 步：打开网络协议开关<small>设置 → 权限 → 直接网络协议 → 全部打开</small></div>
     <div class="farrow">↓</div>
-    <div class="fbox">第 3 步：打开网络协议开关<small>设置 → 权限 → 直接网络协议 → 全部打开</small></div>
+    <div class="fbox">第 3 步：让 AI 再读官网，点「允许」<small>网站批准只能这样生成，列表里不能手动加</small></div>
     <div class="farrow">↓</div>
     <div class="fbox">第 4 步：回对话说「再试一下」<small>或者重发一遍安装句</small></div>
     <div class="farrow">↓</div>
@@ -112,22 +112,26 @@
   </div>
 
   <div class="step">
-    <h3><span class="no">2</span>批准官网访问（最关键的一步）</h3>
-    <p>设置左侧选「<strong>权限</strong>」，在「管理权限」里点红框 1 的「<strong>网站</strong>」，把 <strong>skill.maozhishi.com</strong> 设为批准。如果列表里还没有这个站，回到对话让 AI 再读一次这个站，它弹出询问时点允许，就会自动记下来。</p>
+    <h3><span class="no">2</span>打开直接网络协议开关</h3>
+    <p>设置左侧选「<strong>权限</strong>」，在「管理权限」里点红框 2 的「<strong>直接网络协议</strong>」，把里面 8 个开关全部打开（出站 SSH、外发邮件、邮箱访问、数据库连接、文件传输、外部 DNS 查询、其他 TCP 连接、其他 UDP 流量）。这是这次实测有效的组合。</p>
     <figure>
       <img src="s3-permissions.png" alt="权限页：红框1是网站，红框2是直接网络协议">
-      <figcaption>红框 1「网站」先批准官网；红框 2「直接网络协议」是下一步</figcaption>
+      <figcaption>本步用红框 2「直接网络协议」；红框 1「网站」是下一步要看的地方</figcaption>
     </figure>
-  </div>
-
-  <div class="step">
-    <h3><span class="no">3</span>打开直接网络协议开关</h3>
-    <p>点红框 2 的「<strong>直接网络协议</strong>」，把里面 8 个开关全部打开（出站 SSH、外发邮件、邮箱访问、数据库连接、文件传输、外部 DNS 查询、其他 TCP 连接、其他 UDP 流量）。这是这次实测有效的组合；你也可以先只做第 2 步回去试一次，不行再回到这一步全开。</p>
     <figure>
       <img src="s4-protocols.png" alt="直接网络协议页，8 个开关全部打开">
       <figcaption>8 个开关全开成蓝色即可</figcaption>
     </figure>
     <p>放心：打开<strong>不是</strong>无条件放行。页面下方原文写明——「开」是让 AI 在每次连接时先征求你的批准，「关」才是直接阻止。以后遇到不认识的连接请求，你不点批准，它就连不上。装好之后，确认用不到的开关可以再关回去；个别技能后续联网时若被拦，再按它的提示打开即可。</p>
+  </div>
+
+  <div class="step">
+    <h3><span class="no">3</span>回对话让 AI 再读官网，弹出询问时点「允许」</h3>
+    <p>注意：权限页里的「<strong>网站</strong>」列表<strong>不能手动添加</strong>——它只能查看和管理已经允许过的网站（见下图）。skill.maozhishi.com 的批准只有一个生成办法：回到对话，让 AI 再读一次这个站，它弹出询问时你点「<strong>允许</strong>」，批准就会自动记进这个列表。</p>
+    <figure>
+      <img src="s5-allowed-sites.png" alt="你已允许的网站列表，只能查看不能手动添加">
+      <figcaption>「你已允许的网站」列表：只能看、不能加，批准是点出来的</figcaption>
+    </figure>
   </div>
 
   <div class="step">
