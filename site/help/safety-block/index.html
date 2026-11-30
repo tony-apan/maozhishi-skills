@@ -29,13 +29,19 @@
   h2 { font-size:21px; margin:38px 0 12px; }
   p { margin:10px 0; font-size:15.5px; }
   blockquote { margin:10px 0; padding:10px 16px; background:#fff7ed; border-left:4px solid #f59e0b; border-radius:6px; color:#7c2d12; font-size:14.5px; }
-  .flow { margin:22px 0 6px; display:flex; flex-direction:column; align-items:center; gap:0; }
-  .fbox { background:#fff; border:2px solid var(--ink); border-radius:12px; padding:10px 18px; font-weight:700; font-size:15.5px; text-align:center; max-width:520px; width:100%; box-shadow:4px 4px 0 rgba(12,31,48,.12); }
-  .fbox small { display:block; font-weight:400; color:var(--ink2); font-size:13.5px; }
-  .fbox.start { background:#fef2f2; border-color:var(--red); }
-  .fbox.done { background:#f0fdf4; border-color:var(--green); }
-  .fbox.branch { background:#fff7ed; border-color:var(--org); }
-  .farrow { font-size:20px; color:var(--mut); line-height:1.2; padding:2px 0; }
+  .flow { margin:26px auto 10px; max-width:560px; }
+  .fstart { color:var(--red); font-weight:700; font-size:15.5px; margin-bottom:14px; }
+  .fstart small { color:var(--ink2); font-weight:400; }
+  .fstep { display:flex; gap:14px; }
+  .fstep .rail { display:flex; flex-direction:column; align-items:center; }
+  .fstep .dot { width:26px; height:26px; border-radius:50%; background:var(--blue); color:#fff; font-size:13.5px; font-weight:700; line-height:26px; text-align:center; flex:none; }
+  .fstep .dot.done { background:var(--green); }
+  .fstep .line { width:2px; background:var(--line); flex:1; min-height:14px; }
+  .fstep .txt { padding-bottom:16px; font-size:15px; }
+  .fstep .txt b { font-size:15.5px; }
+  .fstep .txt span { color:var(--ink2); }
+  .fend { color:var(--ink2); font-size:14.5px; margin-top:2px; }
+  .fend a { color:var(--org); font-weight:700; }
   .step { background:#fff; border:1px solid var(--line); border-radius:14px; padding:18px 20px 12px; margin:18px 0; }
   .step h3 { font-size:17px; margin-bottom:6px; }
   .step h3 .no { display:inline-block; background:var(--blue); color:#fff; border-radius:50%; width:26px; height:26px; line-height:26px; text-align:center; font-size:14px; margin-right:8px; vertical-align:2px; }
@@ -73,19 +79,14 @@
   </div>
 
   <div class="flow" aria-label="处理流程图">
-    <div class="fbox start">AI 说：安全检查没过，装不了<small>先别急着把文件到处发</small></div>
-    <div class="farrow">↓</div>
-    <div class="fbox">第 1 步：界面设成中文<small>设置 → 通用 → 语言</small></div>
-    <div class="farrow">↓</div>
-    <div class="fbox">第 2 步：打开网络协议开关<small>设置 → 权限 → 直接网络协议 → 全部打开</small></div>
-    <div class="farrow">↓</div>
-    <div class="fbox">第 3 步：让 AI 再读官网，点「允许」<small>网站批准只能这样生成，列表里不能手动加</small></div>
-    <div class="farrow">↓</div>
-    <div class="fbox">第 4 步：回对话说「再试一下」<small>或者重发一遍安装句</small></div>
-    <div class="farrow">↓</div>
-    <div class="fbox done">第 5 步：看它报出三个技能的名字和版本<small>报得出来，就是装好了</small></div>
-    <div class="farrow">↓ 还不行？</div>
-    <div class="fbox branch">兜底：把技能文件直接发到对话里，或找客服<small>见文末第三节</small></div>
+    <p class="fstart">AI 说：安全检查没过，装不了 <small>——先别急着把文件到处发</small></p>
+    <div class="fstep"><div class="rail"><div class="dot">1</div><div class="line"></div></div><p class="txt"><b>界面设成中文</b><br><span>设置 → 通用 → 语言</span></p></div>
+    <div class="fstep"><div class="rail"><div class="dot">2</div><div class="line"></div></div><p class="txt"><b>打开网络协议开关</b><br><span>设置 → 权限 → 直接网络协议 → 全部打开</span></p></div>
+    <div class="fstep"><div class="rail"><div class="dot">3</div><div class="line"></div></div><p class="txt"><b>让 AI 再读官网，点「允许」</b><br><span>网站批准只能这样生成，列表里不能手动加</span></p></div>
+    <div class="fstep"><div class="rail"><div class="dot">4</div><div class="line"></div></div><p class="txt"><b>回对话说「再试一下」</b><br><span>或者重发一遍安装句</span></p></div>
+    <div class="fstep"><div class="rail"><div class="dot done">5</div></div><p class="txt"><b>看它报出三个技能的名字和版本</b><br><span>报得出来，就是装好了</span></p></div>
+    <p class="fend">还不行？把技能文件直接发到对话里，或找客服 —— <a href="#fallback">见第三节</a></p>
+  </div>
   </div>
 
   <h2>一、你会看到什么</h2>
@@ -152,7 +153,7 @@
     <p>只说「装好了」却报不出这几项的，让它把核对结果说清楚再继续。装好后它还会读每个技能的《开工卡》、跟你当面确认一遍，这一步走完才算真装好。</p>
   </div>
 
-  <h2>三、还是不行怎么办</h2>
+  <h2 id="fallback">三、还是不行怎么办</h2>
   <ol>
     <li><strong>把文件直接发到对话里</strong>：这是 AI 自己给的兜底办法——把从官网下载的三个技能包（SKILL.md 或压缩包）直接拖进对话，它读到文件就能按说明装。注意只发官网下载的包，别发来路不明的文件。装不上时的完整救援办法见 <a href="/laifaxin/rescue/index.html">《技能装不上时的救援指南》</a>。</li>
     <li><strong>找客服</strong>：邮箱 <a href="mailto:help@zhijixinxi.com">help@zhijixinxi.com</a>，电话 17091913071。把 AI 拒绝的原话截图一起发过去，处理最快。</li>
