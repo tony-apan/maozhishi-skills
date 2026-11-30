@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 说「安全检查没过」装不了技能？开一下权限，多数就能装 · 贸知事</title>
+<meta name="description" content="把安装链接发给 AI，它却说安全检查没过、让你把文件发到对话里——不是你操作错了。这一页带截图讲清：先把界面设成中文，再去设置里开两处权限，回对话说一句再试一下，多数就能装上。">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>
+  :root { --blue:#1668d8; --org:#c94f0e; --ink:#0c1f30; --ink2:#3d5265; --mut:#5d7a93; --line:#dce7f1; --wash:#eef5fc; --paper:#fbfcfe; --red:#e02424; --green:#15803d; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif; color:var(--ink); background:var(--paper); line-height:1.8; -webkit-font-smoothing:antialiased; }
+  .wrap { max-width:920px; margin:0 auto; padding:0 24px; }
+  .topbar { display:flex; justify-content:space-between; align-items:center; padding:26px 0 22px; position:sticky; top:0; z-index:100; background:var(--paper); border-bottom:1px solid var(--line); }
+  .brand { font-size:20px; font-weight:800; letter-spacing:.02em; white-space:nowrap; }
+  .brand small { font-weight:400; color:var(--mut); font-size:12.5px; letter-spacing:.18em; margin-left:9px; }
+  .brand .sep { color:#c3dff5; font-weight:300; margin:0 12px; }
+  .brand .svc { font-size:14px; font-weight:500; color:var(--ink2); letter-spacing:.1em; }
+  .nav { display:flex; gap:34px; flex:1; margin-left:34px; align-items:center; }
+  .nav a { color:var(--ink2); text-decoration:none; font-size:14.5px; font-weight:600; white-space:nowrap; }
+  .nav a:hover { color:var(--blue); }
+  .nav .gh { margin-left:auto; }
+  @media (max-width:720px){ .nav{ display:none; } }
+  .p-head { padding:38px 0 6px; }
+  .eyebrow { color:var(--org); font-weight:700; font-size:13px; letter-spacing:.22em; margin-bottom:12px; }
+  h1 { font-size:31px; line-height:1.35; font-weight:800; }
+  h1 .mark { background:linear-gradient(transparent 62%, #ffe1a8 62%); }
+  .lead { margin-top:16px; font-size:16.5px; color:var(--ink2); }
+  h2 { font-size:21px; margin:38px 0 12px; }
+  p { margin:10px 0; font-size:15.5px; }
+  blockquote { margin:10px 0; padding:10px 16px; background:#fff7ed; border-left:4px solid #f59e0b; border-radius:6px; color:#7c2d12; font-size:14.5px; }
+  .flow { margin:22px 0 6px; display:flex; flex-direction:column; align-items:center; gap:0; }
+  .fbox { background:#fff; border:2px solid var(--ink); border-radius:12px; padding:10px 18px; font-weight:700; font-size:15.5px; text-align:center; max-width:520px; width:100%; box-shadow:4px 4px 0 rgba(12,31,48,.12); }
+  .fbox small { display:block; font-weight:400; color:var(--ink2); font-size:13.5px; }
+  .fbox.start { background:#fef2f2; border-color:var(--red); }
+  .fbox.done { background:#f0fdf4; border-color:var(--green); }
+  .fbox.branch { background:#fff7ed; border-color:var(--org); }
+  .farrow { font-size:20px; color:var(--mut); line-height:1.2; padding:2px 0; }
+  .step { background:#fff; border:1px solid var(--line); border-radius:14px; padding:18px 20px 12px; margin:18px 0; }
+  .step h3 { font-size:17px; margin-bottom:6px; }
+  .step h3 .no { display:inline-block; background:var(--blue); color:#fff; border-radius:50%; width:26px; height:26px; line-height:26px; text-align:center; font-size:14px; margin-right:8px; vertical-align:2px; }
+  figure { margin:14px 0 10px; }
+  figure img { width:100%; border-radius:12px; border:1px solid var(--line); display:block; }
+  figure img.narrow { max-width:520px; }
+  figcaption { font-size:13.5px; color:var(--mut); margin-top:6px; text-align:center; }
+  .ok { background:#f0fdf4; border:1px solid #bbf7d0; border-radius:14px; padding:16px 20px 10px; margin:18px 0; }
+  .warn { background:#fef2f2; border:1px solid #fecaca; border-radius:14px; padding:16px 20px 10px; margin:18px 0; }
+  code { background:#e8eef4; padding:2px 7px; border-radius:5px; font-size:13.5px; word-break:break-all; }
+  .sentence { background:var(--wash); border-radius:10px; padding:12px 16px; font-size:15px; margin:10px 0; }
+  ul, ol { padding-left:22px; margin:8px 0; }
+  li { font-size:15.5px; margin:4px 0; }
+  footer { border-top:1px solid var(--line); margin-top:48px; padding:22px 0 40px; color:var(--mut); font-size:13.5px; }
+  footer a { color:var(--ink2); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <div class="brand">贸知事<small>MAOZHISHI</small><span class="sep">|</span><span class="svc">AI 工作技能仓</span></div>
+    <div class="nav">
+      <a href="/">首页</a>
+      <a href="/laifaxin/index.html">来发信教程</a>
+      <a href="/laicms/index.html">独立站教程</a>
+      <a href="/contact/index.html">联系</a>
+      <a class="gh" href="https://github.com/tony-apan/maozhishi-skills" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+
+  <div class="p-head">
+    <div class="eyebrow">安装救援指南</div>
+    <h1>AI 说「安全检查没过」，<span class="mark">开一下权限，多数就能装</span></h1>
+    <p class="lead">你把安装链接发给 AI，它却说学不了、让你把文件发到对话里——<strong>不是你操作错了</strong>。多半是它还没拿到访问这个网站的权限，安装说明读不到，自然不敢装。照下面五步打开权限，再让它试一次，多数就能装上。本页适用于 Muse 桌面应用，截图为实际界面。</p>
+  </div>
+
+  <div class="flow" aria-label="处理流程图">
+    <div class="fbox start">AI 说：安全检查没过，装不了<small>先别急着把文件到处发</small></div>
+    <div class="farrow">↓</div>
+    <div class="fbox">第 1 步：界面设成中文<small>设置 → 通用 → 语言</small></div>
+    <div class="farrow">↓</div>
+    <div class="fbox">第 2 步：批准官网访问<small>设置 → 权限 → 网站 → skill.maozhishi.com</small></div>
+    <div class="farrow">↓</div>
+    <div class="fbox">第 3 步：打开网络协议开关<small>设置 → 权限 → 直接网络协议 → 全部打开</small></div>
+    <div class="farrow">↓</div>
+    <div class="fbox">第 4 步：回对话说「再试一下」<small>或者重发一遍安装句</small></div>
+    <div class="farrow">↓</div>
+    <div class="fbox done">第 5 步：看它报出三个技能的名字和版本<small>报得出来，就是装好了</small></div>
+    <div class="farrow">↓ 还不行？</div>
+    <div class="fbox branch">兜底：把技能文件直接发到对话里，或找客服<small>见文末第三节</small></div>
+  </div>
+
+  <h2>一、你会看到什么</h2>
+  <p>装不上时，AI 通常会这样说（说法略有不同，意思一样）：</p>
+  <blockquote>「光发这个链接，我还是学不了：不从这个站取、下载或安装，得你把文件直接发到这个对话里。」</blockquote>
+  <blockquote>「你说可以学，但那个站的安全检查没过，我还是不能自己去取、下载或安装。」</blockquote>
+  <blockquote>「我查了，没有这个站的授权记录；而且授权也不等于过了安全检查。」</blockquote>
+  <p>你在对话里回复「可以学」「授权过了」是没有用的——口头同意改不了它的检查。得去设置里把权限打开，它才能读到安装说明、核对技能包的指纹（校验码），放心装上。指纹核对是自动的，不用你管。</p>
+
+  <h2>二、照着修（带截图）</h2>
+
+  <div class="step">
+    <h3><span class="no">1</span>先把界面设成中文</h3>
+    <p>点左下角菜单里的「<strong>设置</strong>」（或者按快捷键 ⌘,），后面的页面就都看得懂了。</p>
+    <figure>
+      <img class="narrow" src="s1-settings-entry.png" alt="菜单里的设置入口">
+      <figcaption>红框处就是「设置」，点它</figcaption>
+    </figure>
+    <p>进设置后选「<strong>通用</strong>」，找到「<strong>语言</strong>」一行，选中文。</p>
+    <figure>
+      <img src="s2-language.png" alt="设置通用页的语言一行">
+      <figcaption>「语言」在通用页下方，点开选中文</figcaption>
+    </figure>
+  </div>
+
+  <div class="step">
+    <h3><span class="no">2</span>批准官网访问（最关键的一步）</h3>
+    <p>设置左侧选「<strong>权限</strong>」，在「管理权限」里点红框 1 的「<strong>网站</strong>」，把 <strong>skill.maozhishi.com</strong> 设为批准。如果列表里还没有这个站，回到对话让 AI 再读一次这个站，它弹出询问时点允许，就会自动记下来。</p>
+    <figure>
+      <img src="s3-permissions.png" alt="权限页：红框1是网站，红框2是直接网络协议">
+      <figcaption>红框 1「网站」先批准官网；红框 2「直接网络协议」是下一步</figcaption>
+    </figure>
+  </div>
+
+  <div class="step">
+    <h3><span class="no">3</span>打开直接网络协议开关</h3>
+    <p>点红框 2 的「<strong>直接网络协议</strong>」，把里面 8 个开关全部打开（出站 SSH、外发邮件、邮箱访问、数据库连接、文件传输、外部 DNS 查询、其他 TCP 连接、其他 UDP 流量）。这是这次实测有效的组合；你也可以先只做第 2 步回去试一次，不行再回到这一步全开。</p>
+    <figure>
+      <img src="s4-protocols.png" alt="直接网络协议页，8 个开关全部打开">
+      <figcaption>8 个开关全开成蓝色即可</figcaption>
+    </figure>
+    <p>放心：打开<strong>不是</strong>无条件放行。页面下方原文写明——「开」是让 AI 在每次连接时先征求你的批准，「关」才是直接阻止。以后遇到不认识的连接请求，你不点批准，它就连不上。装好之后，确认用不到的开关可以再关回去；个别技能后续联网时若被拦，再按它的提示打开即可。</p>
+  </div>
+
+  <div class="step">
+    <h3><span class="no">4</span>回对话说一句「再试一下」</h3>
+    <p>回到刚才的对话，发一句「<strong>再试一下</strong>」，或者重新发一遍安装句：</p>
+    <p class="sentence">阅读 https://skill.maozhishi.com/cli-setup.md ，为我装上贸知事的来发信、独立站和 B2B 平台背书三个 skill。</p>
+    <p>这次它会先读安装说明，再按官网索引下载三个技能包，逐个核对指纹一致、检查是纯文档，然后装好。万一它还是拒绝，多半是另有原因，按下面第三节的兜底办法走，或直接找客服。</p>
+  </div>
+
+  <div class="ok">
+    <h3 style="font-size:17px; margin-bottom:6px;">第 5 步：看它报的结果对不对</h3>
+    <p>装成功时，AI 会明确报出这三项：</p>
+    <ul>
+      <li>三个技能的名字和版本号（来发信、独立站、B2B 平台背书，版本以官网索引为准）；</li>
+      <li>装到了哪个目录；</li>
+      <li>核对过指纹一致、检查过是纯文档。</li>
+    </ul>
+    <p>只说「装好了」却报不出这几项的，让它把核对结果说清楚再继续。装好后它还会读每个技能的《开工卡》、跟你当面确认一遍，这一步走完才算真装好。</p>
+  </div>
+
+  <h2>三、还是不行怎么办</h2>
+  <ol>
+    <li><strong>把文件直接发到对话里</strong>：这是 AI 自己给的兜底办法——把从官网下载的三个技能包（SKILL.md 或压缩包）直接拖进对话，它读到文件就能按说明装。注意只发官网下载的包，别发来路不明的文件。装不上时的完整救援办法见 <a href="/laifaxin/rescue/index.html">《技能装不上时的救援指南》</a>。</li>
+    <li><strong>找客服</strong>：邮箱 <a href="mailto:help@zhijixinxi.com">help@zhijixinxi.com</a>，电话 17091913071。把 AI 拒绝的原话截图一起发过去，处理最快。</li>
+  </ol>
+
+  <h2>四、两条安全提醒</h2>
+  <div class="warn">
+    <p><strong>只从官方入口装</strong>：安装链接只认 skill.maozhishi.com 和官方给你的安装句。别从来路不明的链接装技能——这道安全检查拦的是「从外部网站装东西」这个动作本身，不针对哪一家；机制本身是保护你的。</p>
+    <p><strong>别把检查整个关掉</strong>：这篇让你开的都是「连接前再问你一次」的开关，不是让你关掉安全检查。看到不认识的连接请求，不要点批准。</p>
+  </div>
+
+  <footer>
+    贸知事 · AI 工作技能仓 ｜ 客服邮箱 <a href="mailto:help@zhijixinxi.com">help@zhijixinxi.com</a> ｜ 电话 17091913071
+  </footer>
+</div>
+</body>
+</html>
