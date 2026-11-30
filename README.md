@@ -1,6 +1,6 @@
 # 贸知事 AI 工作技能仓（maozhishi-skills）
 
-[![技能仓 v1.6.9](https://img.shields.io/badge/%E6%8A%80%E8%83%BD%E4%BB%93-v1.6.9-orange?style=flat-square)](VERSION) [![建站技能 v3.2.52](https://img.shields.io/badge/%E5%BB%BA%E7%AB%99%E6%8A%80%E8%83%BD-v3.2.52-green?style=flat-square)](laicms-site-builder/SKILL.md) [![来发信 v1.6.8](https://img.shields.io/badge/%E6%9D%A5%E5%8F%91%E4%BF%A1-v1.6.8-blue?style=flat-square)](laifaxin-leadgen/SKILL.md) [![B2B 背书 v1.2.1](https://img.shields.io/badge/B2B%20%E8%83%8C%E4%B9%A6-v1.2.1-purple?style=flat-square)](b2b-platforms/SKILL.md)
+[![技能仓 v1.6.10](https://img.shields.io/badge/%E6%8A%80%E8%83%BD%E4%BB%93-v1.6.10-orange?style=flat-square)](VERSION) [![建站技能 v3.2.52](https://img.shields.io/badge/%E5%BB%BA%E7%AB%99%E6%8A%80%E8%83%BD-v3.2.52-green?style=flat-square)](laicms-site-builder/SKILL.md) [![来发信 v1.6.8](https://img.shields.io/badge/%E6%9D%A5%E5%8F%91%E4%BF%A1-v1.6.8-blue?style=flat-square)](laifaxin-leadgen/SKILL.md) [![B2B 背书 v1.2.2](https://img.shields.io/badge/B2B%20%E8%83%8C%E4%B9%A6-v1.2.2-purple?style=flat-square)](b2b-platforms/SKILL.md)
 
 公众号「贸知事」出品的**外贸获客技能仓**。所谓「技能」，就是**写给 AI 的一份干活说明书**：你把资料交给 AI，它照着说明书把活干完——建站、找客户、写开发信、跟进，都在这里。
 
@@ -47,7 +47,7 @@
 
 ### 3️⃣ [B2B 平台背书 · 免费平台铺档案](b2b-platforms/SKILL.md)
 
-**给公司做背书**：客户收到开发信，会先搜你公司。技能带你把公司注册到 **55 家免费 B2B 平台**，公司档案和产品处处一致——查得到、对得上，就是实力的象征。密码你自己设，资料只填真的
+**给公司做背书**：客户收到开发信，会先搜你公司。技能带你把公司注册到 **56 家免费 B2B 平台**，公司档案和产品处处一致——查得到、对得上，就是实力的象征。密码你自己设，资料只填真的
 
 ### 4️⃣ 社媒运营 ![测试中](https://img.shields.io/badge/%E6%B5%8B%E8%AF%95%E4%B8%AD-orange?style=flat-square)
 

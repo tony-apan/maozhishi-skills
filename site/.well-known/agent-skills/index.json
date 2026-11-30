@@ -4,23 +4,23 @@
   {
    "name": "laicms-site-builder",
    "description": "什么时候用我——用户要新建或维护 LaiCMS 独立站、传产品、写文章、美化页面、看数据或开每日更新时用我；双通道执行：环境支持时走接口回放（见发文规范增补第六条），否则走登录网页操作。",
-   "digest": "sha256:55abdcb42501b50a7fec95bd7b01a79fc16739716f5ae622af62f9a9d573302c",
+   "digest": "sha256:b69ed35698a1550afefe1e367e6e729cecba5b71ac0a6f1526351016bba0151a",
    "type": "archive",
    "url": "https://skill.maozhishi.com/.well-known/agent-skills/laicms-site-builder-v3.2.52.zip"
   },
   {
    "name": "laifaxin-leadgen",
    "description": "什么时候用我——用户要做外贸获客时用我：找客户、存联系人、AI 评分、自有邮箱精发与来发信优质通道群发跟进，全程一张台账，严守发送安全闸；平台操作首选来发信官方 Agent 接口通道、网页操作兜底。",
-   "digest": "sha256:9ef21f667fea6d608814f4ebf0e97dd7c50651fc4122dd42e066d290b702385d",
+   "digest": "sha256:4c9c5cd017f4a9775a2b4f17c1df0ef6f754139fdcbf056d5dcf490e7cbd0cb1",
    "type": "archive",
    "url": "https://skill.maozhishi.com/.well-known/agent-skills/laifaxin-leadgen-v1.6.8.zip"
   },
   {
    "name": "b2b-platforms",
    "description": "什么时候用我——用户想把公司注册到免费 B2B 平台上做背书、铺公司档案和产品时用我；我负责讲清为什么铺、按清单逐家指引注册、把各平台的公司信息保持一致；密码、手机验证码、证件上传由用户本人完成。",
-   "digest": "sha256:528733fb31c5ed31ca00e327581b0fbddbbe22e74fef89f41d58f811060791f9",
+   "digest": "sha256:4834b55530c4b6d75464592156a8c1c51c19a52615714019f42094ab04fdb85e",
    "type": "archive",
-   "url": "https://skill.maozhishi.com/.well-known/agent-skills/b2b-platforms-v1.2.1.zip"
+   "url": "https://skill.maozhishi.com/.well-known/agent-skills/b2b-platforms-v1.2.2.zip"
   }
  ]
 }

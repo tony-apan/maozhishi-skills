@@ -1,6 +1,17 @@
 {
- "latest": "1.6.9",
+ "latest": "1.6.10",
  "releases": [
+  {
+   "version": "1.6.10",
+   "date": "2026-11-30",
+   "skills": {
+    "laifaxin-leadgen": "1.6.8",
+    "laicms-site-builder": "3.2.52",
+    "b2b-platforms": "1.2.2"
+   },
+   "summary": "B2B 清单新增 SupplierGo 共 56 家，发版 SOP 补基底对账与部署生效处置",
+   "renames": []
+  },
   {
    "version": "1.6.9",
    "date": "2026-11-30",
