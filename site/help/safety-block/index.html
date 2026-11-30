@@ -69,6 +69,63 @@
   li { font-size:15.5px; margin:4px 0; }
   footer { border-top:1px solid var(--line); margin-top:48px; padding:22px 0 40px; color:var(--mut); font-size:13.5px; }
   footer a { color:var(--ink2); }
+      .outline { box-sizing:border-box; background:var(--wash); border-radius:12px; padding:16px 18px; margin:0 0 10px; }
+  .ol-head { display:flex; align-items:center; gap:10px; }
+  .ol-title { font-weight:700; font-size:15px; letter-spacing:.04em; color:var(--ink2); }
+  .ol-toggle { display:none; background:none; border:0; padding:0; font:inherit; cursor:pointer; color:var(--blue); font-size:13px; }
+  .ol-btn-label { font-weight:700; font-size:15px; letter-spacing:.04em; color:var(--ink2); }
+  .ol-nav a { display:block; padding:5px 0; color:var(--ink2); text-decoration:none; font-size:14.5px; line-height:1.5; }
+  .ol-nav a:hover { color:var(--blue); }
+  article h2 { scroll-margin-top:120px; }
+  @media (min-width:1356px) {
+    .outline { position:fixed; top:96px; left:max(12px, calc(50% - 666px)); width:190px; z-index:20; margin:0; max-height:calc(100vh - 120px); overflow:auto; }
+  }
+  @media (min-width:1081px) {
+    .ol-nav { display:block; margin-top:8px; }
+    .outline.is-ready.collapsed .ol-nav { display:none; }
+    .outline.is-ready .ol-toggle { display:inline-block; margin-left:auto; border:1px solid var(--line); border-radius:999px; padding:2px 10px; background:var(--paper); }
+    .ol-btn-label { display:none; }
+  }
+  @media (max-width:1080px) {
+    .outline.is-ready .ol-title { display:none; }
+    .outline.is-ready .ol-toggle { display:flex; flex:1; justify-content:space-between; align-items:center; min-height:44px; }
+    .outline.is-ready .ol-nav { display:none; }
+    .outline.is-ready.open .ol-nav { display:block; margin:6px 0 4px; }
+    .ol-nav a { padding:13px 0; }
+  }
+</style>
+<style id="nav2">
+  .drop { width:min(332px, calc(100vw - 32px)); max-height:min(72vh, 660px); overflow-y:auto; }
+  .drop .g { display:block; font-size:12px; font-weight:700; letter-spacing:.1em; color:var(--mut, #5d7a93); padding:10px 12px 0; }
+  .drop .dsep { display:block; height:1px; background:var(--line, #dce7f1); margin:6px 6px; }
+  .nav .caret { font-size:11px; margin-left:3px; }
+  .nav-cta { margin-left:14px; background:var(--blue, #1668d8); color:#fff !important; border-radius:999px; padding:9px 18px !important; font-weight:700; background-image:none !important; box-shadow:0 8px 18px -8px rgba(22,104,216,.55); }
+  .nav-cta:hover { color:#fff !important; filter:brightness(1.08); }
+  @media (max-width:720px){
+    .topbar { flex-wrap:wrap; row-gap:10px; }
+    .brand { order:0; }
+    .nav { order:1; flex:none; width:100%; margin-left:0; flex-wrap:wrap; row-gap:8px; position:relative; }
+    .nav .gh { margin-left:0; }
+    .nav-cta { margin-left:auto; }
+    .has-drop { position:static; }
+    .drop { left:0; right:0; width:auto; max-width:none; }
+  }
+</style>
+<style id="help2">
+  .flow { max-width:none; display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  .flow .fstart, .flow .fend { grid-column:1 / -1; }
+  .flow .fend { margin-top:0; }
+  a.fstep { background:#fff; border:1px solid var(--line); border-radius:12px; padding:12px 14px; text-decoration:none; color:inherit; }
+  a.fstep:hover { border-color:var(--blue); }
+  a.fstep .line { display:none; }
+  a.fstep .txt { padding-bottom:0; }
+  h2 { scroll-margin-top:110px; }
+  .next-box { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:34px 0 0; }
+  .nb-card { background:#fff; border:1px solid var(--line); border-radius:14px; padding:16px 18px; }
+  .nb-card b { font-size:16px; }
+  .nb-card p { font-size:14.5px; color:var(--ink2); margin:6px 0 12px; }
+  .nb-btn { display:inline-block; background:var(--blue); color:#fff; text-decoration:none; font-weight:700; font-size:14.5px; border-radius:999px; padding:9px 20px; }
+  @media (max-width:720px){ .flow, .next-box { grid-template-columns:1fr; } }
 </style>
 </head>
 <body>
@@ -77,14 +134,27 @@
     <div class="brand">贸知事<small>MAOZHISHI</small><span class="sep">|</span><span class="svc">AI 工作技能仓</span></div>
     <div class="nav">
       <a href="/">首页</a>
-      <span class="has-drop"><a href="/#tutorials" aria-expanded="false">教程</a><span class="drop">
-        <a href="/muse/index.html"><span class="t">先认识 Muse</span><span class="d">注册、开通、装上技能</span></a><a href="/help/safety-block/index.html"><span class="t">开权限自修</span><span class="d">安全检查没过时</span></a>
-        <a href="/laifaxin/index.html"><span class="t">来发信技能使用教程</span><span class="d">开发信获客，全程一篇</span></a><a href="/laifaxin/authorization/index.html"><span class="t">来发信授权说明</span><span class="d">五步连上账号，配真实截图</span></a>
-        <a href="/laicms/index.html"><span class="t">独立站技能使用教程</span><span class="d">建站全程，带真实截图</span></a>
+      <span class="has-drop"><a href="/#skills" aria-expanded="false">工作技能<span class="caret" aria-hidden="true">▾</span></a><span class="drop">
+        <a href="/laifaxin/index.html"><span class="t">找客户发开发信</span><span class="d">主动获客 · 来发信，自动找买家、写开发信</span></a>
+        <a href="/laicms/index.html"><span class="t">建外贸官网与推广</span><span class="d">独立站建站 · SEO 与 AI 搜索优化</span></a>
+        <a href="/b2b/index.html"><span class="t">免费 B2B 平台背书</span><span class="d">几十家免费平台批量入驻，客户更信任</span></a>
+        <span class="dsep"></span>
+        <a href="/#skills"><span class="t">查看全部工作技能 →</span></a>
       </span></span>
-      <a href="/#skills">技能</a>
-      <a href="/contact/index.html">联系</a>
+      <span class="has-drop"><a href="/#tutorials" aria-expanded="false">使用教程<span class="caret" aria-hidden="true">▾</span></a><span class="drop">
+        <span class="g">第一步 · 新手必看</span>
+        <a href="/muse/index.html"><span class="t">先认识你的 AI 助手</span><span class="d">Muse 是什么、怎么注册开通</span></a>
+        <a href="/doc/skill-setup.md"><span class="t">怎么给助手装上技能包</span><span class="d">一句话装上三个技能</span></a>
+        <span class="g">第二步 · 各技能怎么用</span>
+        <a href="/laifaxin/index.html"><span class="t">找客户发开发信 · 使用教程</span><span class="d">开发信获客，全程一篇</span></a>
+        <a href="/laicms/index.html"><span class="t">建外贸官网与推广 · 使用教程</span><span class="d">建站全程，带真实截图</span></a>
+        <a href="/b2b/index.html"><span class="t">免费 B2B 平台背书 · 使用教程</span><span class="d">平台清单与注册指引</span></a>
+        <span class="g">遇到问题 · 排障自查</span>
+        <a href="/help/safety-block/index.html"><span class="t">装技能被安全拦截怎么办</span><span class="d">开权限自修 · 4 步自己解决</span></a>
+      </span></span>
+      <a href="/contact/index.html">联系客服</a>
       <a class="gh" href="https://github.com/tony-apan/maozhishi-skills" target="_blank" rel="noopener" aria-label="GitHub 仓库"><svg viewBox="0 0 16 16" width="19" height="19" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg><span>GitHub</span></a>
+      <a class="nav-cta" href="/muse/index.html">新手从这里开始</a>
     </div>
   </div>
 
@@ -96,22 +166,33 @@
 
   <div class="flow" aria-label="处理流程图">
     <p class="fstart">AI 说：安全检查没过，装不了 <small>——先别急着把文件到处发</small></p>
-    <div class="fstep"><div class="rail"><div class="dot">1</div><div class="line"></div></div><p class="txt"><b>打开网络协议开关</b><br><span>设置 → 权限 → 直接网络协议 → 全部打开</span></p></div>
-    <div class="fstep"><div class="rail"><div class="dot">2</div><div class="line"></div></div><p class="txt"><b>让 AI 再读官网，点「允许」</b><br><span>网站批准只能这样生成，列表里不能手动加</span></p></div>
-    <div class="fstep"><div class="rail"><div class="dot">3</div><div class="line"></div></div><p class="txt"><b>回对话说「再试一下」</b><br><span>或者重发一遍安装句</span></p></div>
-    <div class="fstep"><div class="rail"><div class="dot done">4</div></div><p class="txt"><b>看它报出三个技能的名字和版本</b><br><span>报得出来，就是装好了</span></p></div>
+    <a class="fstep" href="#howto"><div class="rail"><div class="dot">1</div><div class="line"></div></div><p class="txt"><b>打开网络协议开关</b><br><span>设置 → 权限 → 直接网络协议 → 全部打开</span></p></a>
+    <a class="fstep" href="#howto"><div class="rail"><div class="dot">2</div><div class="line"></div></div><p class="txt"><b>让 AI 再读官网，点「允许」</b><br><span>网站批准只能这样生成，列表里不能手动加</span></p></a>
+    <a class="fstep" href="#howto"><div class="rail"><div class="dot">3</div><div class="line"></div></div><p class="txt"><b>回对话说「再试一下」</b><br><span>或者重发一遍安装句</span></p></a>
+    <a class="fstep" href="#howto"><div class="rail"><div class="dot done">4</div></div><p class="txt"><b>看它报出三个技能的名字和版本</b><br><span>报得出来，就是装好了</span></p></a>
     <p class="fend">还不行？把技能文件直接发到对话里，或找客服 —— <a href="#fallback">见第三节</a></p>
   </div>
-  </div>
 
-  <h2>一、你会看到什么</h2>
+  <div class="outline">
+      <div class="ol-head"><div class="ol-title">本页大纲</div><button type="button" class="ol-toggle" aria-controls="ol-nav"><span class="ol-btn-label">本页大纲</span><span class="ol-hint">展开 ▾</span></button></div>
+      <nav class="ol-nav" id="ol-nav" aria-label="本页大纲">
+<a href="#symptoms">一、你会看到什么</a>
+<a href="#howto">二、照着修（带截图）</a>
+<a href="#fallback">三、还是不行怎么办</a>
+<a href="#safety">四、两条安全提醒</a>
+<a href="#language">五、界面是英文，看不懂？</a>
+      </nav>
+    </div>
+    <script>(function(){var o=document.querySelector(".outline");if(!o)return;var b=o.querySelector(".ol-toggle"),n=o.querySelector(".ol-nav"),h=o.querySelector(".ol-hint");if(!b||!n||!h)return;var mq=window.matchMedia("(min-width:1081px)");function sync(){var e=mq.matches?!o.classList.contains("collapsed"):o.classList.contains("open");b.setAttribute("aria-expanded",String(e));h.textContent=mq.matches?(e?"收起":"展开"):(e?"收起 ▴":"展开 ▾");}b.addEventListener("click",function(){if(mq.matches){o.classList.toggle("collapsed");}else{o.classList.toggle("open");}sync();});if(mq.addEventListener){mq.addEventListener("change",sync);}else if(mq.addListener){mq.addListener(sync);}sync();o.classList.add("is-ready");})();</script>
+
+  <h2 id="symptoms">一、你会看到什么</h2>
   <p>装不上时，AI 通常会这样说（说法略有不同，意思一样）：</p>
   <blockquote>「光发这个链接，我还是学不了：不从这个站取、下载或安装，得你把文件直接发到这个对话里。」</blockquote>
   <blockquote>「你说可以学，但那个站的安全检查没过，我还是不能自己去取、下载或安装。」</blockquote>
   <blockquote>「我查了，没有这个站的授权记录；而且授权也不等于过了安全检查。」</blockquote>
   <p>你在对话里回复「可以学」「授权过了」是没有用的——口头同意改不了它的检查。得去设置里把权限打开，它才能读到安装说明、核对技能包的指纹（校验码），放心装上。指纹核对是自动的，不用你管。</p>
 
-  <h2>二、照着修（带截图）</h2>
+  <h2 id="howto">二、照着修（带截图）</h2>
 
   <div class="step">
     <h3><span class="no">1</span>打开直接网络协议开关</h3>
@@ -160,13 +241,13 @@
     <li><strong>找客服</strong>：邮箱 <a href="mailto:help@zhijixinxi.com">help@zhijixinxi.com</a>，电话 17091913071。把 AI 拒绝的原话截图一起发过去，处理最快。</li>
   </ol>
 
-  <h2>四、两条安全提醒</h2>
+  <h2 id="safety">四、两条安全提醒</h2>
   <div class="warn">
     <p><strong>只从官方入口装</strong>：安装链接只认 skill.maozhishi.com 和官方给你的安装句。别从来路不明的链接装技能——这道安全检查拦的是「从外部网站装东西」这个动作本身，不针对哪一家；机制本身是保护你的。</p>
     <p><strong>别把检查整个关掉</strong>：这篇让你开的都是「连接前再问你一次」的开关，不是让你关掉安全检查。看到不认识的连接请求，不要点批准。</p>
   </div>
 
-  <h2>五、补充：界面是英文，看不懂？</h2>
+  <h2 id="language">五、补充：界面是英文，看不懂？</h2>
   <p>看不懂英文界面的，先把语言设成中文，后面每一步都好认：点左下角菜单里的「<strong>设置</strong>」（或者按快捷键 ⌘,），选「<strong>通用</strong>」，找到「<strong>语言</strong>」一行选中文。</p>
   <figure>
     <img class="narrow" src="s1-settings-entry.png" alt="菜单里的设置入口">
@@ -177,14 +258,19 @@
     <figcaption>「语言」在通用页下方，点开选中文</figcaption>
   </figure>
 
+  <div class="next-box">
+    <div class="nb-card"><b>装好了？下一步</b><p>回去挑一个工作技能，照着教程用起来。</p><a class="nb-btn" href="/#skills">去挑工作技能 →</a></div>
+    <div class="nb-card"><b>还是不行？找客服</b><p>把 AI 拒绝的原话截图发给客服，我们帮你看。</p><a class="nb-btn" href="/contact/index.html">联系客服 →</a></div>
+  </div>
+
   <footer>
     贸知事 · AI 工作技能仓 ｜ 客服邮箱 <a href="mailto:help@zhijixinxi.com">help@zhijixinxi.com</a> ｜ 电话 17091913071
   </footer>
 </div>
 <script>
-  var hd = document.querySelector('.has-drop');
-  if (hd) {
+    document.querySelectorAll('.has-drop').forEach(function(hd) {
     var hdLink = hd.querySelector('a');
+    if (!hdLink) return;
     function syncAria() {
       var open = !hd.classList.contains('suppressed') && (hd.classList.contains('open') || hd.matches(':hover') || hd.contains(document.activeElement));
       hdLink.setAttribute('aria-expanded', open ? 'true' : 'false');
@@ -218,7 +304,7 @@
     hd.addEventListener('mouseleave', function() { hd.classList.remove('suppressed'); syncAria(); });
     hd.addEventListener('focusin', function() { hd.classList.remove('suppressed'); syncAria(); });
     hd.addEventListener('focusout', function() { setTimeout(syncAria, 0); });
-  }
+  });
 </script>
 </body>
 </html>

@@ -121,6 +121,47 @@
   .backlinks a { border:1.5px solid var(--ink); border-radius:999px; padding:6px 16px; font-size:14px; font-weight:700; color:var(--ink); text-decoration:none; background:#fff; }
   .backlinks a:hover { background:var(--wash); color:var(--blue); border-color:var(--blue); }
   .say { background:var(--wash); border-left:4px solid var(--blue); border-radius:8px; padding:14px 18px; font-size:17px; font-weight:700; color:var(--ink); margin:1em 0; }
+      .outline { box-sizing:border-box; background:var(--wash); border-radius:12px; padding:16px 18px; margin:0 0 10px; }
+  .ol-head { display:flex; align-items:center; gap:10px; }
+  .ol-title { font-weight:700; font-size:15px; letter-spacing:.04em; color:var(--ink2); }
+  .ol-toggle { display:none; background:none; border:0; padding:0; font:inherit; cursor:pointer; color:var(--blue); font-size:13px; }
+  .ol-btn-label { font-weight:700; font-size:15px; letter-spacing:.04em; color:var(--ink2); }
+  .ol-nav a { display:block; padding:5px 0; color:var(--ink2); text-decoration:none; font-size:14.5px; line-height:1.5; }
+  .ol-nav a:hover { color:var(--blue); }
+  article h2 { scroll-margin-top:120px; }
+  @media (min-width:1356px) {
+    .outline { position:fixed; top:96px; left:max(12px, calc(50% - 666px)); width:190px; z-index:20; margin:0; max-height:calc(100vh - 120px); overflow:auto; }
+  }
+  @media (min-width:1081px) {
+    .ol-nav { display:block; margin-top:8px; }
+    .outline.is-ready.collapsed .ol-nav { display:none; }
+    .outline.is-ready .ol-toggle { display:inline-block; margin-left:auto; border:1px solid var(--line); border-radius:999px; padding:2px 10px; background:var(--paper); }
+    .ol-btn-label { display:none; }
+  }
+  @media (max-width:1080px) {
+    .outline.is-ready .ol-title { display:none; }
+    .outline.is-ready .ol-toggle { display:flex; flex:1; justify-content:space-between; align-items:center; min-height:44px; }
+    .outline.is-ready .ol-nav { display:none; }
+    .outline.is-ready.open .ol-nav { display:block; margin:6px 0 4px; }
+    .ol-nav a { padding:13px 0; }
+  }
+</style>
+<style id="nav2">
+  .drop { width:min(332px, calc(100vw - 32px)); max-height:min(72vh, 660px); overflow-y:auto; }
+  .drop .g { display:block; font-size:12px; font-weight:700; letter-spacing:.1em; color:var(--mut, #5d7a93); padding:10px 12px 0; }
+  .drop .dsep { display:block; height:1px; background:var(--line, #dce7f1); margin:6px 6px; }
+  .nav .caret { font-size:11px; margin-left:3px; }
+  .nav-cta { margin-left:14px; background:var(--blue, #1668d8); color:#fff !important; border-radius:999px; padding:9px 18px !important; font-weight:700; background-image:none !important; box-shadow:0 8px 18px -8px rgba(22,104,216,.55); }
+  .nav-cta:hover { color:#fff !important; filter:brightness(1.08); }
+  @media (max-width:720px){
+    .topbar { flex-wrap:wrap; row-gap:10px; }
+    .brand { order:0; }
+    .nav { order:1; flex:none; width:100%; margin-left:0; flex-wrap:wrap; row-gap:8px; position:relative; }
+    .nav .gh { margin-left:0; }
+    .nav-cta { margin-left:auto; }
+    .has-drop { position:static; }
+    .drop { left:0; right:0; width:auto; max-width:none; }
+  }
 </style>
 </head>
 <body>
@@ -129,15 +170,27 @@
     <div class="brand">贸知事<small>MAOZHISHI</small><span class="sep">|</span><span class="svc">AI 工作技能仓</span></div>
     <div class="nav">
       <a href="/">首页</a>
-      <span class="has-drop"><a href="/#tutorials" aria-expanded="false">教程</a><span class="drop">
-        <a href="/muse/index.html"><span class="t">先认识 Muse</span><span class="d">注册、开通、装上技能</span></a><a href="/help/safety-block/index.html"><span class="t">开权限自修</span><span class="d">安全检查没过时</span></a>
-        <a href="/laifaxin/index.html"><span class="t">来发信技能使用教程</span><span class="d">开发信获客，全程一篇</span></a>
-        <a href="/laifaxin/authorization/index.html"><span class="t">来发信授权说明</span><span class="d">五步连上账号，配真实截图</span></a>
-        <a href="/laicms/index.html"><span class="t">独立站技能使用教程</span><span class="d">建站全程，带真实截图</span></a>
+      <span class="has-drop"><a href="/#skills" aria-expanded="false">工作技能<span class="caret" aria-hidden="true">▾</span></a><span class="drop">
+        <a href="/laifaxin/index.html"><span class="t">找客户发开发信</span><span class="d">主动获客 · 来发信，自动找买家、写开发信</span></a>
+        <a href="/laicms/index.html"><span class="t">建外贸官网与推广</span><span class="d">独立站建站 · SEO 与 AI 搜索优化</span></a>
+        <a href="/b2b/index.html"><span class="t">免费 B2B 平台背书</span><span class="d">几十家免费平台批量入驻，客户更信任</span></a>
+        <span class="dsep"></span>
+        <a href="/#skills"><span class="t">查看全部工作技能 →</span></a>
       </span></span>
-      <a href="/#skills">技能</a>
-      <a href="/contact/index.html">联系</a>
+      <span class="has-drop"><a href="/#tutorials" aria-expanded="false">使用教程<span class="caret" aria-hidden="true">▾</span></a><span class="drop">
+        <span class="g">第一步 · 新手必看</span>
+        <a href="/muse/index.html"><span class="t">先认识你的 AI 助手</span><span class="d">Muse 是什么、怎么注册开通</span></a>
+        <a href="/doc/skill-setup.md"><span class="t">怎么给助手装上技能包</span><span class="d">一句话装上三个技能</span></a>
+        <span class="g">第二步 · 各技能怎么用</span>
+        <a href="/laifaxin/index.html"><span class="t">找客户发开发信 · 使用教程</span><span class="d">开发信获客，全程一篇</span></a>
+        <a href="/laicms/index.html"><span class="t">建外贸官网与推广 · 使用教程</span><span class="d">建站全程，带真实截图</span></a>
+        <a href="/b2b/index.html"><span class="t">免费 B2B 平台背书 · 使用教程</span><span class="d">平台清单与注册指引</span></a>
+        <span class="g">遇到问题 · 排障自查</span>
+        <a href="/help/safety-block/index.html"><span class="t">装技能被安全拦截怎么办</span><span class="d">开权限自修 · 4 步自己解决</span></a>
+      </span></span>
+      <a href="/contact/index.html">联系客服</a>
       <a class="gh" href="https://github.com/tony-apan/maozhishi-skills" target="_blank" rel="noopener" aria-label="GitHub 仓库"><svg viewBox="0 0 16 16" width="19" height="19" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg><span>GitHub</span></a>
+      <a class="nav-cta" href="/muse/index.html">新手从这里开始</a>
     </div>
   </div>
 
@@ -153,7 +206,18 @@
       <figcaption>授权五步全景。你实际动手的只有第 3、4 步。</figcaption>
     </figure>
 
-    <h2>五步，一步步看</h2>
+    <div class="outline">
+      <div class="ol-head"><div class="ol-title">本页大纲</div><button type="button" class="ol-toggle" aria-controls="ol-nav"><span class="ol-btn-label">本页大纲</span><span class="ol-hint">展开 ▾</span></button></div>
+      <nav class="ol-nav" id="ol-nav" aria-label="本页大纲">
+<a href="#steps">五步，一步步看</a>
+<a href="#safety">安全边界，四条摆明</a>
+<a href="#vault">更省事的办法：先存进安全凭据</a>
+<a href="#trouble">出问题怎么办</a>
+      </nav>
+    </div>
+    <script>(function(){var o=document.querySelector(".outline");if(!o)return;var b=o.querySelector(".ol-toggle"),n=o.querySelector(".ol-nav"),h=o.querySelector(".ol-hint");if(!b||!n||!h)return;var mq=window.matchMedia("(min-width:1081px)");function sync(){var e=mq.matches?!o.classList.contains("collapsed"):o.classList.contains("open");b.setAttribute("aria-expanded",String(e));h.textContent=mq.matches?(e?"收起":"展开"):(e?"收起 ▴":"展开 ▾");}b.addEventListener("click",function(){if(mq.matches){o.classList.toggle("collapsed");}else{o.classList.toggle("open");}sync();});if(mq.addEventListener){mq.addEventListener("change",sync);}else if(mq.addListener){mq.addListener(sync);}sync();o.classList.add("is-ready");})();</script>
+
+  <h2 id="steps">五步，一步步看</h2>
     <p><strong>开始前，先分两次选。</strong></p>
     <p>第一次，选择本轮办理路径；下面五步说明「云端打开」这一路。</p>
     <p>第二次，等本轮核对材料准备好并展示后，再选择「让 AI 代点允许」或「我自己点允许」。提供「我自己点允许」选项前，也要先备好供你核对的完整材料。选择让 AI 代点，须以本轮完整代点摘要为依据；聊天里说「同意」，不能代替这次选择。</p>
@@ -178,7 +242,7 @@
       <li><strong>连上了。</strong>你点完允许，官方工具当场把凭据存进你的电脑。AI 只做一件事：读回账号和工作空间，对得上才宣布连上，然后就能开工了。</li>
     </ol>
 
-    <h2>安全边界，四条摆明</h2>
+    <h2 id="safety">安全边界，四条摆明</h2>
     <ul>
       <li><strong>密码不经 AI 的手。</strong>登录只发生在来发信官网，AI 既看不到、也不保存你的密码。</li>
       <li><strong>凭据只存你的电脑。</strong>授权换来的是一份通行凭据，可以理解成一把专属钥匙，由官方工具保存在你自己电脑里。AI 干活时用它连接来发信，但不会查看、也不会复制这份凭据。</li>
@@ -190,7 +254,7 @@
       <figcaption>真实截图：「已授权应用」页，每个账号最多 10 个有效授权。工作区名已打码。</figcaption>
     </figure>
 
-    <h2>更省事的办法：账号密码先存进安全凭据</h2>
+    <h2 id="vault">更省事的办法：账号密码先存进安全凭据</h2>
     <p>如果你用的 AI 助手带<strong>安全凭据</strong>（保险库）功能，可以第一次先把来发信的账号密码存进去：通过它给的<strong>安全凭据录入卡</strong>（一个专门填密码的窗口）填写，密码直接进保险库，不经过聊天，AI 也看不到密码本身。</p>
     <p>存好之后再办授权，AI 会先请你选办理方式：由它在 AI 助手自带的云端浏览器里打开官方授权链接（密码由保险库自动填充，它读不到），还是你自己在电脑上打开。选云端打开的，它会先把确认页给你看，把要连的账号、工作空间和授权范围列成摘要请你核对；最后点「允许授权」由谁来点，也在对话的选项里由你定。你选了让它代点，它逐字核对授权码和工作空间、无误后才会点；你也可以选自己点。办完它会把结果告诉你。</p>
     <p>上面这套「先选办理方式」的做法，适用于来发信技能 v1.6.4 及之后的版本；更早装的版本按当时技能里的说明办，更新到新版后即按本页说明。</p>
@@ -201,7 +265,7 @@
     </ul>
     <p>还没存过账号密码，或者不想存的，可以选「本人自开」：自己打开授权页、自己点允许，一样安全，只是多动手两次。</p>
 
-    <h2>出问题怎么办</h2>
+    <h2 id="trouble">出问题怎么办</h2>
     <ul>
       <li><strong>授权失败：</strong>AI 会把平台返回的提示原样告诉你，然后重新发起一轮授权，请你重新选办理方式再继续。它不会改用你的密码去登录，也不会去读你浏览器里的登录状态。</li>
       <li><strong>授权码对不上：</strong>停，别点允许。把情况告诉 AI，重新发起一次授权，拿一条新链接。授权码只有 10 分钟有效，过期了也一样，重新发起即可。</li>
@@ -214,5 +278,44 @@
     </div>
   </article>
 </div>
+<script>
+  document.querySelectorAll('.has-drop').forEach(function(hd) {
+    var hdLink = hd.querySelector('a');
+    if (!hdLink) return;
+    function syncAria() {
+      var open = !hd.classList.contains('suppressed') && (hd.classList.contains('open') || hd.matches(':hover') || hd.contains(document.activeElement));
+      hdLink.setAttribute('aria-expanded', open ? 'true' : 'false');
+    }
+    hdLink.addEventListener('click', function(e) {
+      hd.classList.remove('suppressed');
+      if (window.matchMedia('(hover: none)').matches && !hd.classList.contains('open')) {
+        e.preventDefault();
+        hd.classList.add('open');
+      } else {
+        hd.classList.remove('open');
+      }
+      syncAria();
+    });
+    document.addEventListener('click', function(e) {
+      if (!hd.contains(e.target)) {
+        hd.classList.remove('open');
+        if (document.activeElement && hd.contains(document.activeElement)) { document.activeElement.blur(); }
+        syncAria();
+      }
+    });
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape' && (hd.classList.contains('open') || hd.matches(':hover') || hd.contains(document.activeElement))) {
+        hd.classList.remove('open');
+        hd.classList.add('suppressed');
+        if (document.activeElement && hd.contains(document.activeElement)) { document.activeElement.blur(); }
+        syncAria();
+      }
+    });
+    hd.addEventListener('mouseenter', function() { hd.classList.remove('suppressed'); syncAria(); });
+    hd.addEventListener('mouseleave', function() { hd.classList.remove('suppressed'); syncAria(); });
+    hd.addEventListener('focusin', function() { hd.classList.remove('suppressed'); syncAria(); });
+    hd.addEventListener('focusout', function() { setTimeout(syncAria, 0); });
+  });
+</script>
 </body>
 </html>
