@@ -1,6 +1,17 @@
 {
- "latest": "1.6.8",
+ "latest": "1.6.9",
  "releases": [
+  {
+   "version": "1.6.9",
+   "date": "2026-11-30",
+   "skills": {
+    "laifaxin-leadgen": "1.6.8",
+    "laicms-site-builder": "3.2.52",
+    "b2b-platforms": "1.2.1"
+   },
+   "summary": "来发信新增初装被安全检查拦下自修指引，官网安装说明同步补陈述",
+   "renames": []
+  },
   {
    "version": "1.6.8",
    "date": "2026-11-28",
