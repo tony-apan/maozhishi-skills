@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>AI 说「安全检查没过」装不了技能？开一下权限，多数就能装 · 贸知事</title>
-<meta name="description" content="把安装链接发给 AI，它却说安全检查没过、让你把文件发到对话里——不是你操作错了。这一页带截图讲清：去设置里打开权限，回对话让 AI 再读官网时点允许，再让它试一次，多数就能装上。">
+<meta name="description" content="把安装链接发给 AI，它却说安全检查没过、让你把文件发到对话里——不是你操作错了。这一页带截图讲清：去设置里打开权限，回对话把安装句再发一遍，多数就能装上；它要是弹出访问询问，点「总是允许」。">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <style>
   :root { --blue:#1668d8; --org:#c94f0e; --ink:#0c1f30; --ink2:#3d5265; --mut:#5d7a93; --line:#dce7f1; --wash:#eef5fc; --paper:#fbfcfe; --red:#e02424; --green:#15803d; }
@@ -112,7 +112,7 @@
   }
 </style>
 <style id="help2">
-  .flow { max-width:none; display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  .flow { max-width:none; display:grid; grid-template-columns:repeat(3, 1fr); gap:12px; }
   .flow .fstart, .flow .fend { grid-column:1 / -1; }
   .flow .fend { margin-top:0; }
   a.fstep { background:#fff; border:1px solid var(--line); border-radius:12px; padding:12px 14px; text-decoration:none; color:inherit; }
@@ -150,7 +150,7 @@
         <a href="/laicms/index.html"><span class="t">建外贸官网与推广 · 使用教程</span><span class="d">建站全程，带真实截图</span></a>
         <a href="/b2b/index.html"><span class="t">免费 B2B 平台背书 · 使用教程</span><span class="d">平台清单与注册指引</span></a>
         <span class="g">遇到问题 · 排障自查</span>
-        <a href="/help/safety-block/index.html"><span class="t">装技能被安全拦截怎么办</span><span class="d">开权限自修 · 4 步自己解决</span></a>
+        <a href="/help/safety-block/index.html"><span class="t">装技能被安全拦截怎么办</span><span class="d">开权限自修 · 3 步自己解决</span></a>
       </span></span>
       <a href="/contact/index.html">联系客服</a>
       <a class="gh" href="https://github.com/tony-apan/maozhishi-skills" target="_blank" rel="noopener" aria-label="GitHub 仓库"><svg viewBox="0 0 16 16" width="19" height="19" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg><span>GitHub</span></a>
@@ -161,15 +161,14 @@
   <div class="p-head">
     <div class="eyebrow">安装救援指南</div>
     <h1>AI 说「安全检查没过」，<span class="mark">开一下权限，多数就能装</span></h1>
-    <p class="lead">你把安装链接发给 AI，它却说学不了、让你把文件发到对话里——<strong>不是你操作错了</strong>。多半是它还没拿到访问这个网站的权限，安装说明读不到，自然不敢装。照下面四步打开权限，再让它试一次，多数就能装上。本页适用于 Muse 桌面应用，截图为实际界面。</p>
+    <p class="lead">你把安装链接发给 AI，它却说学不了、让你把文件发到对话里——<strong>不是你操作错了</strong>。多半是它还没拿到访问这个网站的权限，安装说明读不到，自然不敢装。照下面三步：打开权限、回对话把安装句再发一遍，多数就能装上。本页适用于 Muse 桌面应用，截图为实际界面。</p>
   </div>
 
   <div class="flow" aria-label="处理流程图">
     <p class="fstart">AI 说：安全检查没过，装不了 <small>——先别急着把文件到处发</small></p>
     <a class="fstep" href="#howto"><div class="rail"><div class="dot">1</div><div class="line"></div></div><p class="txt"><b>打开网络协议开关</b><br><span>设置 → 权限 → 直接网络协议 → 全部打开</span></p></a>
-    <a class="fstep" href="#howto"><div class="rail"><div class="dot">2</div><div class="line"></div></div><p class="txt"><b>让 AI 再读官网，点「允许」</b><br><span>网站批准只能这样生成，列表里不能手动加</span></p></a>
-    <a class="fstep" href="#howto"><div class="rail"><div class="dot">3</div><div class="line"></div></div><p class="txt"><b>回对话说「再试一下」</b><br><span>或者重发一遍安装句</span></p></a>
-    <a class="fstep" href="#howto"><div class="rail"><div class="dot done">4</div></div><p class="txt"><b>看它报出三个技能的名字和版本</b><br><span>报得出来，就是装好了</span></p></a>
+    <a class="fstep" href="#howto"><div class="rail"><div class="dot">2</div><div class="line"></div></div><p class="txt"><b>回对话，把安装句再发一遍</b><br><span>或者说一句「再试一下」也行</span></p></a>
+    <a class="fstep" href="#howto"><div class="rail"><div class="dot done">3</div></div><p class="txt"><b>看它报出三个技能的名字和版本</b><br><span>报得出来，就是装好了</span></p></a>
     <p class="fend">还不行？把技能文件直接发到对话里，或找客服 —— <a href="#fallback">见第三节</a></p>
   </div>
 
@@ -209,23 +208,14 @@
   </div>
 
   <div class="step">
-    <h3><span class="no">2</span>回对话让 AI 再读官网，弹出询问时点「允许」</h3>
-    <p>注意：权限页里的「<strong>网站</strong>」列表<strong>不能手动添加</strong>——它只能查看和管理已经允许过的网站（见下图）。skill.maozhishi.com 的批准只有一个生成办法：回到对话，让 AI 再读一次这个站，它弹出询问时你点「<strong>允许</strong>」，批准就会自动记进这个列表。</p>
-    <figure>
-      <img src="s5-allowed-sites.png" alt="你已允许的网站列表，只能查看不能手动添加">
-      <figcaption>「你已允许的网站」列表：只能看、不能加，批准是点出来的</figcaption>
-    </figure>
-  </div>
-
-  <div class="step">
-    <h3><span class="no">3</span>回对话说一句「再试一下」</h3>
-    <p>回到刚才的对话，发一句「<strong>再试一下</strong>」，或者重新发一遍安装句：</p>
+    <h3><span class="no">2</span>回对话，把安装句再发一遍</h3>
+    <p>回到刚才的对话，重新发一遍安装句（或者说一句「<strong>再试一下</strong>」也行）：</p>
     <p class="sentence">阅读 https://skill.maozhishi.com/cli-setup.md ，为我装上贸知事的来发信、独立站和 B2B 平台背书三个 skill。</p>
-    <p>这次它会先读安装说明，再按官网索引下载三个技能包，逐个核对指纹一致、检查是纯文档，然后装好。万一它还是拒绝，多半是另有原因，按下面第三节的兜底办法走，或直接找客服。</p>
+    <p>这次它会自己去读安装说明，再按索引下载三个技能包，逐个核对指纹一致、检查是纯文档，然后装好。<strong>中途它要是弹出访问官网的询问，点「总是允许」</strong>——之后再访问这个网站，一般就不会再问了。万一它还是拒绝，多半是另有原因，按下面第三节的兜底办法走，或直接找客服。</p>
   </div>
 
   <div class="ok">
-    <h3 style="font-size:17px; margin-bottom:6px;">第 4 步：看它报的结果对不对</h3>
+    <h3 style="font-size:17px; margin-bottom:6px;">第 3 步：看它报的结果对不对</h3>
     <p>装成功时，AI 会明确报出这三项：</p>
     <ul>
       <li>三个技能的名字和版本号（来发信、独立站、B2B 平台背书，版本以官网索引为准）；</li>
