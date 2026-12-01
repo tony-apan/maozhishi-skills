@@ -177,6 +177,7 @@
 <a href="#fallback">三、还是不行怎么办</a>
 <a href="#safety">四、两条安全提醒</a>
 <a href="#language">五、界面是英文，看不懂？</a>
+<a href="#upgrade">六、升级技能时被拦住，怎么办</a>
       </nav>
     </div>
     <script>(function(){var o=document.querySelector(".outline");if(!o)return;var b=o.querySelector(".ol-toggle"),n=o.querySelector(".ol-nav"),h=o.querySelector(".ol-hint");if(!b||!n||!h)return;var mq=window.matchMedia("(min-width:1081px)");function sync(){var e=mq.matches?!o.classList.contains("collapsed"):o.classList.contains("open");b.setAttribute("aria-expanded",String(e));h.textContent=mq.matches?(e?"收起":"展开"):(e?"收起 ▴":"展开 ▾");}b.addEventListener("click",function(){if(mq.matches){o.classList.toggle("collapsed");}else{o.classList.toggle("open");}sync();});if(mq.addEventListener){mq.addEventListener("change",sync);}else if(mq.addListener){mq.addListener(sync);}sync();o.classList.add("is-ready");})();</script>
@@ -245,6 +246,20 @@
     <img src="s2-language.png" alt="设置通用页的语言一行">
     <figcaption>「语言」在通用页下方，点开选中文</figcaption>
   </figure>
+
+  <h2 id="upgrade">六、升级技能时被拦住，怎么办</h2>
+  <p><strong>适用范围</strong>：本节仅适用于你在自己设备上，替换自己已合法取得的最新版官方技能包；这不是通用的换包方法，只对这次升级被拦的情况管用。</p>
+  <p>升级时被拦住，先停下、别再折腾，先看 AI 被拦时显示的话：如果它说的是拉回来的内容不可信（多半是它用了克隆仓库的方式下载），先弃掉那份内容，让它换官网下载的包重走一遍（限一次；重走后再被安全检查拦下的，不论提示写什么，一律直接停下、联系客服，不再按下面步骤手动替换）；如果说的是「内容检查」或「执行安全检查」不通过，不适用本节，直接停下、联系客服；拿不准属于哪种，就不要动手，直接联系客服。仅在换官网下载的包重走后没有遭到安全检查拦截、而是工具取不到包或写不进目录，且你愿意自己动手时，才按下面 5 步在设备上替换：</p>
+  <ol>
+    <li><strong>备份旧文件夹</strong>：打开文件管理器（Windows 点「此电脑」，Mac 点「访达」），找到原技能文件夹，右键点「重命名」，在原名后加旧版本号留作备份。三个技能各是一个文件夹，下面的步骤对三个文件夹逐个照做；找不到技能文件夹的，先问 AI「技能装在哪个文件夹」，按它报的位置找。</li>
+    <li><strong>解压已核对的新包</strong>：用官网下载的那个压缩包（前面从官网 https://skill.maozhishi.com 下载并核对过的那份新版包，不要用克隆下来的内容，也不要自己另从别处下载来源不明的包；如果手里没有现成官网 zip，例如先前走的是安装命令路，由你本人从官网 https://skill.maozhishi.com 下载那份 zip，让 AI 按既有核对口径核对无误后再往下用；文件通常在下载文件夹或 AI 告知的存放位置），在文件管理器里打开该位置（一般是「下载」文件夹），右键点「全部解压缩」（Mac 双击解压），打开确认能看到新版技能文件夹。</li>
+    <li><strong>放回原技能目录</strong>：把新版技能文件夹拖进或复制进第 1 步的原技能目录，确认它与备份旧文件夹同级，且名称与原名一致。</li>
+    <li><strong>重开助手</strong>：完全退出 AI 助手软件（不止关对话页），再重新打开。</li>
+    <li><strong>让 AI 报版本核对</strong>：重开后回到对话，请 AI 报出三个技能名称与版本号，对照官网最新版核对，AI 另按既有核对口径复核落盘文件。除仍显示旧版本外，若版本或落盘文件核对内容对不上，直接停下、联系客服，不做排障；只有「报出两个同名技能」或「仍显示旧版本」这两种情况，才按下方排障做一次，仍不行就停下、联系客服。</li>
+  </ol>
+  <p><strong>排障</strong>：仅适用于重开后 AI 报出两个同名技能或仍显示旧版本的情况——把改名备份的旧文件夹移到桌面，再重开一次；仍不行就停下、联系客服。</p>
+  <p>不便动手或做完仍装不上，就停下先用旧版，把 AI 显示的那段拦截提示完整截图，发给客服微信或邮箱（help@zhijixinxi.com）。</p>
+  <p><strong>特别提醒</strong>：不要让 AI 用克隆仓库的方式给你升级，那种方式拉回来的包会被平台拦。如果 AI 提示是「内容检查」或「执行安全检查」不通过，不适用本节，直接停下、联系客服。</p>
 
   <div class="next-box">
     <div class="nb-card"><b>装好了？下一步</b><p>回去挑一个工作技能，照着教程用起来。</p><a class="nb-btn" href="/#skills">去挑工作技能 →</a></div>
