@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>新手从这里开始｜贸知事技能仓</title>
+<meta name="description" content="Muse 是什么、和普通聊天机器人差在哪、怎么注册开通、免费版够不够用，以及怎么把贸知事技能仓装给它。">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>
+  :root { --blue:#1668d8; --org:#c94f0e; --ink:#0c1f30; --ink2:#3d5265; --mut:#5d7a93; --line:#dce7f1; --wash:#eef5fc; --paper:#fbfcfe; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  html { scroll-padding-top:110px; }
+  body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif; color:var(--ink); background:var(--paper); line-height:1.8; -webkit-font-smoothing:antialiased; }
+  .wrap { max-width:920px; margin:0 auto; padding:0 24px; }
+  .topbar { display:flex; justify-content:space-between; align-items:center; padding:26px 0 22px; position:sticky; top:0; z-index:100; background:var(--paper); border-bottom:1px solid var(--line); }
+  .brand { font-size:20px; font-weight:800; letter-spacing:.02em; white-space:nowrap; }
+  .brand small { font-weight:400; color:var(--mut); font-size:12.5px; letter-spacing:.18em; margin-left:9px; }
+  .brand .sep { color:#c3dff5; font-weight:300; margin:0 12px; }
+  .brand .svc { font-size:14px; font-weight:500; color:var(--ink2); letter-spacing:.1em; }
+  .nav { display:flex; gap:34px; flex:1; margin-left:34px; align-items:center; }
+  .nav a { color:var(--ink2); text-decoration:none; font-size:14.5px; font-weight:600; white-space:nowrap; background-image:linear-gradient(currentColor,currentColor); background-size:0% 2px; background-repeat:no-repeat; background-position:0 100%; transition:background-size .3s, color .2s; padding-bottom:2px; }
+  .nav a:hover { color:var(--blue); background-size:100% 2px; }
+  .has-drop { position:relative; display:inline-block; }
+  .drop { position:absolute; top:calc(100% + 14px); left:0; transform:translateY(8px); width:240px; max-width:calc(100vw - 40px); background:#fff; border:2px solid var(--ink); border-radius:14px; box-shadow:7px 7px 0 rgba(12,31,48,.9); padding:8px; opacity:0; pointer-events:none; transition:opacity .18s, transform .18s; z-index:60; }
+  .drop::before { content:""; position:absolute; left:0; right:0; top:-16px; height:16px; }
+  .has-drop:hover .drop, .has-drop:focus-within .drop, .has-drop.open .drop { opacity:1; pointer-events:auto; transform:translateY(0); }
+  .has-drop.suppressed .drop { opacity:0; pointer-events:none; transform:translateY(8px); }
+  .nav .gh { margin-left:auto; display:inline-flex; align-items:center; gap:7px; color:var(--ink); background-image:none; padding-bottom:0; }
+  .nav .gh:hover { color:var(--blue); background-image:none; }
+  .nav .gh svg { display:block; }
+  .drop a { display:block; padding:10px 12px; border-radius:9px; background-image:none; white-space:normal; }
+  .drop a:hover { background:var(--wash); background-image:none; }
+  .drop .t { display:block; font-size:15px; font-weight:700; color:var(--ink); }
+  .drop .d { display:block; font-size:12.5px; font-weight:500; color:var(--mut); margin-top:1px; }
+  @media (max-width:760px) {
+    .topbar { flex-wrap:wrap; row-gap:10px; padding:14px 0 12px; }
+    .nav { position:relative; }
+    .has-drop { position:static; }
+    .drop { left:0; right:0; width:auto; max-width:none; top:calc(100% + 10px); }
+    html { scroll-padding-top:100px; }
+    .nav { width:100%; gap:19px; margin-left:0; }
+    .brand .svc, .brand .sep { display:none; }
+  }
+  .p-head { padding:44px 0 4px; }
+  .eyebrow { color:var(--blue); font-weight:700; font-size:13.5px; letter-spacing:.22em; margin-bottom:14px; }
+  h1 { font-size:clamp(32px,5.4vw,46px); font-weight:850; line-height:1.2; letter-spacing:.01em; }
+  h1 .mark { background-image:linear-gradient(transparent 76%, rgba(201,79,14,.30) 76%, rgba(201,79,14,.30) 94%, transparent 94%); }
+  .lead { margin-top:16px; font-size:17px; color:var(--ink2); max-width:38em; }
+  .toc { display:flex; flex-wrap:wrap; gap:10px; margin:28px 0 6px; }
+  .toc a { border:1.5px solid var(--ink); border-radius:999px; padding:6px 16px; font-size:14px; font-weight:700; color:var(--ink); text-decoration:none; background:#fff; }
+  .toc a:hover { background:var(--wash); color:var(--blue); border-color:var(--blue); }
+  article { font-size:16.5px; }
+  article h2 { font-size:25px; font-weight:800; margin:2.3em 0 .7em; padding-bottom:.35em; border-bottom:2px solid var(--line); scroll-margin-top:24px; }
+  article h2::before { content:""; display:inline-block; width:.48em; height:.48em; background:var(--org); border-radius:2px; margin-right:.45em; }
+  article h3 { font-size:18.5px; font-weight:800; margin:1.7em 0 .5em; }
+  article p { margin:.75em 0; color:var(--ink2); }
+  article p strong, article li strong { color:var(--ink); }
+  article ul, article ol { margin:.6em 0 .9em 1.4em; color:var(--ink2); }
+  article li { margin:.35em 0; }
+  article a { color:var(--blue); text-underline-offset:.22em; }
+  article table { width:100%; border-collapse:separate; border-spacing:0; border:1.5px solid var(--line); border-radius:12px; overflow:hidden; margin:1em 0; font-size:15px; }
+  article th { background:var(--wash); color:var(--ink); font-weight:700; text-align:left; }
+  article th, article td { padding:10px 14px; border-bottom:1px solid var(--line); vertical-align:top; }
+  article tr:last-child td { border-bottom:0; }
+  .note, .warn { border-radius:12px; padding:16px 20px; margin:1.2em 0; font-size:15.5px; }
+  .note { background:var(--wash); border-left:5px solid var(--blue); color:var(--ink2); }
+  .warn { background:#fdf1e7; border-left:5px solid var(--org); color:var(--ink2); }
+  .note strong, .warn strong { color:var(--ink); }
+  .faq dt { font-weight:800; color:var(--ink); margin-top:1.3em; }
+  .faq dd { color:var(--ink2); margin:.3em 0 0; }
+  .next { display:block; background:#fff; border:2px solid var(--ink); border-radius:16px; padding:24px 28px 20px; text-decoration:none; color:var(--ink); box-shadow:7px 7px 0 rgba(12,31,48,.9); margin-top:52px; transition:transform .15s, box-shadow .15s; }
+  .next:hover { transform:translate(-2px,-2px); box-shadow:9px 9px 0 rgba(12,31,48,.9); }
+  .next .no { font-size:13px; font-weight:800; letter-spacing:.2em; color:var(--org); }
+  .next h2 { font-size:23px; font-weight:800; margin:8px 0 6px; border:0; padding:0; }
+  .next h2::before { display:none; }
+  .next p { color:var(--ink2); font-size:15.5px; }
+  .foot { margin-top:48px; padding:26px 0 44px; border-top:1px solid var(--line); font-size:13.5px; color:var(--mut); display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; }
+  .foot a { color:var(--mut); text-decoration:none; }
+  .foot a:hover { color:var(--blue); }
+  @media (max-width:640px) { article { font-size:16px; } td, th { overflow-wrap:anywhere; } }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior:auto; } .next { transition:none; } }
+
+      .outline { box-sizing:border-box; background:var(--wash); border-radius:12px; padding:16px 18px; margin:0 0 10px; }
+  .ol-head { display:flex; align-items:center; gap:10px; }
+  .ol-title { font-weight:700; font-size:15px; letter-spacing:.04em; color:var(--ink2); }
+  .ol-toggle { display:none; background:none; border:0; padding:0; font:inherit; cursor:pointer; color:var(--blue); font-size:13px; }
+  .ol-btn-label { font-weight:700; font-size:15px; letter-spacing:.04em; color:var(--ink2); }
+  .ol-nav a { display:block; padding:5px 0; color:var(--ink2); text-decoration:none; font-size:14.5px; line-height:1.5; }
+  .ol-nav a:hover { color:var(--blue); }
+  article h2 { scroll-margin-top:120px; }
+  @media (min-width:1356px) {
+    .outline { position:fixed; top:96px; left:max(12px, calc(50% - 666px)); width:190px; z-index:20; margin:0; max-height:calc(100vh - 120px); overflow:auto; }
+  }
+  @media (min-width:1081px) {
+    .ol-nav { display:block; margin-top:8px; }
+    .outline.is-ready.collapsed .ol-nav { display:none; }
+    .outline.is-ready .ol-toggle { display:inline-block; margin-left:auto; border:1px solid var(--line); border-radius:999px; padding:2px 10px; background:var(--paper); }
+    .ol-btn-label { display:none; }
+  }
+  @media (max-width:1080px) {
+    .outline.is-ready .ol-title { display:none; }
+    .outline.is-ready .ol-toggle { display:flex; flex:1; justify-content:space-between; align-items:center; min-height:44px; }
+    .outline.is-ready .ol-nav { display:none; }
+    .outline.is-ready.open .ol-nav { display:block; margin:6px 0 4px; }
+    .ol-nav a { padding:13px 0; }
+  }
+</style>
+<style id="nav2">
+  .drop { width:min(332px, calc(100vw - 32px)); max-height:min(72vh, 660px); overflow-y:auto; }
+  .drop .g { display:block; font-size:12px; font-weight:700; letter-spacing:.1em; color:var(--mut, #5d7a93); padding:10px 12px 0; }
+  .drop .dsep { display:block; height:1px; background:var(--line, #dce7f1); margin:6px 6px; }
+  .nav .caret { font-size:11px; margin-left:3px; }
+  .nav-cta { margin-left:14px; background:var(--blue, #1668d8); color:#fff !important; border-radius:999px; padding:9px 18px !important; font-weight:700; background-image:none !important; box-shadow:0 8px 18px -8px rgba(22,104,216,.55); }
+  .nav-cta:hover { color:#fff !important; filter:brightness(1.08); }
+  .roadmap { border:1.5px solid var(--blue, #1668d8); background:#f2f7fe; border-radius:14px; padding:16px 18px 10px; margin:18px 0 6px; }
+  .roadmap .rm-title { font-weight:800; font-size:17px; margin:0 0 10px; }
+  .roadmap .rm-steps { margin:0 0 10px; padding-left:20px; }
+  .roadmap .rm-steps li { margin:5px 0; }
+  .roadmap .rm-end { margin:0 0 8px; color:var(--mut, #47617a); }
+  @media (max-width:720px){
+    .topbar { flex-wrap:wrap; row-gap:10px; }
+    .brand { order:0; }
+    .nav { order:1; flex:none; width:100%; margin-left:0; flex-wrap:wrap; row-gap:8px; position:relative; }
+    .nav .gh { margin-left:0; }
+    .nav-cta { margin-left:0; flex:none; width:100%; text-align:center; box-sizing:border-box; }
+    .has-drop { position:static; }
+    .drop { left:0; right:0; width:auto; max-width:none; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <div class="brand">贸知事<small>MAOZHISHI</small><span class="sep">|</span><span class="svc">AI 工作技能仓</span></div>
+    <div class="nav">
+      <a href="/">首页</a>
+      <span class="has-drop"><a href="/#skills" aria-expanded="false">工作技能<span class="caret" aria-hidden="true">▾</span></a><span class="drop">
+        <a href="/laifaxin/index.html"><span class="t">找客户发开发信</span><span class="d">主动获客 · 来发信，自动找买家、写开发信</span></a>
+        <a href="/laicms/index.html"><span class="t">建外贸官网与推广</span><span class="d">独立站建站 · SEO 与 AI 搜索优化</span></a>
+        <a href="/b2b/index.html"><span class="t">免费 B2B 平台背书</span><span class="d">几十家免费平台批量入驻，客户更信任</span></a>
+      </span></span>
+      <span class="has-drop"><a href="/#tutorials" aria-expanded="false">使用教程<span class="caret" aria-hidden="true">▾</span></a><span class="drop">
+        <span class="g">第一步 · 新手必看</span>
+        <a href="/muse/index.html"><span class="t">先认识你的 AI 助手</span><span class="d">Muse 是什么、怎么注册开通</span></a>
+        <a href="/doc/skill-setup.md"><span class="t">怎么给助手装上技能包</span><span class="d">一句话装上三个技能</span></a>
+        <span class="g">第二步 · 各技能使用说明</span>
+        <a href="/laifaxin/index.html"><span class="t">找客户发开发信 · 使用说明</span><span class="d">开发信获客，全程一篇</span></a>
+        <a href="/laicms/index.html"><span class="t">建外贸官网与推广 · 使用说明</span><span class="d">建站全程，带真实截图</span></a>
+        <a href="/b2b/index.html"><span class="t">免费 B2B 平台背书 · 使用说明</span><span class="d">平台清单与注册指引</span></a>
+        <span class="g">遇到问题 · 排障自查</span>
+        <a href="/help/safety-block/index.html"><span class="t">装技能被安全拦截怎么办</span><span class="d">开权限自修 · 3 步自己解决</span></a>
+      </span></span>
+      <a href="/contact/index.html">联系客服</a>
+      <a class="nav-cta" href="/start/index.html">新手从这里开始</a>
+    </div>
+  </div>
+
+  <div class="p-head">
+    <div class="eyebrow">第一篇 · 先看这个</div>
+    <h1>新手从这里 <span class="mark">开始</span></h1>
+    <p class="lead">这一篇把整件事讲清：Muse 能替你干什么、技能是怎么回事、怎么把技能装上。看完就能动手。</p>
+    <div class="toc">
+      <a href="#logic">先说清逻辑</a>
+      <a href="#account">先有个账号</a>
+      <a href="#install">把技能装上</a>
+      <a href="#stuck">装不上怎么办</a>
+      <a href="#next">装好之后</a>
+    </div>
+  </div>
+
+  <div class="outline">
+      <div class="ol-head"><div class="ol-title">本页大纲</div><button type="button" class="ol-toggle" aria-controls="ol-nav"><span class="ol-btn-label">本页大纲</span><span class="ol-hint">展开 ▾</span></button></div>
+      <nav class="ol-nav" id="ol-nav" aria-label="本页大纲">
+<a href="#logic">先说清：这件事的逻辑</a>
+      <a href="#account">一、先有个 Muse 账号</a>
+      <a href="#install">二、把技能装上</a>
+      <a href="#stuck">三、装不上怎么办</a>
+      <a href="#next">四、装好之后</a>
+      </nav>
+    </div>
+    <script>(function(){var o=document.querySelector(".outline");if(!o)return;var b=o.querySelector(".ol-toggle"),n=o.querySelector(".ol-nav"),h=o.querySelector(".ol-hint");if(!b||!n||!h)return;var mq=window.matchMedia("(min-width:1081px)");function sync(){var e=mq.matches?!o.classList.contains("collapsed"):o.classList.contains("open");b.setAttribute("aria-expanded",String(e));h.textContent=mq.matches?(e?"收起":"展开"):(e?"收起 ▴":"展开 ▾");}b.addEventListener("click",function(){if(mq.matches){o.classList.toggle("collapsed");}else{o.classList.toggle("open");}sync();});if(mq.addEventListener){mq.addEventListener("change",sync);}else if(mq.addListener){mq.addListener(sync);}sync();o.classList.add("is-ready");})();</script>
+    <article>
+    <h2 id="logic">先说清：这件事的逻辑</h2>
+    <div class="roadmap">
+      <p style="margin:0 0 10px;">Muse 是一个住在云端的 AI 助手，能全自动、24 小时替你干活——你睡觉、关掉手机，它照样按你定好的计划在云端干，干完向你汇报，省时又省力。运行在 Muse 上的「技能」，就是一套套工作规程：装上哪个，它就会干哪样活、知道干到什么标准。贸知事技能仓就是给外贸人准备的三个技能：</p>
+      <ol class="rm-steps">
+        <li><b>来发信</b>：找海外客户、写开发信、管发送与回复；</li>
+        <li><b>独立站</b>：建外贸独立站、日常更新文章与产品；</li>
+        <li><b>B2B 平台背书</b>：在各大 B2B 平台铺公司资料，只作背书、不承诺询盘。</li>
+      </ol>
+      <p class="rm-end">装起来就是一句话的事：先注册一个 Muse 账号，再把技能站首页那句安装话发给它，它自己读说明、装好并核对，你等它汇报就行。</p>
+    </div>
+
+    <h2 id="account">一、先有个 Muse 账号</h2>
+    <p>技能是装在 Muse 上跑的，所以先注册一个 Muse 账号，免费版就能把技能装上、跑通第一件小事。Muse 是什么、怎么注册、免费版和付费版差在哪，在 <a href="/muse/index.html">《先认识 Muse》</a> 里单独讲清了，先看那篇再回来。</p>
+
+    <h2 id="install">二、把技能装上</h2>
+    <p>账号就绪后，打开 <a href="/">技能站首页</a>，把首屏那句话原样发给你的 Muse——那句话就是安装命令，全站只以首页那一处为准，这里不另抄一份，免得两处对不上。</p>
+    <p>接下来它自己会做完：去读安装说明、按索引下载三个技能包、逐个核对指纹（校验码）一致、确认是纯文档，然后装好。中途它要是弹出访问本站（skill.maozhishi.com）的询问，点「<strong>总是允许</strong>」，之后再访问这个网站一般就不再问了。</p>
+    <p>要是中途被安全检查拦下，它会停下来说明情况，先别急，按下面第三节处理。装好之后，它会明确报出三个技能的名字和版本号、装到了哪个目录；然后当面把要确认的事讲清、停下来等你点头。你确认之后，它再读每个技能的《开工卡》，这才算真装好。</p>
+
+    <h2 id="stuck">三、装不上怎么办</h2>
+    <p>要是 AI 说「安全检查没过」之类的话装不了，先看 <a href="/help/safety-block/index.html">《AI 说"安全检查没过"装不了技能》</a>，里面分情况写清了：哪些能自己动手、哪些必须停下找客服；还不行，看 <a href="/laifaxin/rescue/index.html">《技能装不上时的救援指南》</a>，或者直接 <a href="/contact/index.html">联系客服</a>，把 AI 拒绝的原话截图发过去，处理最快。</p>
+
+    <h2 id="next">四、装好之后</h2>
+    <p>挑你要干的活，接着看对应的教程：</p>
+    <ul>
+      <li>开发海外客户 → <a href="/laifaxin/index.html">来发信技能使用教程</a></li>
+      <li>建外贸独立站 → <a href="/laicms/index.html">独立站技能使用教程</a></li>
+      <li>铺 B2B 平台背书 → <a href="/b2b/index.html">B2B 平台背书技能页</a></li>
+    </ul>
+    </article>
+
+  <div class="foot">
+    <span>贸知事 AI 工作技能仓 · 使用教程</span>
+    <span><a href="/#tutorials">教程首页</a> · <a href="/">技能站首页</a></span>
+  </div>
+</div>
+<script>
+    document.querySelectorAll('.has-drop').forEach(function(hd) {
+    var hdLink = hd.querySelector('a');
+    if (!hdLink) return;
+    function syncAria() {
+      var open = !hd.classList.contains('suppressed') && (hd.classList.contains('open') || hd.matches(':hover') || hd.contains(document.activeElement));
+      hdLink.setAttribute('aria-expanded', open ? 'true' : 'false');
+    }
+    hdLink.addEventListener('click', function(e) {
+      hd.classList.remove('suppressed');
+      if (window.matchMedia('(hover: none)').matches && !hd.classList.contains('open')) {
+        e.preventDefault();
+        hd.classList.add('open');
+      } else {
+        hd.classList.remove('open');
+      }
+      syncAria();
+    });
+    document.addEventListener('click', function(e) {
+      if (!hd.contains(e.target)) {
+        hd.classList.remove('open');
+        if (document.activeElement && hd.contains(document.activeElement)) { document.activeElement.blur(); }
+        syncAria();
+      }
+    });
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape' && (hd.classList.contains('open') || hd.matches(':hover') || hd.contains(document.activeElement))) {
+        hd.classList.remove('open');
+        hd.classList.add('suppressed');
+        if (document.activeElement && hd.contains(document.activeElement)) { document.activeElement.blur(); }
+        syncAria();
+      }
+    });
+    hd.addEventListener('mouseenter', function() { hd.classList.remove('suppressed'); syncAria(); });
+    hd.addEventListener('mouseleave', function() { hd.classList.remove('suppressed'); syncAria(); });
+    hd.addEventListener('focusin', function() { hd.classList.remove('suppressed'); syncAria(); });
+    hd.addEventListener('focusout', function() { setTimeout(syncAria, 0); });
+  });
+</script>
+<div style="text-align:center; color:#8a8a93; font-size:12.5px; padding:20px 16px 28px;">本站技能包开源在 <a class="gh" href="https://github.com/tony-apan/maozhishi-skills" target="_blank" rel="noopener" style="color:#5b5bd6;">GitHub</a>，欢迎查看</div>
+</body>
+</html>
