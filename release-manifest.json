@@ -1,6 +1,17 @@
 {
- "latest": "1.6.10",
+ "latest": "1.6.11",
  "releases": [
+  {
+   "version": "1.6.11",
+   "date": "2026-12-01",
+   "skills": {
+    "laifaxin-leadgen": "1.6.9",
+    "laicms-site-builder": "3.2.53",
+    "b2b-platforms": "1.2.2"
+   },
+   "summary": "来发信 1.6.9 展示前自检与落盘被拦处置，建站删散文版本位，规范并入发版 SOP",
+   "renames": []
+  },
   {
    "version": "1.6.10",
    "date": "2026-11-30",

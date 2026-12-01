@@ -1,19 +1,19 @@
 {
- "bundle_version": "1.6.10",
+ "bundle_version": "1.6.11",
  "skills": [
   {
    "name": "laicms-site-builder",
-   "version": "3.2.52",
-   "package": "laicms-site-builder-v3.2.52.zip",
-   "sha256": "b69ed35698a1550afefe1e367e6e729cecba5b71ac0a6f1526351016bba0151a",
+   "version": "3.2.53",
+   "package": "laicms-site-builder-v3.2.53.zip",
+   "sha256": "c96c5e81194753f999ce54d2bced06256acd5890543dec0cb9234f95ad1063c0",
    "files": 27,
    "file_list_sha256": "82ed72618072105324ab8ad2e80551f1f27427801b8efc1634b65f9d77c41990"
   },
   {
    "name": "laifaxin-leadgen",
-   "version": "1.6.8",
-   "package": "laifaxin-leadgen-v1.6.8.zip",
-   "sha256": "4c9c5cd017f4a9775a2b4f17c1df0ef6f754139fdcbf056d5dcf490e7cbd0cb1",
+   "version": "1.6.9",
+   "package": "laifaxin-leadgen-v1.6.9.zip",
+   "sha256": "a92290ca04d29cf92f1c2bce314d16ecd19d1cfa631d17d81029914a97affca8",
    "files": 13,
    "file_list_sha256": "2f569cb3f6e7242c6014914ac034210b6500a9aebfcf65f0c778a5a117f3c0e6"
   },
