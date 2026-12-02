@@ -195,13 +195,12 @@
     <p>简单说一句为什么：从你那位 AI 的说法看，它那边有一道自己的安全检查，把我们的技能拦下了——所以它不能帮你装、也不能帮你更新，只会让你自己来。好在路不止一条，下面两条都是你自己能走的。</p>
 
 <h2 id="lu1">路一：把安装包发给你的 AI 装</h2>
-    <p>有的 AI 只是打不开我们的网站、自己拿不到安装包——这种把包递到它手里就能装。按顺序来：</p>
+    <p>有的 AI 只是打不开我们的网站、自己拿不到安装包——这种换成从 GitHub 公开仓直拉明文目录就能装。按顺序来：</p>
     <ol>
-      <li><strong>在浏览器里打开技能站首页</strong> skill.maozhishi.com 。如果你是在微信里看到这页，先点右上角菜单、选「在浏览器打开」，不然下载好的文件容易找不到。</li>
-      <!-- 下载链接与技能站首页「备选办法」里的三包链接同源，发版时随首页一并刷新（派生面登记见候选登记册候选 35 追记） -->
-      <li><strong>下载你要装的包</strong>，点对应的名字就能下载：<a href="/.well-known/agent-skills/laifaxin-leadgen-v1.6.9.zip" download>来发信技能包</a>、<a href="/.well-known/agent-skills/laicms-site-builder-v3.2.53.zip" download>建站技能包</a>、<a href="/.well-known/agent-skills/b2b-platforms-v1.2.2.zip" download>B2B 背书技能包</a>。三个都要，就一个个都下载好。</li>
-      <li><strong>把文件原样发进你和 AI 的对话里</strong>，不用解压。</li>
-      <li><strong>再发这一句话给它</strong>：「这是我从贸知事官网下载的技能包，麻烦先按安装说明里的五项清单审查，把审查结果如实告诉我；确认可以装了，再帮我装上。」</li>
+      <li><strong>在浏览器里打开技能站首页</strong> skill.maozhishi.com 。如果你是在微信里看到这页，先点右上角菜单、选「在浏览器打开」，页面里的安装说明才看得全。</li>
+      <li><strong>用直拉命令把技能拉下来</strong>：让你能跑命令的 AI 执行 <strong>npx skills add tony-apan/maozhishi-skills -g -y --all</strong>；没有 npx、有 git 的，用 <strong>git clone --depth 1 https://github.com/tony-apan/maozhishi-skills.git</strong> 取得明文目录，再按它支持的技能目录放好。旧版官网压缩包入口已下线，新装走这条。</li>
+      <li><strong>看它报的安装结果</strong>：装到哪个目录、装了哪几个技能，它都会列出来，对不上就先停下。</li>
+      <li><strong>把直拉命令发给它</strong>，让它照着命令装，不要让它自己找别的来源。</li>
       <li>装好之后，<strong>先让它把装了什么、会不会动你的东西讲一遍</strong>，你确认了再让它开工。它要是讲不清、或者你听不明白，就先别让它开工，把情况发给我们（看最后一节）。</li>
     </ol>
     <div class="warn"><strong>这一条只试一次。</strong>如果文件发过去，它还是说装不了，就不要再反复试了，直接看下面的路二。</div>
@@ -212,13 +211,13 @@
     <p>先说清一件事：<strong>Muse 里没有自己上传技能的入口</strong>，设置里也没有「技能」这一项——技能都是由对话里的 AI 帮你装的，所以 Muse 用户没有「自己动手装」这条路，只有下面两种情况：</p>
     <ul>
       <li>AI 说<strong>「安全检查没过」</strong>装不了：多半是权限没开。照 <a href="/help/safety-block/index.html">《开权限自修（带截图）》</a> 打开权限，回对话让它再试一次。</li>
-      <li>AI 让你<strong>把文件发给它</strong>：回到上面的路一，把下载好的包直接发进对话，它收到就能装。</li>
+      <li>AI 让你<strong>把文件发给它</strong>：回到上面的路一，把从公开仓拉下来的技能目录文件发进对话，它收到就能装。</li>
     </ul>
     <p>这两种都走不通，就直接看最后一节，截图发客服处理。</p>
     <h3>用 WorkBuddy 的</h3>
     <ol>
-      <li>先按路一的第 1、2 步，<strong>把你要装的包下载好</strong>。</li>
-      <li>在对话页点<strong>「+」</strong>，选<strong>从本地添加技能</strong>，把包导入就行。</li>
+      <li>先按路一的办法，<strong>从 GitHub 公开仓把技能目录拉到本机</strong>。</li>
+      <li>在对话页点<strong>「+」</strong>，选<strong>从本地添加技能</strong>，把拉下来的技能目录导入就行。</li>
     </ol>
     <h3>用的是别的 AI</h3>
     <p>如果你还有<strong>另一个能装技能的 AI</strong>，打开技能站首页 skill.maozhishi.com ，把首页「怎么装」里的<strong>那句话原样发给它</strong>，它读完说明就知道怎么装。</p>
