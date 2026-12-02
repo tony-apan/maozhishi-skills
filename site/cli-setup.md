@@ -10,7 +10,7 @@
 
 | 技能用途 | 仓库目录 | 安装后技能标识（slug） |
 |---|---|---|
-| B2B 平台背书 | `b2b-platforms/` | `b2b_platforms` |
+| 免费 B2B 平台 | `b2b-platforms/` | `b2b_platforms` |
 | 独立站建站 | `laicms-site-builder/` | `laicms_site_builder` |
 | 来发信获客 | `laifaxin-leadgen/` | `laifaxin_leadgen` |
 

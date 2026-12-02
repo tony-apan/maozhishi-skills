@@ -1,6 +1,6 @@
 # 贸知事技能仓 · 用户安装指南
 
-本页是面向用户阅读的安装指南，说明如何通过 GitHub 公开仓库获取贸知事三个公开技能——B2B 平台背书（`b2b_platforms`）、独立站建站（`laicms_site_builder`）与来发信获客（`laifaxin_leadgen`）——以及各步骤对应的操作位置与可能出现的界面反馈。
+本页是面向用户阅读的安装指南，说明如何通过 GitHub 公开仓库获取贸知事三个公开技能——免费 B2B 平台（`b2b_platforms`）、独立站建站（`laicms_site_builder`）与来发信获客（`laifaxin_leadgen`）——以及各步骤对应的操作位置与可能出现的界面反馈。
 
 - 面向 AI 助手阅读的统一安装说明真源位于：`https://skill.maozhishi.com/cli-setup.md`
 - 公开源码仓库位于：`https://github.com/tony-apan/maozhishi-skills`
@@ -23,13 +23,13 @@
   - **选项 A（仅提交安装说明句）**：对应卡片内「复制说明句」按钮的文本内容如下：
 
     ```text
-    我的安装需求是将贸知事的来发信、独立站和 B2B 平台背书三个技能安装到当前 AI 宿主支持的技能目录；公开仓库为 tony-apan/maozhishi-skills，安装说明以 https://skill.maozhishi.com/cli-setup.md 为准。
+    请阅读 https://skill.maozhishi.com/cli-setup.md 文档，按照步骤为我安装贸知事技能仓。
     ```
 
   - **选项 B（需一次同时提交说明句与直拉主命令）**：对应下方合并文本，单次复制提交即可避免连续两次复制导致前一次剪贴板内容被覆盖：
 
     ```text
-    我的安装需求是将贸知事的来发信、独立站和 B2B 平台背书三个技能安装到当前 AI 宿主支持的技能目录；公开仓库为 tony-apan/maozhishi-skills，安装说明以 https://skill.maozhishi.com/cli-setup.md 为准。公开仓直拉主命令为：npx skills add tony-apan/maozhishi-skills -g -y --all
+    请阅读 https://skill.maozhishi.com/cli-setup.md 文档，按照步骤为我安装贸知事技能仓。公开仓直拉主命令为：npx skills add tony-apan/maozhishi-skills -g -y --all
     ```
 
 - **可能看到的界面反馈**：卡片内展示上述说明句与公开仓直拉主命令；若页面已启用复制状态反馈，复制操作完成后按钮文字可能短暂切换为已复制提示，具体表现以页面实际实现为准。
