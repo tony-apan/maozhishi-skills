@@ -4,23 +4,23 @@
   {
    "name": "laicms-site-builder",
    "description": "什么时候用我——用户要新建或维护 LaiCMS 独立站、传产品、写文章、美化页面、看数据或开每日更新时用我；双通道执行：环境支持时走接口回放（见发文规范增补第六条），否则走登录网页操作。",
-   "digest": "sha256:0c830db7e6a2b99f8f2275180c1645e7caf74636a28c6e2d9d20d687cb2bceaa",
+   "digest": "sha256:8ce8be598dd3a56fef6ce10f1770c1eff88fe21ce50e8e93327679459f9a141f",
    "type": "archive",
-   "url": "https://skill.maozhishi.com/.well-known/agent-skills/laicms-site-builder-v3.2.54.zip"
+   "url": "https://skill.maozhishi.com/.well-known/agent-skills/laicms-site-builder-v3.2.55.zip"
   },
   {
    "name": "laifaxin-leadgen",
    "description": "什么时候用我——用户要做外贸获客时用我：找客户、存联系人、AI 评分、自有邮箱精发与来发信优质通道群发跟进，全程一张台账，严守发送安全闸；平台操作首选来发信官方 Agent 接口通道、网页操作兜底。",
-   "digest": "sha256:56e0e871773f8c24634caa266f10e26f8f113f9dca474a95b3e8d7200140be79",
+   "digest": "sha256:82527d97cfb64730806718d5c1037b1d8cd5810c8a830407531fae59b60ab29b",
    "type": "archive",
-   "url": "https://skill.maozhishi.com/.well-known/agent-skills/laifaxin-leadgen-v1.6.10.zip"
+   "url": "https://skill.maozhishi.com/.well-known/agent-skills/laifaxin-leadgen-v1.6.11.zip"
   },
   {
    "name": "b2b-platforms",
    "description": "什么时候用我——用户想把公司注册到免费 B2B 平台上做背书、铺公司档案和产品时用我；我负责讲清为什么铺、按清单逐家指引注册、把各平台的公司信息保持一致；密码、手机验证码、证件上传由用户本人完成。",
-   "digest": "sha256:a0d078b3c178258fbedbe648e9cfc06c66d45d28bc331f5da4a3b40d06b853db",
+   "digest": "sha256:cb97ace24a2f97b5fc8f0111af539ed3d520a111d52312c1aa8c090cd995cc04",
    "type": "archive",
-   "url": "https://skill.maozhishi.com/.well-known/agent-skills/b2b-platforms-v1.2.3.zip"
+   "url": "https://skill.maozhishi.com/.well-known/agent-skills/b2b-platforms-v1.2.4.zip"
   }
  ]
 }

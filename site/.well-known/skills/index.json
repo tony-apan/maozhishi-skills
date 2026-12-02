@@ -6,11 +6,20 @@
    "files": [
     "SKILL.md",
     "contact-guide.md",
+    "skill.yaml",
+    "start-card.md",
     "references/ai-api-and-language.md",
     "references/allincms-docs-index.md",
     "references/backup-continuity-spec.md",
     "references/beauty-review.md",
     "references/beginner-guide.md",
+    "references/laicms-platform-guide.md",
+    "references/module-standards.md",
+    "references/onboarding-flow.md",
+    "references/rename-cleanup-contract.md",
+    "references/seo-geo-optimization.md",
+    "references/social-sharing.md",
+    "references/style-profiles.md",
     "references/guide-images/b1-sites.png",
     "references/guide-images/b2-dashboard.png",
     "references/guide-images/b3-editor.png",
@@ -21,16 +30,7 @@
     "references/guide-images/f4-article.png",
     "references/guide-images/f5-contact.png",
     "references/guide-images/g1-github-home.png",
-    "references/guide-images/g2-github-skill.png",
-    "references/laicms-platform-guide.md",
-    "references/module-standards.md",
-    "references/onboarding-flow.md",
-    "references/rename-cleanup-contract.md",
-    "references/seo-geo-optimization.md",
-    "references/social-sharing.md",
-    "references/style-profiles.md",
-    "skill.yaml",
-    "开工卡.md"
+    "references/guide-images/g2-github-skill.png"
    ]
   },
   {
@@ -38,28 +38,28 @@
    "description": "什么时候用我——用户要做外贸获客时用我：找客户、存联系人、AI 评分、自有邮箱精发与来发信优质通道群发跟进，全程一张台账，严守发送安全闸；平台操作首选来发信官方 Agent 接口通道、网页操作兜底。",
    "files": [
     "SKILL.md",
+    "skill.yaml",
+    "start-card.md",
+    "references/account.md",
     "references/agent-channel.md",
     "references/backup-continuity-spec.md",
     "references/beginner-guide.md",
+    "references/content.md",
+    "references/data-ledger.md",
+    "references/governance.md",
+    "references/installation-update.md",
     "references/known-issues.md",
     "references/laifaxin-platform-guide.md",
+    "references/leadgen.md",
     "references/mailbox-binding-guide.md",
-    "references/onboarding-flow.md",
+    "references/onboarding-auth-channel.md",
+    "references/onboarding-wizard.md",
+    "references/operations.md",
     "references/rename-cleanup-contract.md",
-    "references/section-resolution.md",
+    "references/sending.md",
     "references/tag-dictionary.md",
-    "skill.yaml",
-    "开工卡.md"
-   ]
-  },
-  {
-   "name": "b2b-platforms",
-   "description": "什么时候用我——用户想把公司注册到免费 B2B 平台上做背书、铺公司档案和产品时用我；我负责讲清为什么铺、按清单逐家指引注册、把各平台的公司信息保持一致；密码、手机验证码、证件上传由用户本人完成。",
-   "files": [
-    "SKILL.md",
-    "references/backup-continuity-spec.md",
-    "references/platforms.md",
-    "开工卡.md"
+    "references/section-resolution/archive-v1.6.10.md",
+    "references/section-resolution/current.md"
    ]
   }
  ]

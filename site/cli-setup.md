@@ -2,7 +2,7 @@
 
 本文档位于 `https://skill.maozhishi.com/cli-setup.md`，是贸知事公开技能面向 AI 助手的统一安装说明真源。
 
-贸知事公开技能托管于 GitHub 公开仓库 `https://github.com/tony-apan/maozhishi-skills`。公开仓库中的各技能内容本身均为明文文档与配套图片等资源文件，不含可执行脚本或二进制程序（上述内容形态说明仅针对技能内容本身，不包括运行环境中调用的 `npx` 等外部安装工具）。技能可按用户实际需要全量安装、单个安装，或用于更新本地早期版本。各技能当前版本以公开仓库为准，本文档不固定列示版本号。
+贸知事公开技能托管于 GitHub 公开仓库 `https://github.com/tony-apan/maozhishi-skills`。公开仓库中的各技能内容本身均为明文目录与纯文本文档集合，不含可执行脚本或二进制程序（上述纯文本说明仅针对技能内容本身，不包括运行环境中调用的 `npx` 等外部安装工具）。技能可按用户实际需要全量安装、单个安装，或用于更新本地早期版本。各技能当前版本以公开仓库为准，本文档不固定列示版本号。
 
 ## 仓库位置与技能清单
 
@@ -10,15 +10,15 @@
 
 | 技能用途 | 仓库目录 | 安装后技能标识（slug） |
 |---|---|---|
-| 免费 B2B 平台 | `b2b-platforms/` | `b2b_platforms` |
+| B2B 平台背书 | `b2b-platforms/` | `b2b_platforms` |
 | 独立站建站 | `laicms-site-builder/` | `laicms_site_builder` |
 | 来发信获客 | `laifaxin-leadgen/` | `laifaxin_leadgen` |
 
-各技能的当前发布版本以 GitHub 公开仓库及仓内版本登记为准。本仓各技能 `SKILL.md` 的 frontmatter 均包含 `version` 字段登记；版本判定按版本三读口径执行，以本机已装技能 `SKILL.md` 的 `version`、待装目录内 `SKILL.md` 的 `version`，以及公开仓库的 `release-manifest.json`（`latest` 与各技能条目）、仓根 `VERSION` 与同版 `SKILL.md` 登记为准（本文档不固定列示版本号）。
+各技能的当前发布版本以公开仓库及仓内发布元数据为准。按现行发布规范，技能内 `SKILL.md` 的 frontmatter 仅包含 `name` 与 `description` 字段、不包含 `version` 字段，不作为版本判定真源；仅凭 `SKILL.md`、本文档或单一页面信息无法确定本地已安装版本。本地已安装版本与公开仓库当前版本的比较，以可核实的本地版本记录或对应发布元数据为依据。
 
 ## 主安装方式与目录结构
 
-常规安装主路采用 GitHub 公开仓直拉方式（以下直拉命令适用于初次安装；若本机已有已装版本，执行直拉命令前须先按对应技能的更新规则完成装前目的分诊、版本判定、更新前三查与备份）。
+常规安装主路采用 GitHub 公开仓直拉方式。
 
 全量全局安装对应以下命令：
 
@@ -36,9 +36,9 @@ npx skills add tony-apan/maozhishi-skills --skill laifaxin_leadgen -g -y
 
 运行环境与落盘结构说明如下：
 
-- 通过 `npx skills add` 从公开仓库拉取需要可用的 `Node.js`（含 `npx`）、`git` 以及可访问 `github.com` 的网络环境；具体依赖版本及不含 `-g` 的项目级安装范围与目录映射，以所用工具当前官方说明为准。
+- 通过 `npx skills add` 从公开仓库拉取需要可用的 `Node.js`（含 `npx`）、`git` 以及可访问 `github.com` 的网络环境；具体依赖版本及不含 `-g` 的项目级安装范围与目录映射，以所用工具当前官方说明及 Phase 3 实测定稿内容为准。
 - 全局安装落盘后，明文技能文件通常存放于当前用户主目录的技能路径（例如 `~/.agents/skills/<技能标识>/`），并按宿主工具约定在对应宿主技能目录建立目录或软链接（例如 `.claude/skills/<技能标识>`）。具体目录层级、命名及已有安装的覆盖方式取决于工具实现与宿主约定。
-- 在具备 `git` 但未配置 `npx` 的终端环境中，可通过 `git clone --depth 1 https://github.com/tony-apan/maozhishi-skills.git` 获取公开仓库的明文目录，并按宿主支持的技能目录约定存放对应技能子目录（该存放路径适用于初次安装；若目标技能目录已有已装版本，覆盖或同步前须先按对应技能的更新规则完成装前目的分诊、版本判定、更新前三查与备份）。
+- 在具备 `git` 但未配置 `npx` 的终端环境中，可通过 `git clone --depth 1 https://github.com/tony-apan/maozhishi-skills.git` 获取公开仓库的明文目录，并按宿主支持的技能目录约定存放对应技能子目录。
 - 在无终端环境的纯对话场景中，直接读取仓库单个 `SKILL.md` 文件仅属于文本阅读，不等同于包含配套参考文件在内的完整本地安装。
 
 ## 安装完成后的状态
@@ -56,10 +56,10 @@ npx skills add tony-apan/maozhishi-skills --skill laifaxin_leadgen -g -y
 - **装后确认与业务平台授权**：账号关联、平台授权与开工自检均不属于安装完成的前置条件。具体的装后确认项、适用范围、平台授权办理路径与凭据处理规则，以公开仓库内各技能自身的 `SKILL.md`、`开工卡.md` 及对应 `references/` 文档（如 `references/onboarding-flow.md` 及各平台指南文档）为准。
 - **数据备份与换账号接续**：工作区数据备份与换账号接续不属于安装完成的前置条件，不与文件落盘绑定。具体的数据分层、备份方式、状态定义与换账号恢复规则及适用条件，以公开仓库内各技能配套的备份与换账号接续文档（`references/backup-continuity-spec.md`）为准。
 
-## 日常更新与旧来源迁移
+## 日常更新与旧来源迁移（尚未定稿）
 
-- **日常更新机制**：日常更新方式为重跑 GitHub 公开仓直拉安装命令（全量 `npx skills add tony-apan/maozhishi-skills -g -y --all`，或按技能单装 `npx skills add tony-apan/maozhishi-skills --skill <技能标识> -g -y`），该路径已实测可装可更新（全量与按技能单装抽验均退出码 0、技能标识相符）；各技能更新前的版本判定、核验与备份前置按各技能自身更新规则执行。说明：已验证范围仅覆盖重跑公开仓直拉安装命令，未验证 `skills` 工具的内置更新行为。
-- **旧来源迁移**：此前经由旧版入口安装过旧版或异名技能（例如旧入口下的 `laifaxin` 对应公开仓的 `laifaxin_leadgen`）时，走迁移直拉前须先按对应技能的更新规则完成装前目的分诊、版本判定、更新前三查与备份，按以下一般步骤迁移：① 先备份原有本地技能目录，避免影响既有本地记录或配置；② 核对原有技能目录的来源与 `SKILL.md` 版本登记；③ 通过上方 GitHub 公开仓直拉安装命令安装新版；④ 确认新落盘的技能目录与 `SKILL.md` 版本无误后，再清理旧目录。
+- **日常更新机制**：通过 GitHub 公开仓安装后的日常更新方式、工具内置更新行为及来源锁定表现，目前尚未完成 Phase 3 实测验证，本部分内容尚未定稿；对外正文定稿前将依据实测结果补齐依据与说明。
+- **旧来源迁移**：此前经由旧版入口安装过旧版或异名技能（例如旧入口下的 `laifaxin` 对应公开仓的 `laifaxin_leadgen`）时，具体的迁移步骤与同名冲突处理细则同样待 Phase 3 实测完成后定稿；一般原则是在核对新目录文件完整前保留原有本地目录备份，避免影响既有本地记录或配置。
 
 ## 未完成安装的常见情形
 
@@ -79,8 +79,8 @@ npx skills add tony-apan/maozhishi-skills --skill laifaxin_leadgen -g -y
 
 技术支持邮箱：`help@zhijixinxi.com`。
 
-## 旧版入口（不再作为安装分发入口）
+## 旧版入口（将于后续退役）
 
-原托管于 `skill.maozhishi.com` 的旧分发文件与索引（含对应校验文件）已从站点清出、不再提供安装分发；`https://agent.laifa.xin` 亦属于旧版入口，**已不作为安装分发入口**。
+原托管于 `skill.maozhishi.com` 的 `.zip` 技能归档包与发现索引（`https://skill.maozhishi.com/.well-known/agent-skills/index.json` 及对应校验文件），以及 `https://agent.laifa.xin` 均属于旧版分发入口，**保留，将于后续分阶段退役**。
 
-当前唯一安装入口为 GitHub 公开仓（`tony-apan/maozhishi-skills`）直拉方式；旧来源迁移相关说明见上方「日常更新与旧来源迁移」一节。
+过渡期间，上述旧版入口仅作为既有存量安装的兼容参考保留，不再作为新安装的主入口；经由旧入口安装的用户可在过渡期内逐步切换至 GitHub 公开仓（`tony-apan/maozhishi-skills`）直拉方式。具体退役时间与安排将另行通过站点公告说明。
