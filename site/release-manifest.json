@@ -1,6 +1,17 @@
 {
- "latest": "1.6.13",
+ "latest": "1.6.14",
  "releases": [
+  {
+   "version": "1.6.14",
+   "date": "2026-12-02",
+   "skills": {
+    "laifaxin-leadgen": "1.6.12",
+    "laicms-site-builder": "3.2.55",
+    "b2b-platforms": "1.2.4"
+   },
+   "summary": "来发信 1.6.12 对抗审查修复全量落地，授权、脱敏与发送口径对齐",
+   "renames": []
+  },
   {
    "version": "1.6.13",
    "date": "2026-12-02",

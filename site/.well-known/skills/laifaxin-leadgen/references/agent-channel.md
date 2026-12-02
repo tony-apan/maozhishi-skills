@@ -1,4 +1,4 @@
-<!-- 包内文件版本标识：laifaxin-leadgen v1.6.11 -->
+<!-- 包内文件版本标识：laifaxin-leadgen v1.6.12 -->
 ---
 doc_id: laifaxin-agent-channel
 title: 官方 Agent 通道（接口映射与调用纪律）
@@ -16,11 +16,11 @@ owner: 贸知事
 
 ## 接入与授权（细则在 `references/onboarding-auth-channel.md#OB-AUTH`、`references/onboarding-auth-channel.md#OB-LOGIN-ENTRY`）
 
-1. 安装：本技能要求通过命令 `npx skills add tony-apan/laifaxin-agent -g -y` 安装官方 Agent 技能包，来源仓库为 `tony-apan/laifaxin-agent`。官网与接入站原有的 zip 下载入口及发现索引均已下线，不再沿用这些入口获取压缩包后手工安装的旧流程。
+1. 安装：本技能要求通过公开仓官方命令路单一路径 `npx skills add tony-apan/laifaxin-agent -g -y` 安装官方 Agent 技能包，来源仓库为 `tony-apan/laifaxin-agent`。官网与接入站原有的 zip 下载路径已从新版安装／更新路径退役（官网 `.well-known` 索引面仅作老版本技能更新链兼容保留，不作为新版取包路径），不再沿用压缩包手工安装的旧流程。
 2. 配置与授权：按 `references/onboarding-auth-channel.md#OB-AUTH` 的两段点选办——先由用户选谁打开（云端打开／本人自开），云端路径再选最终办理方式（代点／我自己点允许／改自开／取消）。口头/文字委托只触发选项展示，不算取得委托；代点只在用户于本轮第二段有效点选「授权 AI 代办本次连接」（代点同意成立）后才可执行，未取得代点同意成立不得代点。展示选项不等于取得代点委托。授权链接与用户码**原样**发给用户（只在与用户本人的对话里发）；官方工具在用户本机完成凭据的交换与保存（AI 不接触凭据本身）；完成认定按 `references/onboarding-auth-channel.md#OB-AUTH` 共同规则（收尾读回须绑本轮请求），账号与工作空间读回正确才算连上。核验门、摘要、能力分流、红线与真人验证处置的细则全在 `references/onboarding-auth-channel.md#OB-AUTH`，本文件不另立口径。
 3. 查连接状态只读官方工具的输出（凭据字段由其自动遮盖）；万一见到未遮盖的凭据值，立即停手、不复制、不记录、不写进任何文件。凭据由官方工具保存在用户本机（权限受限的配置文件），**本 skill 不读取、不保存、不经手**；有效期 30 天、无自动续期（到期提示与平台待确认口径见 `references/account.md#ACC-CRED-EXPIRY`），到期按第 2 步重新办理：重新选择路径，走云端代点的须取得本轮代点同意成立，自开与本人确认按各自规则执行。撤销路径（实站核正）：授权确认页底部有「管理已授权应用」入口，点开即达已授权应用管理页（`api.laifaxin.com/account/authorized-apps`），用户可随时在那里撤销。
 4. 授权失败或过期：把平台返回的提示如实告诉用户，重新进入 `references/onboarding-auth-channel.md#OB-AUTH` 流程、重新选择路径；**不改用密码登录、不读取浏览器 Cookie 或会话**（官方连接口径，与 R23 一致）。
-5. 宿主跑不了本机脚本时本通道不可用，按 `references/onboarding-auth-channel.md#OB-CAPABILITY` 降级卡全面回网页操作。
+5. 宿主跑不了本机脚本时本通道不可用，按 `references/onboarding-auth-channel.md#OB-CAPABILITY` 降级卡进入受限网页降级路径（仅限查状态、改设置、少量应急补发等小量操作，批量发送、批量保存与新建营销群发任务严禁在降级路径执行，见 `SKILL.md#HR-05` 与 `references/sending.md#SD-CHANNEL-GUARD`）。
 
 ## 接口映射（证据等级按 R26 标注）
 
@@ -44,7 +44,7 @@ owner: 贸知事
 | 邮箱验证（只用于一对一精发，见 `references/leadgen.md#LG-SAVE-VERIFY` 验证闸） | /contacts/contacts/verify（批量选区形状：{selectAll:false, selectKeys:[cid…], selectSort:{}, selectTotal:n}，一次提交只回一个 backendId） | 实测（2026-11-18：单个联系人提交后接口约 2.5 秒返回任务号，回读联系人 verify_status=valid、verify_time 已刷新；2026-11-19：2 人批量选区提交约 3 秒落回；落回时延不稳定——另有样本 150 秒未落回、300 秒不变，响应体不带结果、须按 `references/leadgen.md#LG-SAVE-VERIFY` 回读协议回读；大批量耗时未测） |
 | 格式检查（非验证） | /tools/email-address-check | 定性实测（2026-11-19：只验邮箱格式，对不存在的域名同样返回 success，不返回有效性结论；源码口径为群发回信地址格式校验——**禁止当邮箱验证用**，验证一律走 /contacts/contacts/verify） |
 | 智能跟进计划 | /sequences/*（建/步/激活/报表）；**加人分流写死**：往计划加**指定联系人**用 /contacts/contacts/sequence-add，按视图/标签**整批**加入才用 /sequences/contact-add，两口不许混用；**建步配方**（官方配方口径）：step-create 的 senders 传发件身份 _id（取 /mailbox/sender-list 的 _id），传单发用的完整发件标识会回「发送者错误」 | 读：实测｜写：契约级（未实测） |
-| 群发任务 | 建/删/启/停：/tasks/mass/add、/tasks/mass/delete、/tasks/mass/drop、/tasks/mass/multi-delete、/tasks/mass/multi-drop、/tasks/mass/start、/tasks/mass/stop；计数：/tasks/mass-count；任务输入回读：/tasks/mass-info；配置：/tasks/get-mass-config、/tasks/save-mass-config；撤销：/tasks/mass-revoke | 读接口实测；写接口仅实测到校验失败路径（2026-11-19：mass-count 与 get-mass-config 真调成功；mass/add 按官方前端源码的向导草稿体提交——模板为空回「邮件模板为空」、收件人为空回「任务对象为空」，零收件人建不了任务）；**成功建任务未实测**——首次正式建群发时，先以 sendAtOnce=false＋未来时间提交**已经用户确认的真实任务**（收件人与内容都已确认），回读 mass-info 核对（任务状态为未发送/待启动、收件数与选区一致）无误、经用户点头才 start，不许拿未确认的名单试发。**口径写死**：mass/add 是提交动作（带 sendAtOnce/timeStart，官方随附说明原文口径），接口全量目录（417 个端点）与官方前端源码里都没有「只存草稿不提交」的端点（此全量断言待专项核验，登记 BK-148-观2）——用户只说「先准备、不要发」时只存本机方案与模板、不调这个接口，只做选区核对（mass-count）并回报；limitNum:0 表示不限量、不是零封；**重发已有任务时读 /tasks/mass-info 的任务输入**（不要拿统计口 /marketing/task-details 当任务输入读）；请求体字段与网页向导草稿同构（name/mode/match/exclude/contentsIds/attIds/filters/logic/keyword/selectOption/selectSort/selectKeys/selectTotal/skipNum/limitNum/channel/senders/track/timeSleep/fromName/replyTo/proxy/attNormal/sendAtOnce/timeStart/aiGuard），contentsIds 须给真实模板 id、收件人选区须非空（先用 /tasks/mass-count 按同口径数字段数确认 >0 再提交） |
+| 群发任务 | 建/删/启/停：/tasks/mass/add、/tasks/mass/delete、/tasks/mass/drop、/tasks/mass/multi-delete、/tasks/mass/multi-drop、/tasks/mass/start、/tasks/mass/stop；计数：/tasks/mass-count；任务输入回读：/tasks/mass-info；配置：/tasks/get-mass-config、/tasks/save-mass-config；撤销：/tasks/mass-revoke | 读接口实测；写接口仅实测到校验失败路径（2026-11-19：mass-count 与 get-mass-config 真调成功；mass/add 按官方前端源码的向导草稿体提交——模板为空回「邮件模板为空」、收件人为空回「任务对象为空」，零收件人建不了任务）；**成功建任务未实测**——首次正式建群发时，先以 sendAtOnce=false＋未来时间提交**已经用户确认的真实任务**（收件人与内容都已确认），回读 mass-info 核对（任务状态为未发送/待启动、收件数与选区一致）无误、经用户点头才 start，不许拿未确认的名单试发。**口径写死**：mass/add 是提交动作（带 sendAtOnce/timeStart，官方随附说明原文口径），接口全量目录（417 个端点）与官方前端源码里暂未见「只存草稿不提交」的端点（该全量结论待后续专项核验）——用户只说「先准备、不要发」时只存本机方案与模板、不调这个接口，只做选区核对（mass-count）并回报；limitNum:0 表示不限量、不是零封；**重发已有任务时读 /tasks/mass-info 的任务输入**（不要拿统计口 /marketing/task-details 当任务输入读）；请求体字段与网页向导草稿同构（name/mode/match/exclude/contentsIds/attIds/filters/logic/keyword/selectOption/selectSort/selectKeys/selectTotal/skipNum/limitNum/channel/senders/track/timeSleep/fromName/replyTo/proxy/attNormal/sendAtOnce/timeStart/aiGuard），contentsIds 须给真实模板 id、收件人选区须非空（先用 /tasks/mass-count 按同口径数字段数确认 >0 再提交） |
 | 精发/收信/回复/追踪 | /mails/*（列表/打开/存稿/发送/状态/追踪） | 读：实测｜写：单发已实测（官方包配方，见「单发配方要点」）、其余契约级 |
 | 每月权益领取（`references/account.md#ACC-MONTHLY-GIVE`） | /expenses/give-status（查）、/expenses/give-get（领） | 读：实测｜领：契约级（未实测） |
 | 点数/费用读数与算账口径 | /account/*、/expenses/*。**余额三口定位**：本月赠送桶看 /expenses/give-status 的 creditCount、总持有看 /tasks/mass-count 响应的 creditCount、流水查 /expenses/billing/show（须带 filter{source:'total'} 并按时间倒序，空 filter 回空列表）；**扣点口径**：建群发任务不扣点、不预留，实际发送时按封扣（流水 source=send、−1/封；**不存在域名/未验证地址被计入任务后、真发时扣不扣点未验，不许按已扣口径向用户报账**）；AI 推演建产品与生成客群各 −2 点（流水 source='ai'） | 读实测（扣点口径为 2026-11-19 全量对账三余额口互证＋逐笔流水样本） |
@@ -147,8 +147,8 @@ owner: 贸知事
 | --- | --- | --- |
 | HTTP 500，`message: "Internal Server Error"`，不写明缺什么 | 多半是请求参数没给全（缺参 500 家族的典型长相）；也可能是该口自身的服务端问题（如个人工作区调企业档案） | ① 先回预检表逐项核对、按配方补齐再发一次；② 参数已齐仍 500 → 停手，不要原样重试硬闯，按调用纪律对账，能回网页完成的回网页，并把请求体与返回原文记进台账待报平台 |
 | HTTP 422，报错里写明字段名（如 `"belongTo" 是必须的`、缺 `selectTotal`、pageSize 过小） | 平台把缺什么说清楚了，这是正常参数校验 | 照报错把字段补上再发；422 是好报错，不许当故障上报 |
-| HTTP 403，`access_denied`「此操作不在应用授权范围内，请在网页中操作」 | 这个接口没开放给 Agent 通道（实测：查验证进度的 `/operation/backend-progress` 就是这种） | 不要换参数重试；该操作回网页完成，并向用户说明「这个功能接口没开放，我改走网页操作」 |
-| HTTP 401/403 或 HTTP 203 且 `success: false`（未授权类） | 授权过期或作用域不够 | 停该操作，按 `references/onboarding-auth-channel.md#OB-AUTH` 重新选择路径办理授权（只报告状态、用户选定前不启动）；不换凭据、不换工作区硬闯（R29） |
+| HTTP 403，`access_denied`「此操作不在应用授权范围内，请在网页中操作」 | 须先核实是否属接口能力未开放（实测：查验证进度的 `/operation/backend-progress` 属已核实接口未开放） | 不要换参数重试；按下方「降级规则」三分判定正文处置：已核实为接口能力未开放且当前身份有权办理的小量操作，可走受限网页降级并向用户说明（批量发送、批量保存与新建营销群发任务严禁走降级）；属正式权限拒绝或性质未明的保持停止、向用户显名、不降级 |
+| HTTP 401/403 或 HTTP 203 且 `success: false`（未授权类） | 未授权类响应（须按三分判定区分接口未开放／凭据失效或会话过期／正式权限拒绝或性质未明） | 先停该操作，按下方「降级规则」三分判定正文处置；不换凭据、不换工作区硬闯（R29） |
 | `success: false` 且 message 是明确业务话（如买 `vip_month` 时提示已是 SVIP） | 不是故障，是平台在拒绝这笔业务，理由已写明 | 把理由用人话转告用户，按用户意思换方案（如改买其他档），不要重试同一单 |
 | 买点数包下单 `POST /expenses/pay/order-create`（`goodsType: "creditCount"`）回 HTTP 500 | 平台该商品的接口下单目前是坏的（本方实测那次已回查确认：订单没建上、没扣费，不是用户的问题）；但 500 也可能发生在订单已建成、只是响应失败时 | **不要反复下单**；先回读订单与点数余额确认到底建成没有、扣费没有：确认未建成 → 告诉用户「点数包现在接口买不了，请到网页端买，扫码就能付」，并把本次失败记台账待报平台，用户在网页买完后回读余额确认到账；确认不了 → 先停手、把情况如实告诉用户再定，不许在没确认前就引导去网页重复购买 |
 | `success: true` 但回读查无此事（如附件登记对 store 类文件 id 回成功、附件库里却没有这一行） | 假成功：接口收了不该收的输入、又不报错 | 凡写操作一律回读验证才算完成（调用纪律既有口径）；回读对不上 → 按未完成处置：附件登记改走 att 类上传拿到的 file id，或回网页处理，并记台账 |
@@ -160,7 +160,7 @@ owner: 贸知事
 
 ## 单发配方要点（官方包实测，2026-11-17/18）
 
-证据等级：**已实测（官方包配方）**——来源为官方 Agent 包 `references/workflows.md`「单发直发配方」，2026-11-17/18 在个人工作区（本机账号、仅系统账号、无绑定邮箱）经网页端与 API 双路实测发通并多轮修订；本 skill 侧首次使用仍按 `references/sending.md#SD-CHANNEL-GUARD` 口径先小步验证。绑定邮箱通道的 `maid/sender` 取法见下（以 `/mails/accounts-list` 行与已发送记录为准），自有通道经 API 发送未逐项实测。
+证据等级：**已实测（官方包配方）**——来源为外包 `tony-apan/laifaxin-agent` 的 `references/workflows.md`「单发直发配方」（该文件为外包文件，不在本包 `laifaxin-leadgen` 发布树内，调用细节按该外包现行版为准），2026-11-17/18 在个人工作区（本机账号、仅系统账号、无绑定邮箱）经网页端与 API 双路实测发通并多轮修订；本 skill 侧首次使用仍按 `references/sending.md#SD-CHANNEL-GUARD` 口径先小步验证。绑定邮箱通道的 `maid/sender` 取法见下（以 `/mails/accounts-list` 行与已发送记录为准），自有通道经 API 发送未逐项实测。
 
 - **接口与标准请求体模板**：`POST /mails/sendmail-add`，与普通写信共用，无需先建模板或任务。最小请求体六个字段缺一不可：`maid`、`sender`、`to`、`subject`、`html`、`sendAtOnce`；批量与精发实操统一显式带上 `single` 与 `track`。标准请求体模板如下（**严禁删去 `to` 字段的尖括号**）：
 
@@ -204,7 +204,7 @@ owner: 贸知事
 
 平台接口的部分返回会带两个额外字段：`code`（情形代码，机器可读）与 `ai_hint`（给 AI 的一句话指引，写清原因与建议动作）。这不是报错字段，平台是在提醒有更合适的走法；收到后先确认本次操作结果：返回里有状态字段的按状态字段对账，状态缺失或结果不明的先查状态对账（与 R29 同口径）；确认结果后，再按结果处理当前操作、按指引调整后续安排。处置口径写死：
 
-- **查看额度五分支 `ai_hint`（候选 75 ＋ M2）**：额度查询及查看接口返回的五分支 `ai_hint`（含当前用户身份、免费额度剩余、自动扣点开关状态、超出单价 1 点/次、点数余额与 5 句分支引导），其资格层、结果层与矛盾裁决的唯一真源在 **`references/account.md#ACC-QUOTA-LOOP`（规范 ID：`QUOTA-CLOSED-LOOP`）**，本文件不另立第二份规则。
+- **查看额度五分支 `ai_hint`**：额度查询及查看接口返回的五分支 `ai_hint`（含当前用户身份、免费额度剩余、自动扣点开关状态、超出单价 1 点/次、点数余额与 5 句分支引导），其资格层、结果层与矛盾裁决的唯一真源在 **`references/account.md#ACC-QUOTA-LOOP`（规范 ID：`QUOTA-CLOSED-LOOP`）**，本文件不另立第二份规则。
 - **默认按指引改道**：指引管的是后续安排——已经成功执行的当次操作不重做、不撤销（结果按状态对账确认即可）；此后同类操作按指引调整走法（例如同量级的发送改走单发、不再重复建小群发任务）。不许看一眼就丢开、按原路继续。
 - **按代码处置**：情形代码是处置的锚（下列代码值是我方建议值、平台尚未确认；实际处置以平台返回代码的语义为准，语义对上就按本节处置）。`SMALL_BATCH_USE_SINGLE`（小批量群发改单发）→ 后续同类批次改走系统通道单发逐封发（配方见本文件「单发配方要点」）；当次仅在状态对账确认原操作未执行、且未生成可继续发送的任务或预约后，才可改单发；已成功创建的任务或已成功发送的邮件不因本提示另行单发，结果未明时不另行提交。`SINGLE_VIA_BOUND_MAILBOX`（单发走了绑定邮箱）→ 后续冷发改走系统通道，绑定邮箱留给客户回复后的跟进；当次适用上述结果对账与不重复执行口径。指引里没写清的目标接口与参数不许猜，按本文件既有配方与各分线既有口径走。
 - **例外**：用户明确要求按原路执行的，照用户要求办，但在日报里显名（收到的代码、未改道的理由）。
@@ -221,11 +221,16 @@ owner: 贸知事
 
 ## 降级规则
 
+**未授权类响应三分判定规则（规范正文，`references/onboarding-auth-channel.md#OB-LOGIN-ENTRY` 引用本条）**：接口返回未授权类响应（HTTP 401/403 或 HTTP 203 且 `success: false` 等）时，先立即停止该操作（不换凭据、不换工作区 ID 硬闯），并严格先分三类再处置：
+- **(a) 已核实为接口能力未开放且当前身份有权办理的小量操作**：可走受限网页降级并向用户显名说明（仅限查状态、改设置、少量应急补发等小量操作；**批量发送、批量保存、新建营销群发任务严禁走降级路径**，见 `SKILL.md#HR-05` 与 `references/sending.md#SD-CHANNEL-GUARD`）；
+- **(b) 凭据失效／会话过期**：一律回授权流程 `references/onboarding-auth-channel.md#OB-AUTH` 报告状态并由用户重新选择路径办理授权，**不降级**；
+- **(c) 正式权限拒绝或性质未明**（含平台／宿主正式安全拒绝、作用域拒绝或无法核实拒绝性质的情形）：**保持停止、向用户显名，不降级**（属平台或宿主安全拦截的同守 `SKILL.md#HR-14`）。
+
 | 情形 | 处置 |
 | --- | --- |
-| 接口返回未授权/作用域拒绝（401/403/203 等） | 停该操作 → 回网页完成 → 向用户说明原因；不换凭据、不换工作区 ID 硬闯 |
-| 凭据到期/失效 | 按 `references/onboarding-auth-channel.md#OB-AUTH` 重新选择路径办理授权；走不通则全面回网页操作 |
-| 通道整体不可用（宿主限制、装不上） | 全面回网页操作，设置页标 degraded 并向用户明示 |
+| 接口返回未授权类响应（401/403/203 等） | 先停该操作，严格按上方「未授权类响应三分判定规则」(a)/(b)/(c) 处置：(a) 已核实接口能力未开放且当前身份有权办理的小量操作可走受限网页降级（批量发送、批量保存、新建营销群发任务严禁走降级，见 `SKILL.md#HR-05` 与 `references/sending.md#SD-CHANNEL-GUARD`）；(b) 凭据失效/会话过期回 `references/onboarding-auth-channel.md#OB-AUTH` 处理、不降级；(c) 正式权限拒绝或性质未明保持停止、向用户显名、不降级；不换凭据、不换工作区 ID 硬闯 |
+| 凭据到期／失效或会话过期 | 属上方 (b) 类：一律回 `references/onboarding-auth-channel.md#OB-AUTH` 报告状态并由用户重新选择路径办理授权，**不降级** |
+| 通道整体不可用（宿主限制、装不上） | 进入受限网页降级路径（仅限查状态、改设置、少量应急补发等小量操作，批量发送、批量保存与新建营销群发任务严禁在降级路径执行，见 `SKILL.md#HR-05` 与 `references/sending.md#SD-CHANNEL-GUARD`），设置页标 degraded 并向用户明示 |
 | 接口行为与文档不符、文档未覆盖或写不清 | 先按 `references/governance.md#GOV-FEEDBACK-CHAIN` D1 动态抓取（只读优先、写验证只用自建测试对象）定性，再按实测继续执行；确认属文档不符、平台错误或文档未覆盖（平台有此功能、只是文档缺失）的，按 D1 自动经系统通道反馈作者 |
 | 账号级操作（改密码、绑身份、管理授权、建/入企业） | 官方凭据按设计不可用，一律回网页由用户本人完成 |
 | 网络超时/限流/服务端错误（读操作） | 交官方客户端自带重试处理（等待递增、遵守服务端 Retry-After），AI 不叠加自己的重试；写操作不走客户端重试，按调用纪律第 2 条（先对账、无查询接口回网页核对） |

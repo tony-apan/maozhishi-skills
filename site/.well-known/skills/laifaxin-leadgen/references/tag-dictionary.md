@@ -1,4 +1,4 @@
-<!-- 包内文件版本标识：laifaxin-leadgen v1.6.11 -->
+<!-- 包内文件版本标识：laifaxin-leadgen v1.6.12 -->
 ---
 doc_id: laifaxin-tag-dictionary
 title: 系统标签字典（全网统一，两层制）
@@ -10,7 +10,7 @@ owner: 贸知事
 
 # 系统标签字典
 
-> 从属关系（M7）：本文件为系统标签与业务标签规范字典，从属 `references/data-ledger.md` 与 `references/operations.md#OP-INQUIRY`；与分线正文冲突时以分线正文为准。
+> 从属关系：本文件为系统标签与业务标签规范字典，从属 `references/data-ledger.md` 与 `references/operations.md#OP-INQUIRY`；与分线正文冲突时以分线正文为准。
 
 标签是机器要读的客户状态：禁发靠它停发、询盘靠它触发通道切换、换账号接续靠它认状态。所以系统标签全网统一、不许各家 AI 各发明一套；用户业务标签则保持灵活。两层分工如下。
 

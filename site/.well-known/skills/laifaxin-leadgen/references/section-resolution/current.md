@@ -1,7 +1,7 @@
-<!-- 包内文件版本标识：laifaxin-leadgen v1.6.11 -->
+<!-- 包内文件版本标识：laifaxin-leadgen v1.6.12 -->
 # 旧引用兼容登记 · 当版累积分片（section-resolution/current）
 
-> 机制依据：`architecture-v3.md` M5 ＋ `architecture-v4.md` 修订 4（累积分片制＋多入口前置＋登记驱动转址）＋ `architecture-v6-clause.md` 修订 8（三包同守格式）。
+> 机制说明：采用累积分片制、多入口前置解析与登记驱动转址机制，三包同守统一格式。
 > 本文件为**当版累积分片**（进开工必读），收录全部现行有效的旧章节号、旧规则号、旧中文标题、旧文件名、旧步骤号与跨技能引用映射。解析永远只读本分片，不跨历史分片路由；已退出映射归档于同目录历史归档分片（见第五节），仅作追溯、不参与解析。来源版本未知时一律按本分片解析，无果进「待解析」出口。
 
 ---
@@ -85,10 +85,10 @@
 | `R18`、`R19` | `SKILL.md#MAP-RULES` | `references/leadgen.md#LG-SAVE-VERIFY` | —（一对一） |
 | `R21` | `SKILL.md#MAP-RULES` | `references/data-ledger.md#DL-SHEETS`、`references/sending.md#SD-SCHEDULING` | 查 ⑪ 退订拒收与禁发名单页签定义、字段字典与 `notSentTags` 同步口径→`references/data-ledger.md#DL-SHEETS`；查发送前四查首查 ⑪ 的执行闸门→`references/sending.md#SD-SCHEDULING` |
 | `R22` | `SKILL.md#MAP-RULES` | `references/installation-update.md#IU-UPDATE-4STEP`、`references/operations.md#OP-DAILY` | 查版本三读、更新前三查与官方命令路更新四步→`references/installation-update.md#IU-UPDATE-4STEP`；查 24 小时每日更新检查节律、7 天未确认与安全更新暂停策略→`references/operations.md#OP-DAILY` |
-| `R23` | `SKILL.md#MAP-RULES` | `SKILL.md#HR-06`、`references/onboarding-auth-channel.md#OB-AUTH`、`references/onboarding-auth-channel.md#OB-CHANNEL-SETUP`、`references/agent-channel.md` | 查凭据红线与四场景验证码禁混硬规矩→`SKILL.md#HR-06`；查官方 Agent 通道两段点选与授权红线→`references/onboarding-auth-channel.md#OB-AUTH`；查自有邮箱三条绑箱路线与凭据合法去处→`references/onboarding-auth-channel.md#OB-CHANNEL-SETUP`；查接口层绑箱不走接口边界与 C3 读码代办附注→`references/agent-channel.md` |
+| `R23` | `SKILL.md#MAP-RULES` | `SKILL.md#HR-06`、`references/onboarding-auth-channel.md#OB-AUTH`、`references/onboarding-auth-channel.md#OB-CHANNEL-SETUP`、`references/agent-channel.md` | 查凭据红线与四场景验证码禁混硬规矩→`SKILL.md#HR-06`；查官方 Agent 通道两段点选与授权红线→`references/onboarding-auth-channel.md#OB-AUTH`；查自有邮箱三条绑箱路线（路线甲/乙/丁）与凭据合法去处→`references/onboarding-auth-channel.md#OB-CHANNEL-SETUP`；查接口层绑箱不走接口边界与 C3 读码代办附注→`references/agent-channel.md` |
 | `R24` | `SKILL.md#MAP-RULES` | `references/leadgen.md#LG-SAVE-VERIFY`、`references/sending.md#SD-BULK-SEQ` | 查保存先定标签与域名一致性逐家全查→`references/leadgen.md#LG-SAVE-VERIFY`；查智能跟进计划加人前核对已选中人数、专签专用与排除询盘/精发占用→`references/sending.md#SD-BULK-SEQ` |
 | `R25` | `SKILL.md#MAP-RULES` | `references/operations.md#OP-MEMORY` | —（一对一） |
-| `R26` | `SKILL.md#MAP-RULES` | `references/onboarding-auth-channel.md#OB-CAPABILITY` | —（一对一） |
+| `R26` | `SKILL.md#MAP-RULES` | `SKILL.md#HR-12`、`references/onboarding-auth-channel.md#OB-CAPABILITY` | 区分「证据等级」与「运行三态」两套概念：查证据等级分级（已实测／契约级／未验证）与禁止把未验证能力写成承诺→`SKILL.md#HR-12`（接口证据等级表见 `references/agent-channel.md`）；查运行三态（`supported`／`blocked`／`degraded`）与逐项降级卡处置→`references/onboarding-auth-channel.md#OB-CAPABILITY` |
 | `R28` | `SKILL.md#MAP-RULES` | `references/onboarding-auth-channel.md#OB-CHANNEL-SETUP`、`references/sending.md#SD-BULK-SEQ` | 查装机定发送通道时的自有邮箱风险警告话术与提醒非门槛口径→`references/onboarding-auth-channel.md#OB-CHANNEL-SETUP`；查群发线自有邮箱群发风险说明→`references/sending.md#SD-BULK-SEQ` |
 | `R29` | `SKILL.md#MAP-RULES` | `SKILL.md#HR-08`、`references/agent-channel.md`、`references/sending.md#SD-BATCH-SINGLE` | 查写操作幂等与防重发铁律硬规矩→`SKILL.md#HR-08`；查接口调用纪律、缺参 500 兜底与 `ai_hint` 处置→`references/agent-channel.md`；查批量单发 `发送中:待确认` 状态机与对账回填→`references/sending.md#SD-BATCH-SINGLE` |
 | `R31` | `SKILL.md#MAP-RULES` | `references/operations.md#OP-REPORTING` | —（一对一） |
@@ -121,7 +121,7 @@
 |---|---|---|
 | `开工卡.md` | `start-card.md` | 原中文名已改英文名（三包同版同步）；AI 读到「开工卡.md」或「《开工卡》」一律转址打开 `start-card.md` |
 | `references/section-resolution.md` | `references/section-resolution/current.md` | 原单文件引用解析表已改为累积分片目录；AI 读到旧路径一律转址打开 `references/section-resolution/current.md` |
-| `references/onboarding-flow.md` | `references/onboarding-wizard.md`、`references/onboarding-auth-channel.md` | 原装机与引导线已按 M8 拆为两份（一对多判据）：查装后向导原则、两包关系、第 1–3 步、4A/4B 开工链、流程图、极简装机/采纳/工作流程文件/第一天顺序/H1–H4/C1–C4→`references/onboarding-wizard.md`；查账号注册与官方 Agent 通道授权、定发送通道/设通知/建台账、登录入口、能力验证与兼容矩阵、被拦三路摘录→`references/onboarding-auth-channel.md` |
+| `references/onboarding-flow.md` | `references/onboarding-wizard.md`、`references/onboarding-auth-channel.md` | 原装机与引导线已拆为两份（一对多判据）：查装后向导原则、两包关系、第 1–3 步、4A/4B 开工链、流程图、极简装机/采纳/工作流程文件/第一天顺序/H1–H4/C1–C4→`references/onboarding-wizard.md`；查账号注册与官方 Agent 通道授权、定发送通道/设通知/建台账、登录入口、能力验证与兼容矩阵、被拦三路摘录→`references/onboarding-auth-channel.md` |
 | `RULES.md`（历史占位提及） | `SKILL.md#HR-ZONE`、`SKILL.md#MAP-RULES` | 历史规划占位名（一对多判据）：查全局硬规矩规范正文→`SKILL.md#HR-ZONE`；查全量规则号索引→`SKILL.md#MAP-RULES` |
 | `specs/ledger.md`（历史占位提及） | `references/data-ledger.md#DL-SHEETS` | 现行对应台账线字段字典 |
 | `specs/writing.md`（历史占位提及） | `references/content.md#CT-DUAL-TRACK` | 现行对应写信线 |

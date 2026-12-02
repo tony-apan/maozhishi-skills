@@ -10,10 +10,10 @@
   },
   {
    "name": "laifaxin-leadgen",
-   "description": "什么时候用我——用户要做外贸获客时用我：找客户、存联系人、AI 评分、自有邮箱精发与来发信优质通道群发跟进，全程一张台账，严守发送安全闸；平台操作首选来发信官方 Agent 接口通道、网页操作兜底。",
-   "digest": "sha256:82527d97cfb64730806718d5c1037b1d8cd5810c8a830407531fae59b60ab29b",
+   "description": "什么时候用我——用户要做外贸获客时用我：找客户、存联系人、AI 评分、系统通道精发与来发信优质通道群发跟进，全程一张台账，严守发送安全闸；平台操作首选来发信官方 Agent 接口通道、网页操作兜底。",
+   "digest": "sha256:2b666b36e47df24da99f2469f6f0137ac7e04b049b219be73c33b1a48af43b64",
    "type": "archive",
-   "url": "https://skill.maozhishi.com/.well-known/agent-skills/laifaxin-leadgen-v1.6.11.zip"
+   "url": "https://skill.maozhishi.com/.well-known/agent-skills/laifaxin-leadgen-v1.6.12.zip"
   },
   {
    "name": "b2b-platforms",
