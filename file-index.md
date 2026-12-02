@@ -41,16 +41,26 @@ owner: 贸知事
 | [SKILL.md](b2b-platforms/SKILL.md)（背书） | B2B 平台背书说明书主文件，现行 **v1.2.3** |
 | [platforms.md](b2b-platforms/references/platforms.md)（背书） | 56 家免费 B2B 平台情况清单：免费档口径、注册要求、推荐顺序与先别碰名单 |
 | [开工卡.md](b2b-platforms/开工卡.md) | B2B 平台背书开工卡：开工先读这一页短卡 |
-| [开工卡.md](laifaxin-leadgen/开工卡.md) | 来发信开工卡：开工先读这一页短卡（核对采纳、比版本、备份、更新检查、逐项汇报），细则在 SKILL.md 里按需读 |
+| [start-card.md](laifaxin-leadgen/start-card.md) | 来发信开工卡：开工先读这一页短卡（核对采纳、比版本、备份、更新检查、逐项汇报），细则在 SKILL.md 里按需读 |
 | [laifaxin-platform-guide.md](laifaxin-leadgen/references/laifaxin-platform-guide.md)（获客） | 来发信平台介绍与文档地图：平台是什么、点数怎么花、官方文档在哪怎么查 |
-| [section-resolution.md](laifaxin-leadgen/references/section-resolution.md)（获客） | 引用解析表：文中「§x.x」与「Rx」的现行位置，查不到或对出两个位置时停下报告 |
+| [current.md](laifaxin-leadgen/references/section-resolution/current.md)（获客） | 引用解析表：文中「§x.x」与「Rx」的现行位置，查不到或对出两个位置时停下报告；历史分片见同目录 archive-v1.6.10.md |
+| [archive-v1.6.10.md](laifaxin-leadgen/references/section-resolution/archive-v1.6.10.md)（获客） | 引用解析历史分片：v1.6.10 版解析表存档，只追溯、不参与现行解析 |
 | [known-issues.md](laifaxin-leadgen/references/known-issues.md)（获客） | 已证实问题与绕法：现象、先守什么（条文摘录）、去看哪、停止条件 |
 | [beginner-guide.md](laifaxin-leadgen/references/beginner-guide.md)（获客） | 新手使用说明：第一次用先看这份，跟着一个新人从注册、领点数、找客、筛客、发信到跟进走全程 |
 | [mailbox-binding-guide.md](laifaxin-leadgen/references/mailbox-binding-guide.md)（获客） | 邮箱绑定指南：服务器参数表、密码类型速查、授权码获取的逐步引导、绑失败错误码自查 |
 | [agent-channel.md](laifaxin-leadgen/references/agent-channel.md)（获客） | 官方 Agent 通道：平台操作首选的官方接口通道怎么接、哪些操作走哪些接口、接口被拒了怎么降级回网页 |
-| [onboarding-flow.md](laifaxin-leadgen/references/onboarding-flow.md)（获客） | 上手流程编排：装机后先干哪件、后续引导等对应阶段到了再给 |
+| [onboarding-wizard.md](laifaxin-leadgen/references/onboarding-wizard.md)（获客） | 装机向导与开工链：装机后先干哪件、两包关系、开工链各步、后续引导等对应阶段到了再给 |
+| [onboarding-auth-channel.md](laifaxin-leadgen/references/onboarding-auth-channel.md)（获客） | 授权与通道：官方 Agent 通道授权流程、凭据有效期与多设备口径 |
 | [tag-dictionary.md](laifaxin-leadgen/references/tag-dictionary.md)（获客） | 系统标签字典：客户状态、来源、通道、阶段标签的全网统一口径，哪个 AI 接手都照这套认 |
 | [skill.yaml](laifaxin-leadgen/skill.yaml)（获客） | 获客模块的登记信息 |
+| [account.md](laifaxin-leadgen/references/account.md)（获客） | 账号线：登录、权益、点数与查看额度闭环、授权衔接 |
+| [content.md](laifaxin-leadgen/references/content.md)（获客） | 内容线：写信、模板与 12 步月节奏口径 |
+| [data-ledger.md](laifaxin-leadgen/references/data-ledger.md)（获客） | 台账线：字段字典、留痕与恢复 |
+| [governance.md](laifaxin-leadgen/references/governance.md)（获客） | 治理线：合规、熔断与升级分类 |
+| [installation-update.md](laifaxin-leadgen/references/installation-update.md)（获客） | 安装与更新线：官方命令路、被拦三路处置 |
+| [leadgen.md](laifaxin-leadgen/references/leadgen.md)（获客） | 找客线：找客、背调与评分执行细则 |
+| [operations.md](laifaxin-leadgen/references/operations.md)（获客） | 运转线：每日任务、周复盘与月度对账 |
+| [sending.md](laifaxin-leadgen/references/sending.md)（获客） | 发送线：精发与群发执行口径 |
 | [backup-continuity-spec.md](shared/backup-continuity-spec.md)（整仓共用） | 备份与换账号接续规格（备份模块）：主备份介质与只读镜像、同意三档、巡检五档与换账号接续，三个技能共用、以后接入的技能同样适用 |
 | [backup-continuity-spec.md](laifaxin-leadgen/references/backup-continuity-spec.md) | 备份模块（来发信技能内副本，与整仓共用文件同文，供只有技能目录的安装布局读取） |
 | [backup-continuity-spec.md](laicms-site-builder/references/backup-continuity-spec.md) | 备份模块（建站技能内副本，与整仓共用文件同文，供只有技能目录的安装布局读取） |
