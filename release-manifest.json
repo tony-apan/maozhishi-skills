@@ -1,6 +1,17 @@
 {
- "latest": "1.6.14",
+ "latest": "1.6.15",
  "releases": [
+  {
+   "version": "1.6.15",
+   "date": "2026-12-03",
+   "skills": {
+    "laifaxin-leadgen": "1.6.13",
+    "laicms-site-builder": "3.2.55",
+    "b2b-platforms": "1.2.4"
+   },
+   "summary": "来发信 1.6.13 系统通道单发免技能侧验证，平台发送时自动免费验证",
+   "renames": []
+  },
   {
    "version": "1.6.14",
    "date": "2026-12-02",

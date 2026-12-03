@@ -1,4 +1,4 @@
-<!-- 包内文件版本标识：laifaxin-leadgen v1.6.12 -->
+<!-- 包内文件版本标识：laifaxin-leadgen v1.6.13 -->
 ---
 doc_id: laifaxin-agent-channel
 title: 官方 Agent 通道（接口映射与调用纪律）
@@ -41,7 +41,7 @@ owner: 贸知事
 | 公司字段注册表 | /fields/company-fields（belongTo:"company", saveType:"read"，17 个系统字段） | 实测（2026-11-18） |
 | 发件身份（系统通道昵称） | /mailbox/sender-list、sender-save、sender-add、sender-check | list 读实测；save 写读往返实测（2026-11-18 阶段 0）；add/check 源码级 |
 | 平台产品档案（卖家档案） | /profile/product-list、product-add、product-save、product-delete、product-default | list 实测；add/save/delete 写往返实测（2026-11-18 阶段 0，五字段逐字一致）；default 未实测 |
-| 邮箱验证（只用于一对一精发，见 `references/leadgen.md#LG-SAVE-VERIFY` 验证闸） | /contacts/contacts/verify（批量选区形状：{selectAll:false, selectKeys:[cid…], selectSort:{}, selectTotal:n}，一次提交只回一个 backendId） | 实测（2026-11-18：单个联系人提交后接口约 2.5 秒返回任务号，回读联系人 verify_status=valid、verify_time 已刷新；2026-11-19：2 人批量选区提交约 3 秒落回；落回时延不稳定——另有样本 150 秒未落回、300 秒不变，响应体不带结果、须按 `references/leadgen.md#LG-SAVE-VERIFY` 回读协议回读；大批量耗时未测） |
+| 邮箱验证（仅用于自有邮箱路线甲/乙/丙①/丁一对一精发及拟走自有邮箱发送的导入名单，见 `references/leadgen.md#LG-VERIFY-GATE`；系统通道单发路线丙②免调本口，平台发送时先验） | /contacts/contacts/verify（批量选区形状：{selectAll:false, selectKeys:[cid…], selectSort:{}, selectTotal:n}，一次提交只回一个 backendId） | 实测（2026-11-18：单个联系人提交后接口约 2.5 秒返回任务号，回读联系人 verify_status=valid、verify_time 已刷新；2026-11-19：2 人批量选区提交约 3 秒落回；落回时延不稳定——另有样本 150 秒未落回、300 秒不变，响应体不带结果、须按 `references/leadgen.md#LG-SAVE-VERIFY` 回读协议回读；大批量耗时未测） |
 | 格式检查（非验证） | /tools/email-address-check | 定性实测（2026-11-19：只验邮箱格式，对不存在的域名同样返回 success，不返回有效性结论；源码口径为群发回信地址格式校验——**禁止当邮箱验证用**，验证一律走 /contacts/contacts/verify） |
 | 智能跟进计划 | /sequences/*（建/步/激活/报表）；**加人分流写死**：往计划加**指定联系人**用 /contacts/contacts/sequence-add，按视图/标签**整批**加入才用 /sequences/contact-add，两口不许混用；**建步配方**（官方配方口径）：step-create 的 senders 传发件身份 _id（取 /mailbox/sender-list 的 _id），传单发用的完整发件标识会回「发送者错误」 | 读：实测｜写：契约级（未实测） |
 | 群发任务 | 建/删/启/停：/tasks/mass/add、/tasks/mass/delete、/tasks/mass/drop、/tasks/mass/multi-delete、/tasks/mass/multi-drop、/tasks/mass/start、/tasks/mass/stop；计数：/tasks/mass-count；任务输入回读：/tasks/mass-info；配置：/tasks/get-mass-config、/tasks/save-mass-config；撤销：/tasks/mass-revoke | 读接口实测；写接口仅实测到校验失败路径（2026-11-19：mass-count 与 get-mass-config 真调成功；mass/add 按官方前端源码的向导草稿体提交——模板为空回「邮件模板为空」、收件人为空回「任务对象为空」，零收件人建不了任务）；**成功建任务未实测**——首次正式建群发时，先以 sendAtOnce=false＋未来时间提交**已经用户确认的真实任务**（收件人与内容都已确认），回读 mass-info 核对（任务状态为未发送/待启动、收件数与选区一致）无误、经用户点头才 start，不许拿未确认的名单试发。**口径写死**：mass/add 是提交动作（带 sendAtOnce/timeStart，官方随附说明原文口径），接口全量目录（417 个端点）与官方前端源码里暂未见「只存草稿不提交」的端点（该全量结论待后续专项核验）——用户只说「先准备、不要发」时只存本机方案与模板、不调这个接口，只做选区核对（mass-count）并回报；limitNum:0 表示不限量、不是零封；**重发已有任务时读 /tasks/mass-info 的任务输入**（不要拿统计口 /marketing/task-details 当任务输入读）；请求体字段与网页向导草稿同构（name/mode/match/exclude/contentsIds/attIds/filters/logic/keyword/selectOption/selectSort/selectKeys/selectTotal/skipNum/limitNum/channel/senders/track/timeSleep/fromName/replyTo/proxy/attNormal/sendAtOnce/timeStart/aiGuard），contentsIds 须给真实模板 id、收件人选区须非空（先用 /tasks/mass-count 按同口径数字段数确认 >0 再提交） |
@@ -156,7 +156,7 @@ owner: 贸知事
 | 单发回「该邮箱无法发送，请联系客服解锁发送」或返回码 `RECIPIENT_REGION_BLOCKED` | 识别分流：① **明确返回 `RECIPIENT_REGION_BLOCKED`**：平台针对中国地区的反诈禁发（非通道故障、内容违规或账号被锁）；② **仅回通用中文提示（无该错误码）**：原因待定，不得仅据通用提示或域名后缀直接坐实为地区禁发 | ① 明确返回 `RECIPIENT_REGION_BLOCKED` → 日志标「拦截」态并立即停止对该收件人重试；② 仅回通用提示 → 立即停止盲目重试，保留「疑似地区拦截／原因待确认」继续核实（不直接记为已确认地区拦截）。域名实测边界、完整三步排查、对照测试与白名单申请口统一见 **`references/sending.md#SD-PRECISION-ROUTE`**（唯一权威；现象索引见 `references/known-issues.md` `KI-04`） |
 | 网页端写信窗发送回「该邮箱无法发送，请联系客服解锁发送」 | 同上先查收件人：收件人是国内邮箱就是平台禁发（2026-11-19 真实用户事故：测试信发到自己 QQ 邮箱被拦、被误判成通道被锁）；收件人非国内邮箱时，才可能是所选发件身份被停用或平台异常——网页端发件标识由平台下拉给定、不存在填错 | ① 收件人是国内邮箱 → 换非国内邮箱重发（测试默认 email@zhijixinxi.com 或用户自己的 Gmail）；确需向国内邮箱发送的，告知用户联系官方客服（bd@zhijixinxi.com）认证申请白名单；② 收件人没问题：回读 `/mailbox/sender-list` 看所选身份的 `status`、换一个身份试发一封：换身份能发＝单个身份问题，用能发的身份继续并记台账；③ 所有身份、对多个非国内收件人都发不出，才按平台异常处置：如实告诉用户、台账标黄灯记日期、走问题反馈报平台核查，等待期间冷开发可用已绑自有邮箱低量顶上（企业邮箱优先，守 R27 与新箱爬坡、不做批量冷发）；不许反复点发送硬撞 |
 | 单发回「发送对象地址格式错误」／「需要明确 sendAtOnce」 | 收件人格式不对（只写了裸邮箱）、或漏传 `sendAtOnce` | 收件人改 `<邮箱>` 或 `显示名 <邮箱>` 格式；补 `sendAtOnce` 后再发（配方见单发配方要点） |
-| 提交邮箱验证后，只回一个 `backendId`、迟迟查不到结果 | 验证是异步作业：提交响应只给编号、不给结果；拿编号查状态的接口只回显参数、没有进度字段；结果最终只落在联系人记录的 `verify_status`/`verify_time` 上，且单次实测观察到从未验证过的联系人 30 分钟以上未回落（样本有限，此时间仅作观察口径） | 不要盯着任务状态接口空转，也不要重复提交；按 `references/leadgen.md#LG-SAVE-VERIFY` 回读协议回读联系人字段判读，超时未回落就如实告诉用户「验证结果还没回来」，发送前验证闸按 `references/leadgen.md#LG-SAVE-VERIFY` 既有口径处置，不许假装已验证 |
+| 提交邮箱验证后，只回一个 `backendId`、迟迟查不到结果 | 验证是异步作业：提交响应只给编号、不给结果；拿编号查状态的接口只回显参数、没有进度字段；结果最终只落在联系人记录的 `verify_status`/`verify_time` 上，且单次实测观察到从未验证过的联系人 30 分钟以上未回落（样本有限，此时间仅作观察口径） | 不要盯着任务状态接口空转，也不要重复提交；按 `references/leadgen.md#LG-SAVE-VERIFY` 回读协议回读联系人字段判读，超时未回落就如实告诉用户「验证结果还没回来」，发送前验证闸按 `references/leadgen.md#LG-SAVE-VERIFY` 既有口径处置，不许假装已验证。系统通道单发不调此接口、无此情形。 |
 
 ## 单发配方要点（官方包实测，2026-11-17/18）
 

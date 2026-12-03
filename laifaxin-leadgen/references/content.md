@@ -1,4 +1,4 @@
-<!-- 包内文件版本标识：laifaxin-leadgen v1.6.12 -->
+<!-- 包内文件版本标识：laifaxin-leadgen v1.6.13 -->
 # 写信线（content）
 
 > 归属：本文件承接原 `SKILL.md §3.2` 写信双轨、跟进信全自动护栏、共同底线、发送前自检清单（R30/词数）、转介路径与本地语言版本（R20）。按模块归属判据，背调与评分的触发规则（何时需要、缺了怎么办）唯一真源归 `references/leadgen.md#LG-RESEARCH` 与 `references/leadgen.md#LG-SCORING`，本文件只引用、不复制。

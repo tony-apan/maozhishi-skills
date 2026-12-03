@@ -1,12 +1,12 @@
 ---
 name: laifaxin_leadgen
-version: 1.6.12
+version: 1.6.13
 status: active
 version_status: 正式版
 description: 什么时候用我——用户要做外贸获客时用我：找客户、存联系人、AI 评分、系统通道精发与来发信优质通道群发跟进，全程一张台账，严守发送安全闸；平台操作首选来发信官方 Agent 接口通道、网页操作兜底。
 doc_id: laifaxin-skill
 title: 来发信获客技能
-updated: 2026-12-02
+updated: 2026-12-03
 owner: 贸知事
 ---
 
@@ -93,7 +93,10 @@ flowchart TD
 ① 任何密码、邮箱授权码、API 令牌、连接凭据与会话 Cookie **永不进聊天、不进台账、不进记忆、不进备份、不进反馈邮件**；AI 不模拟网页登录用户邮箱、不抓取会话令牌、不读取/保存/经手官方 Agent 通道最终连接凭据（凭据由官方工具存用户本机）。② **四场景验证码严禁混用**：注册开户短信验证码、用户主动选「验证码登录」且本轮当场触发的 6 位码可由用户报码 AI 代填（用完即弃、不留存）；通知邮箱绑定走 C3 读码形态；**授权或登录过程中弹出的滑块、图形验证、非本轮主动触发的短信验证码、异地提示与二次验证一律为安全验证，立即停手转用户本人处理**。③ 授权两段点选、代点强制核验门与收尾读回绑定本轮请求详见 `references/onboarding-auth-channel.md#OB-AUTH`。
 
 ### <a id="HR-07"></a>HR-07 发送安全硬闸（不可灵活变通）
-标「灵活规则」的条款只许在信息落盘与查找路径上灵活变通；**发送闸门类硬规矩一律按原文执行、永不灵活放宽**：R1（不统一附加 footer）、R8（70% 审计质量闸，只管本流样本、不是数量目标）、R10（分阶段熔断）、R11（回复/退订/拒收两路硬停）、R13（发送前四查＋验证状态查＋禁按联系人更新时间筛选）、R18（原生五状态验证与 30 天复验）、R19（渠道冲突未核清不发，用户确认指风险已核清后的确认）、R21（全局禁发名单 ⑪ 首查永久生效）、R27（自有邮箱单箱默认 30/硬顶 50/全池 ≤100，严禁套用到系统通道）、R30（冷发默认不带我方公司名与官网）、R31（四类确认必附对照结论，未声明偏离不免责）、R32（收件域名灰名单停发）、R33（发件域名被拦截延后 24 小时重试一次不停批）、发送前验证闸（一对一精发：valid 与全域可发、unknown 可发、结果未出按 unknown 对待、仅 invalid 不发；群发由平台侧验）。**单发退信脱敏硬规则**：退信原文（`message`）只留后台台账与内部排障；面向用户的汇报与日报严禁出现发信 IP、发信域名、黑/灰名单机构名称；统一用中性表述——一般发送未成功报「发送未成功，建议优化邮件内容，6 小时后或次日重试」，平台拦截类答复「有风险、24 小时后再试」。
+
+- **重点：用系统通道发送无需验证**——平台在发送时自动免费验证，无效自动不发；技能侧不单独调验证接口、不等验证结果、不以未验证拦发（仅自有邮箱路线保留发送前验证闸）。**原因**：验证是发送动作自带的而非省略，验出无效即自动挡下、发不出去也不会产生退信，发前单独再验纯属重复——多耗验证额度、多等一轮，验证服务卡住时还会反过来把整批发送冻住（发后回读即可逐个记账、日报显名；就被判无效地址的挡发与留痕而言，与发前先验一遍效果相同；详见 `references/leadgen.md#LG-VERIFY-GATE`）。
+
+标「灵活规则」的条款只许在信息落盘与查找路径上灵活变通；**发送闸门类硬规矩一律按原文执行、永不灵活放宽**：R1（不统一附加 footer）、R8（70% 审计质量闸，只管本流样本、不是数量目标）、R10（分阶段熔断）、R11（回复/退订/拒收两路硬停）、R13（发送前四查＋验证状态查〔仅自有邮箱路线；系统通道不含此查〕＋禁按联系人更新时间筛选）、R18（原生五状态验证与 30 天复验，仅自有邮箱路线甲/乙/丙①/丁及拟走自有邮箱发送的导入名单适用；系统通道单发与群发均由平台发送时先验）、R19（渠道冲突未核清不发，用户确认指风险已核清后的确认）、R21（全局禁发名单 ⑪ 首查永久生效）、R27（自有邮箱单箱默认 30/硬顶 50/全池 ≤100，严禁套用到系统通道）、R30（冷发默认不带我方公司名与官网）、R31（四类确认必附对照结论，未声明偏离不免责）、R32（收件域名灰名单停发）、R33（发件域名被拦截延后 24 小时重试一次不停批）、发送前验证闸（系统通道单发免技能侧验证、平台发送时先验、无效自动不发、发后回读记账日报显名；仅自有邮箱路线甲/乙/丙①/丁保留技能侧验证闸：valid 与全域可发、unknown 可发、结果未出按 unknown 对待、仅 invalid 不发；群发由平台侧验）。**单发退信脱敏硬规则**：退信原文（`message`）只留后台台账与内部排障；面向用户的汇报与日报严禁出现发信 IP、发信域名、黑/灰名单机构名称；统一用中性表述——一般发送未成功报「发送未成功，建议优化邮件内容，6 小时后或次日重试」，平台拦截类答复「有风险、24 小时后再试」。
 
 ### <a id="HR-08"></a>HR-08 写操作幂等与防重发铁律（R29）
 ① **写操作结果不明（超时、断连、响应残缺、`pending` 等）严禁自动重试**——持久化落盘为 `发送中:待确认`（或台账 `unknown`），严禁回退「待发」，必须先查服务端状态或平台已发送列表（`POST /mails/mails-list`）对账核实；未确证未发送前严禁重发。② 同一发送批次实行**单写者＋PID/PGID 进程登记＋名单冻结＋开工请求体自检＋每批首封验证闸＋重复触达熔断（事件级 ≥2 次即停批）**，严禁裸 `nohup` 游离进程。细则见 `references/sending.md#SD-BATCH-SINGLE`、`references/sending.md#SD-SCHEDULING` 与 `references/data-ledger.md#DL-TRACE-RECOVERY`。
@@ -182,12 +185,12 @@ flowchart TD
 | `R10` | 分阶段熔断（群发 ≥3% 暂停/≥5% 熔断；精发单箱 7 日 ≥2 封或 ≥3% 暂停；投诉/限流/垃圾退回即停） | `references/governance.md#GOV-COMPLIANCE`、`references/sending.md#SD-PRECISION-ROUTE` |
 | `R11` | 回复/退订/拒收两路硬停（群发移计划＋回读＋打标；精发改状态＋取消全部未发预约＋回查） | `references/operations.md#OP-INQUIRY`、`references/sending.md#SD-INQUIRY-SWITCH` |
 | `R12` | 无留痕＝没做、结论必标依据类别 | `SKILL.md#HR-12`、`references/data-ledger.md#DL-TRACE-RECOVERY` |
-| `R13` | 发送前四查（禁发名单→状态位→OP 幂等键→剩余额度）＋验证状态查＋禁按联系人更新时间筛选 | `references/sending.md#SD-SCHEDULING`、`references/leadgen.md#LG-SAVE-VERIFY` |
+| `R13` | 发送前四查（禁发名单→状态位→OP 幂等键→剩余额度）＋验证状态查（仅自有邮箱路线；系统通道不含此查）＋禁按联系人更新时间筛选 | `references/sending.md#SD-SCHEDULING`、`references/leadgen.md#LG-SAVE-VERIFY` |
 | `R14` | 调度只用绿箱、优先沿用上轮邮箱 | `references/sending.md#SD-SCHEDULING` |
 | `R15` | 钩子必须真兑现 | `references/content.md#CT-DUAL-TRACK`、`references/operations.md#OP-INQUIRY` |
 | `R16` | 评分优先用来发信 AI 评分（默认关、只用于精发，关时回落 70% 抽样审计〔质量闸、只管本流样本、不是数量目标〕） | `references/leadgen.md#LG-SCORING` |
 | `R17` | 背调事实与推断分栏、写信只引已证实事实 | `references/leadgen.md#LG-RESEARCH` |
-| `R18` | 邮箱验证用来发信原生五状态、一对一精发（路线甲/乙/丙/丁同守）与导入名单发前验、30 天复验；大批量群发由平台验 | `references/leadgen.md#LG-VERIFY-GATE`（`references/leadgen.md#LG-SAVE-VERIFY`） |
+| `R18` | 邮箱验证用来发信原生五状态，仅自有邮箱路线（甲/乙/丙①/丁）与拟走自有邮箱发送的导入名单须技能侧发前验、30 天复验；系统通道单发（路线丙②）与大批量群发均由平台发送时先验、技能侧免验 | `references/leadgen.md#LG-VERIFY-GATE`（`references/leadgen.md#LG-SAVE-VERIFY`） |
 | `R19` | 渠道冲突（现有客户/已提案/独家风险）未核清不发（用户确认指风险已核清后的确认） | `references/leadgen.md#LG-SAVE-VERIFY` |
 | `R20` | 本地语言版须母语级校对、未校对机翻不直发 | `references/content.md#CT-BASELINE` |
 | `R21` | 禁发名单（⑪）发送前首查、跨路永久生效、同步 `notSentTags` | `references/data-ledger.md#DL-SHEETS`、`references/sending.md#SD-SCHEDULING` |
@@ -216,7 +219,7 @@ flowchart TD
 | `F1`、`F2` | F1 每日主动开发定时任务（首日 1,000 封地板＋先算账硬闸）；F2 建站每日更新定时任务（跨技能登记，原引建站技能 §八，【待解析·跨技能外部目标】） | `references/operations.md#OP-REVIEW-F1`；F2 见 `references/section-resolution/current.md#SR-RULES` |
 | `G1`–`G2` | G1 效果归因闭环五纪律、G2 退订归因（禁复活与反向拓客） | `references/operations.md#OP-REVIEW-F1` |
 | `H1`–`H4` | 开工资料采集提炼、读历史开发信边界、卖家档案双落真源、排除项双落一致 | `references/onboarding-wizard.md#OB-GUIDE-BASE` |
-| 专项规则 5 项 | 发送前验证闸（`references/leadgen.md#LG-VERIFY-GATE`）、每日收尾巡检（`references/operations.md#OP-REVIEW-F1`）、询盘后切自有邮箱跟进（`references/sending.md#SD-INQUIRY-SWITCH`）、收信处置链（`references/operations.md#OP-INQUIRY`）、系统标签字典（`references/tag-dictionary.md`） | 见括号内对应真源 |
+| 专项规则 5 项 | 发送前验证闸（`references/leadgen.md#LG-VERIFY-GATE`，系统通道单发免技能侧验证由平台发时先验、无效自动不发；仅自有邮箱路线甲/乙/丙①/丁保留闸；群发由平台侧验）、每日收尾巡检（`references/operations.md#OP-REVIEW-F1`）、询盘后切自有邮箱跟进（`references/sending.md#SD-INQUIRY-SWITCH`）、收信处置链（`references/operations.md#OP-INQUIRY`）、系统标签字典（`references/tag-dictionary.md`） | 见括号内对应真源 |
 | 条件生效组 | 案一确认形态（否决制＋分段放行）、C1 的 R13 显示名增项转正式检查项——**未获 Tony 整体确认前不落版执行** | 留待确认，不生效 |
 
 ---

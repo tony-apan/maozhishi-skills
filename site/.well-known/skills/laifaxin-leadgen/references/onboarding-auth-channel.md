@@ -1,4 +1,4 @@
-<!-- 包内文件版本标识：laifaxin-leadgen v1.6.12 -->
+<!-- 包内文件版本标识：laifaxin-leadgen v1.6.13 -->
 # 授权、通道与能力线（onboarding-auth-channel）
 
 > 归属：本文件由原 `references/onboarding-flow.md` 拆分而来，为**账号接入与官方 Agent 通道授权（授权修复步骤唯一真源）**、**定发送通道／设通知／建台账（原 §1.1 第 2–4 步）**、**登录与入口（原 §1.2）**、**能力验证与兼容矩阵（原 §1.4）**以及**被拦三路执行摘录**的规范正文真源。装后向导、两包关系、4A/4B 开工链、关键流程图、极简装机与开工建档（H1–H4、C1–C4）归口于配套分片 `references/onboarding-wizard.md`；附属材料 `references/beginner-guide.md` 从属 `references/onboarding-wizard.md` 与本线，冲突时以对应分线规范正文为准。

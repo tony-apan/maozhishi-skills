@@ -1,4 +1,4 @@
-<!-- 包内文件版本标识：laifaxin-leadgen v1.6.12 -->
+<!-- 包内文件版本标识：laifaxin-leadgen v1.6.13 -->
 # 旧引用兼容登记 · 当版累积分片（section-resolution/current）
 
 > 机制说明：采用累积分片制、多入口前置解析与登记驱动转址机制，三包同守统一格式。
@@ -77,7 +77,7 @@
 | `R10` | `SKILL.md#MAP-RULES` | `references/governance.md#GOV-COMPLIANCE`、`references/sending.md#SD-PRECISION-ROUTE` | 查分阶段熔断阈值（群发 3%/5%、精发单箱 2 封/3%、投诉限流即停）规范正文→`references/governance.md#GOV-COMPLIANCE`；查一对一线每 100 封结批与量级守门减半/四分之三恢复曲线→`references/sending.md#SD-PRECISION-ROUTE` |
 | `R11` | `SKILL.md#MAP-RULES` | `references/operations.md#OP-INQUIRY`、`references/sending.md#SD-INQUIRY-SWITCH` | 查退订先于自动回复的收信判定序、群发移出计划＋回读＋打标硬停链→`references/operations.md#OP-INQUIRY`；查精发事件触发取消未发预约（`/mails/cancel-timer`）与公司级冻结兜底→`references/sending.md#SD-INQUIRY-SWITCH` |
 | `R12` | `SKILL.md#MAP-RULES` | `SKILL.md#HR-12`、`references/data-ledger.md#DL-TRACE-RECOVERY` | 查全局事实溯源硬规矩→`SKILL.md#HR-12`；查编号体系、发送快照冻结、追加更正与结论依据类别细则→`references/data-ledger.md#DL-TRACE-RECOVERY` |
-| `R13` | `SKILL.md#MAP-RULES` | `references/sending.md#SD-SCHEDULING`、`references/leadgen.md#LG-SAVE-VERIFY` | 查发送前四查（禁发名单→状态位→OP 幂等键→剩余额度）与禁按更新时间筛选→`references/sending.md#SD-SCHEDULING`；查配套发送前验证闸（五状态放行映射与 30 天时效）→`references/leadgen.md#LG-SAVE-VERIFY` |
+| `R13` | `SKILL.md#MAP-RULES` | `references/sending.md#SD-SCHEDULING`、`references/leadgen.md#LG-SAVE-VERIFY` | 查发送前四查（禁发名单→状态位→OP 幂等键→剩余额度）与禁按更新时间筛选→`references/sending.md#SD-SCHEDULING`；查配套发送前验证闸（五状态放行映射与 30 天时效）（仅自有邮箱路线；系统通道单发豁免）→`references/leadgen.md#LG-SAVE-VERIFY` |
 | `R14`、`R27` | `SKILL.md#MAP-RULES` | `references/sending.md#SD-SCHEDULING` | —（一对一） |
 | `R15` | `SKILL.md#MAP-RULES` | `references/content.md#CT-DUAL-TRACK`、`references/operations.md#OP-INQUIRY` | 查群发首封关键词钩子写法与回复后真兑现记台账→`references/content.md#CT-DUAL-TRACK`；查询盘第一封回复可兑现建联理由与真兑现口径→`references/operations.md#OP-INQUIRY` |
 | `R16` | `SKILL.md#MAP-RULES` | `references/leadgen.md#LG-SCORING` | —（一对一） |
@@ -176,7 +176,7 @@
 | `AC-07` | 运行（启动后运行衔接 4B） | `references/onboarding-wizard.md#OB-CHAIN-4B` |
 | `AC-08` | 停步显名卡点 | `references/onboarding-wizard.md#OB-CHAIN-4A` |
 | `AC-C1`–`AC-C8` | 开工链图条件标识 | `references/onboarding-wizard.md#OB-CHAIN-4A` |
-| `S1`–`S7` | 找客流水线七步（搜客→审计→评分→定名单→保存→域名全查→验证） | `references/leadgen.md#LG-PIPELINE` |
+| `S1`–`S7` | 找客流水线七步（搜客→审计→评分→定名单→保存→域名全查→验证；第七步验证仅自有邮箱路线，系统通道免验——发送时平台自动验证） | `references/leadgen.md#LG-PIPELINE` |
 
 ### 4. 跨技能引用映射
 
