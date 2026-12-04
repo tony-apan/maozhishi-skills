@@ -1,4 +1,4 @@
-<!-- 包内文件版本标识：laifaxin-leadgen v1.6.13 -->
+<!-- 包内文件版本标识：laifaxin-leadgen v1.6.14 -->
 # 旧引用兼容登记 · 当版累积分片（section-resolution/current）
 
 > 机制说明：采用累积分片制、多入口前置解析与登记驱动转址机制，三包同守统一格式。
@@ -7,6 +7,17 @@
 ---
 
 ## <a id="SR-PRECHECK"></a>一、旧引用解析前置（规范正文 · 规范 ID：`COMPAT-PRECHECK`）
+
+> 图是导航、条文是准据；节点顺序与本节正文一致，细则以正文为准。
+
+```mermaid
+flowchart TD
+    A["识别旧引用<br/>references/section-resolution/current.md#SR-PRECHECK"] --> B["查当版分片<br/>references/section-resolution/current.md#SR-SECTIONS"]
+    B --> C{"解析结果"}
+    C -->|唯一命中| D["打开现行锚点执行"]
+    C -->|一对多| E["按路由判据定去向<br/>references/section-resolution/current.md#SR-RULES"]
+    C -->|无映射或外部未定| F["局部暂停＋点选定夺<br/>references/section-resolution/current.md#SR-PENDING"]
+```
 
 > 以下整块为 `COMPAT-PRECHECK` 规范正文（唯一真源）；`start-card.md` 与十份分线文件入口段内联的执行摘录必须与下文逐字一致。
 
@@ -77,15 +88,16 @@
 | `R10` | `SKILL.md#MAP-RULES` | `references/governance.md#GOV-COMPLIANCE`、`references/sending.md#SD-PRECISION-ROUTE` | 查分阶段熔断阈值（群发 3%/5%、精发单箱 2 封/3%、投诉限流即停）规范正文→`references/governance.md#GOV-COMPLIANCE`；查一对一线每 100 封结批与量级守门减半/四分之三恢复曲线→`references/sending.md#SD-PRECISION-ROUTE` |
 | `R11` | `SKILL.md#MAP-RULES` | `references/operations.md#OP-INQUIRY`、`references/sending.md#SD-INQUIRY-SWITCH` | 查退订先于自动回复的收信判定序、群发移出计划＋回读＋打标硬停链→`references/operations.md#OP-INQUIRY`；查精发事件触发取消未发预约（`/mails/cancel-timer`）与公司级冻结兜底→`references/sending.md#SD-INQUIRY-SWITCH` |
 | `R12` | `SKILL.md#MAP-RULES` | `SKILL.md#HR-12`、`references/data-ledger.md#DL-TRACE-RECOVERY` | 查全局事实溯源硬规矩→`SKILL.md#HR-12`；查编号体系、发送快照冻结、追加更正与结论依据类别细则→`references/data-ledger.md#DL-TRACE-RECOVERY` |
-| `R13` | `SKILL.md#MAP-RULES` | `references/sending.md#SD-SCHEDULING`、`references/leadgen.md#LG-SAVE-VERIFY` | 查发送前四查（禁发名单→状态位→OP 幂等键→剩余额度）与禁按更新时间筛选→`references/sending.md#SD-SCHEDULING`；查配套发送前验证闸（五状态放行映射与 30 天时效）（仅自有邮箱路线；系统通道单发豁免）→`references/leadgen.md#LG-SAVE-VERIFY` |
+| `R13` | `SKILL.md#MAP-RULES` | `references/sending.md#SD-SCHEDULING`、`references/leadgen.md#LG-VERIFY-GATE` | 查发送前四查（禁发名单→状态位→OP 幂等键→剩余额度）与禁按更新时间筛选→`references/sending.md#SD-SCHEDULING`；查配套发送前验证闸（五状态放行映射与 30 天时效）（仅自有邮箱路线；系统通道单发豁免）→`references/leadgen.md#LG-VERIFY-GATE` |
 | `R14`、`R27` | `SKILL.md#MAP-RULES` | `references/sending.md#SD-SCHEDULING` | —（一对一） |
 | `R15` | `SKILL.md#MAP-RULES` | `references/content.md#CT-DUAL-TRACK`、`references/operations.md#OP-INQUIRY` | 查群发首封关键词钩子写法与回复后真兑现记台账→`references/content.md#CT-DUAL-TRACK`；查询盘第一封回复可兑现建联理由与真兑现口径→`references/operations.md#OP-INQUIRY` |
 | `R16` | `SKILL.md#MAP-RULES` | `references/leadgen.md#LG-SCORING` | —（一对一） |
 | `R17` | `SKILL.md#MAP-RULES` | `references/leadgen.md#LG-RESEARCH` | —（一对一） |
-| `R18`、`R19` | `SKILL.md#MAP-RULES` | `references/leadgen.md#LG-SAVE-VERIFY` | —（一对一） |
+| `R18` | `SKILL.md#MAP-RULES` | `references/leadgen.md#LG-VERIFY-GATE` | —（一对一） |
+| `R19` | `SKILL.md#MAP-RULES` | `references/leadgen.md#LG-SAVE-VERIFY` | —（一对一） |
 | `R21` | `SKILL.md#MAP-RULES` | `references/data-ledger.md#DL-SHEETS`、`references/sending.md#SD-SCHEDULING` | 查 ⑪ 退订拒收与禁发名单页签定义、字段字典与 `notSentTags` 同步口径→`references/data-ledger.md#DL-SHEETS`；查发送前四查首查 ⑪ 的执行闸门→`references/sending.md#SD-SCHEDULING` |
 | `R22` | `SKILL.md#MAP-RULES` | `references/installation-update.md#IU-UPDATE-4STEP`、`references/operations.md#OP-DAILY` | 查版本三读、更新前三查与官方命令路更新四步→`references/installation-update.md#IU-UPDATE-4STEP`；查 24 小时每日更新检查节律、7 天未确认与安全更新暂停策略→`references/operations.md#OP-DAILY` |
-| `R23` | `SKILL.md#MAP-RULES` | `SKILL.md#HR-06`、`references/onboarding-auth-channel.md#OB-AUTH`、`references/onboarding-auth-channel.md#OB-CHANNEL-SETUP`、`references/agent-channel.md` | 查凭据红线与四场景验证码禁混硬规矩→`SKILL.md#HR-06`；查官方 Agent 通道两段点选与授权红线→`references/onboarding-auth-channel.md#OB-AUTH`；查自有邮箱三条绑箱路线（路线甲/乙/丁）与凭据合法去处→`references/onboarding-auth-channel.md#OB-CHANNEL-SETUP`；查接口层绑箱不走接口边界与 C3 读码代办附注→`references/agent-channel.md` |
+| `R23` | `SKILL.md#MAP-RULES` | `SKILL.md#HR-06`、`references/onboarding-auth-channel.md#OB-AUTH`、`references/onboarding-auth-channel.md#OB-CHANNEL-SETUP`、`references/agent-channel.md` | 查凭据红线与四场景验证码禁混硬规矩→`SKILL.md#HR-06`；查官方 Agent 通道新版授权流程与授权红线→`references/onboarding-auth-channel.md#OB-AUTH`；查自有邮箱三条绑箱路线（路线甲/乙/丁）与凭据合法去处→`references/onboarding-auth-channel.md#OB-CHANNEL-SETUP`；查接口层绑箱不走接口边界与 C3 读码代办附注→`references/agent-channel.md` |
 | `R24` | `SKILL.md#MAP-RULES` | `references/leadgen.md#LG-SAVE-VERIFY`、`references/sending.md#SD-BULK-SEQ` | 查保存先定标签与域名一致性逐家全查→`references/leadgen.md#LG-SAVE-VERIFY`；查智能跟进计划加人前核对已选中人数、专签专用与排除询盘/精发占用→`references/sending.md#SD-BULK-SEQ` |
 | `R25` | `SKILL.md#MAP-RULES` | `references/operations.md#OP-MEMORY` | —（一对一） |
 | `R26` | `SKILL.md#MAP-RULES` | `SKILL.md#HR-12`、`references/onboarding-auth-channel.md#OB-CAPABILITY` | 区分「证据等级」与「运行三态」两套概念：查证据等级分级（已实测／契约级／未验证）与禁止把未验证能力写成承诺→`SKILL.md#HR-12`（接口证据等级表见 `references/agent-channel.md`）；查运行三态（`supported`／`blocked`／`degraded`）与逐项降级卡处置→`references/onboarding-auth-channel.md#OB-CAPABILITY` |
@@ -145,7 +157,8 @@
 | 落盘被安全检查拦下时的处置／初装被安全检查拦下／更新取不到时的救援 | `references/installation-update.md#IU-BLOCK-3WAY` |
 | 找客流水线／两条线总纲／找客逻辑链 | `references/leadgen.md#LG-PIPELINE` |
 | 临界点操作细则／「搜不到」先查找法／「找不到更多客户」封口判据 | `references/leadgen.md#LG-AUDIT-SEARCH` |
-| 发送前验证闸／邮箱验证／渠道冲突核查 | `references/leadgen.md#LG-SAVE-VERIFY` |
+| 发送前验证闸 | `references/leadgen.md#LG-VERIFY-GATE` |
+| 邮箱验证／渠道冲突核查 | `references/leadgen.md#LG-SAVE-VERIFY` |
 | 通道自检与降级纪律 | `references/sending.md#SD-CHANNEL-GUARD` |
 | 系统通道量级纪律／一对一线量级地板与加量阶梯／发送量起不来自查五项／平台禁发口径 | `references/sending.md#SD-PRECISION-ROUTE` |
 | 开工请求体自检清单与每批首封验证闸／批量单发执行纪律 | `references/sending.md#SD-BATCH-SINGLE` |

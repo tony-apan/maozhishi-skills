@@ -1,6 +1,17 @@
 {
- "latest": "1.6.15",
+ "latest": "1.6.16",
  "releases": [
+  {
+   "version": "1.6.16",
+   "date": "2026-12-03",
+   "skills": {
+    "laifaxin-leadgen": "1.6.14",
+    "laicms-site-builder": "3.2.56",
+    "b2b-platforms": "1.2.4"
+   },
+   "summary": "来发信 1.6.14 授权简化与引导收尾规范落地，建站 3.2.56 同步共用模块",
+   "renames": []
+  },
   {
    "version": "1.6.15",
    "date": "2026-12-03",
