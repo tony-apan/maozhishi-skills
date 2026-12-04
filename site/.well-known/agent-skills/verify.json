@@ -1,19 +1,19 @@
 {
- "bundle_version": "1.6.16",
+ "bundle_version": "1.6.17",
  "skills": [
   {
    "name": "laicms-site-builder",
-   "version": "3.2.56",
-   "package": "laicms-site-builder-v3.2.56.zip",
-   "sha256": "f9e8c52300519821850d01211f9fe0a28c64878e41d283c0ce44fd8ca22d28f8",
+   "version": "3.2.57",
+   "package": "laicms-site-builder-v3.2.57.zip",
+   "sha256": "3089fb6db58ad13808ac599f32c9b4632fbfc3dbb321d9f3dede7dccb4821051",
    "files": 27,
    "file_list_sha256": "5b2054013f2a2165d05242aa12b21bd2037366bf14fd931918b1914a41832152"
   },
   {
    "name": "laifaxin-leadgen",
-   "version": "1.6.14",
-   "package": "laifaxin-leadgen-v1.6.14.zip",
-   "sha256": "6441b72a6c0346c6db3accf6c07029a2eeb8ae5e38791f23d2126a77187095ed",
+   "version": "1.6.15",
+   "package": "laifaxin-leadgen-v1.6.15.zip",
+   "sha256": "14f9dab75f7e4bdbcaf93be0fff811217ca27957c686f55fe59fc28629e9c06c",
    "files": 25,
    "file_list_sha256": "e3dc16401d99d619d4a0ba010989b2eb50ca655888427bef19e1aff73cc24054"
   },
@@ -21,7 +21,7 @@
    "name": "b2b-platforms",
    "version": "1.2.4",
    "package": "b2b-platforms-v1.2.4.zip",
-   "sha256": "dd1a83344a9fb0029ce3b58ab4eb850a237c4a35e5621ab77a1aab5ba28be9b3",
+   "sha256": "1d601865f5b55a4201550b8fc94c1e8c14eb2afa0fea4986a30d1f58bd93fe47",
    "files": 4,
    "file_list_sha256": "6c18ddd62fc7aa97bc62b0ae96a8e9fce6c65e881efb3dfdeb1348a29c282fdd"
   }

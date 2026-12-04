@@ -1,6 +1,6 @@
 ---
 name: laifaxin_leadgen
-version: 1.6.14
+version: 1.6.15
 status: active
 version_status: 正式版
 description: 什么时候用我——用户要做外贸获客时用我：找客户、存联系人、AI 评分、系统通道精发与来发信优质通道群发跟进，全程一张台账，严守发送安全闸；平台操作首选来发信官方 Agent 接口通道、网页操作兜底。
@@ -19,7 +19,7 @@ owner: 贸知事
 
 ## <a id="MAP-ENTRY"></a>一、首屏文字入口与开工主链
 
-- **找客主线（一行版，先看这一行）**：推演客群 → 关键词查第一页 → 前十中挑最精准的一个作种子 → 以种子扩池出量 → 抽样审计（批量线）／逐家深判（一对一线）→ 保存发送。**量主要来自种子扩池，不来自换词反复搜。**细则只认 `references/leadgen.md#LG-PIPELINE`，本行与细则不一致时以细则为准。
+- **找客主线（一行版，先看这一行）**：推演客群 → 关键词查第一页 → 前十中挑最精准的一个作种子 → 以种子扩池出量 → 抽样审计（批量线）／逐家深判（一对一线）→ 保存发送。**量主要来自种子扩池，不来自换词反复搜；数据搜索结果较少（低于本轮目标需求）时，从数据库搜索放量并逐项减筛选，核心判据只抓「结合对方主营业务判断对方是否有购买我方产品的可能」（当前未卖同品、尚无现成采购需求均不单独作排除理由；主营相邻、渠道/客户群重合、有后续拓品空间均可支持列为潜在客户）、其余附加限制尽量不加。**细则只认 `references/leadgen.md#LG-PIPELINE` 与 `references/leadgen.md#LG-SEARCH-WIDEN`，本行与细则不一致时以细则为准。
 - **做什么**：给用 Muse 的外贸从业者的获客 Skill。装上后自动找客户、写开发信、按计划跟进、盯询盘；用户只在关键点点头、只在询盘时出手。
 - **两包关系**：本获客技能包（`laifaxin-leadgen`）仅含规则与说明文档，授权工具 `laifaxin.py` 由官方 Agent 技能包（`tony-apan/laifaxin-agent`）独立提供，安装命令、齐备判据与完整说明见 `references/onboarding-wizard.md#OB-STEPS-1-3`。
 - **每次开工第一步**：先读同目录 `start-card.md`（原 `开工卡.md`）走完开工自检、旧引用解析前置、授权三态检报与开工三查，再按下方总逻辑图与分线入口表进入对应分线文件。当 `start-card.md#SC-VERSION` 检测到无已读基线记录或本地实装版 ≠ 已读基线版本（含回滚）时，按 `references/post-install-checklist.md` 补齐核心层与已启用功能层阅读记录并写回基线。
@@ -84,8 +84,16 @@ flowchart TD
 ① 开工先核对包内文件是否齐全，并按文件类别逐类核对版本：(a) 主包正文与现行参考文件（`SKILL.md`、`start-card.md` 及除下方豁免项外的 `references/` 现行文件）的文件头版本标识须同为当前发布版；(b) 宿主清单 `skill.yaml` 按其 `version` 字段校验，须与当前发布版一致；(c) 两份共享合同文件 `references/rename-cleanup-contract.md` 与 `references/backup-continuity-spec.md` 按其各自文件头 `module_version` 字段核对，不随技能版本号逐版改写；(d) 历史只读归档分片 `references/section-resolution/archive-*.md` 显名豁免，按其文件名所载版本核对，不随新版升号。缺文件或任一类别版本对不上的，停下并按 `references/installation-update.md#IU-UPDATE-4STEP` 走官方命令路单一路径修复或更新，不许带着残缺或混版的包继续执行。② 执行中每次读 `references/` 文件前，先按上述类别规则比对该文件版本标识（现行文件须与本文件 `version` 一致，共享合同与历史归档按各自豁免口径核对）；不一致即停下、向用户报告、按新版重开任务，不许先读新版内容再停。③ 升级换版时，按公开仓 `release-manifest.json` 登记与《改名清理解析契约》清理旧名文件，清单以外的用户文件只报告、不删除。
 **名称映射**：`laifaxin_leadgen` 为宿主清单 ID、`laifaxin-leadgen` 为包目录名，版本校验两者同源。
 
-### <a id="HR-03"></a>HR-03 选项呈现通则（含拍板触发面硬句）
-凡给用户点选的选项组，**必有且只有一个 👍 推荐项，并带一行理由**——确认类、同意类点选不例外（装后确认、授权终审点选、登录备选、更新批准、定每日目标、**查看额度自动扣点开通确认**及一切流程要求用户拍板的点位全部适用）。**触发面硬句**：凡流程要求用户拍板的点位，必须先给建议并以点选组呈现（唯一 👍 推荐＋一行理由），**不许开放式提问、不许默默跳过**。👍 只是推荐、不是预选，用户不点不动，沉默不算同意。推荐不替代核对与确认：涉及授权、权限与对外发送的，仍按各自条文完成核对、取得有效点选后才成立。某条路径当前不可用而不展示的，不算一组点选；展示出来的组内必有且只有一个推荐项。展示任何选项组前须自检三项（唯一 👍、一行理由、无预选），缺项先补齐再展示。
+### <a id="HR-03"></a>HR-03 选项呈现通则（用户侧选项呈现规范 · 含拍板触发面硬句）
+本条为技能内面向最终用户的**选项呈现规范**，适用于技能内一切向最终用户呈现选项的环节（装后确认、授权办理方式、清理范围、恢复路径、更新批准、定每日目标、**查看额度自动扣点开通确认**、每日任务同意及一切流程要求用户拍板的点位）。**只规范呈现方式，不改变任何业务线的授权／同意成立条件或既有规则语义**。
+- **触发面硬句（拍板先给建议）**：凡流程要求用户拍板的点位，必须先给建议并以点选组呈现，**不许开放式提问、不许默默跳过**。此处「建议」＝**逐项中性说明＋满足推荐条件时的推荐意见**：有充分依据且符合用户已表达目标时给出推荐项；依据不足或不符合用户已表达目标时只给逐项中性说明、不设推荐（允许零推荐），两者不冲突。
+- **推荐标记与边界**：仅在**有充分依据且符合用户已表达目标**（双条件同时具备）时，才可设置推荐项，**至多一个、允许零个**（带 👍 标记＋一句人话理由，理由须对应用户已表达目标与关键后果）；依据不足或不合目标时不设推荐。👍 只是建议、**不是预选**（界面不得预先选中或默认勾选），用户不点不动，无回复、沉默或继续其他操作均不视为同意。**不得仅为完成流程而推荐破坏性或不可逆方案**。
+- **逐项说明与后果显名**：每个选项必带一行人话说明——选了会发生什么、代价是什么；涉及不可逆或破坏性后果的选项（如卸载、全清、覆盖或顶掉旧凭据、对外发送、花钱等），必须在说明中显名后果，不许把重大范围差藏在按钮标签里；「取消／先不做」等放弃项同样须说明其实际结果。
+- **术语先翻译**：选项中出现术语或对照概念（如云端／手动、代办／自开、系统通道／自有邮箱等），先用一句人话讲清区别再让选；用户追问「有啥区别」是说明不清的检查信号，应立即触发自查并当场用人话补讲清楚（不单凭一问断定未达标）。
+- **数量克制与清单边界**：同一决策下互斥方案 **≤3 个**（「取消／先不做」不计入上限）；**逐项列明、可独立勾选的范围清单**（如 `references/onboarding-wizard.md#OB-REPAIR` 的冲突记忆条目清理清单）不受 3 项限制，可分组或分步展示，但**不得省略、不得合并到无法逐项判断、不得默认全选**。涉及**多任务定序**（用户未预先指定先后顺序，且两个以上任务的合法排序组合可能超过 3 种）时，不得把多任务顺序压成 ≤3 个预设整体方案，也不得暗示由技能替用户决定顺序，须改为**按任务逐步选「下一项」**：每步由用户点选下一项待办任务，已选项即从后续步骤的待排池中移除，直至排定全部任务顺序；若某步待排任务超过 3 项，以「每页至多 2 项待排任务＋查看其余待排任务」分页展示，确保单步互斥方案遵守数量上限且全部合法顺序完整可达；每步及开办前均允许**取消**或**改选／重排**，并完整保留各任务原有执行门与授权门。能由技能按既定口径决定的不摆成选项——既定口径仅限技能已有权决定的事项，凡须用户同意或拍板的仍须取得用户同意。
+- **选择与执行分开（语义保全与改选说明）**：**点选 ≠ 执行授权**，凡需另行取得授权或独立同意的事项，先取得对应授权／同意再执行。呈现选项时须写清：**选择本身的效果**、**选后是否立即执行及后续还需什么确认**、**能否不选／多选／改选及改选办法**（未选择不解释为同意）。`references/onboarding-wizard.md#OB-REPAIR` 的逐项点选定范围＋选后另行执行确认、`references/onboarding-wizard.md#OB-CHAIN-4A` `AC-05` 的单独同意＋同意记录与任务配置绑定登记＋明示停用办法全部继续适用，点选推荐项不替代其中任何一项。
+- **宿主降级呈现（不覆盖更严成立条件）**：宿主无结构化按钮时，降级为编号＋文本列举、由用户明确回复所选编号或项目名称；👍 不可用时以文字「推荐」替代；沿用分步编号、短句、重点加粗的引导规范，无格式环境以清晰纯文本为准；任何形式下选择均须用户明确表达、不得默认执行。**硬但书**：文本降级**只降呈现形式，绝不覆盖授权线等业务线更严格的同意成立条件**（例如 `references/onboarding-auth-channel.md#OB-AUTH` 规定的本轮原生选项实例绑定、手打同名文字不算有效选择），各业务线同意成立条件一律以对应业务线正文为准。
+- **展示前自检**：某条路径当前不可用而不展示的，不算一组点选；展示任何选项组前须自检——推荐项至多一个（双条件齐备才设且理由对应目标与后果，否则零推荐）、逐项人话说明与不可逆后果及取消结果齐全、无预选、互斥方案未超 3 项（取消不计）、选择效果与后续确认及改选办法已写清，缺项先补齐再展示。
 
 ### <a id="HR-04"></a>HR-04 额度四分类统一、两条禁令与五分支口径
 全包谈及额度或量级限制时，必须按**四分类**显名区分：**① 免费查看量**（其中免费每日 500 次／免费每月 10,000 次仅属 SVIP 身份，且只是免费部分、不是找客或发送上限；免费身份不套该数字，按实时回读与 `references/account.md#ACC-QUOTA-LOOP` 身份分支判定）、**② 已批付费预算**（用户已确认的预授权额度或续看授权）、**③ 点数余额**（当前可用点数读回值）、**④ 发送通道硬限**（平台发送通道真实返回限制，或自有邮箱 R27 硬顶）。禁止在无分类限定词的情况下使用「额度内」「按现有额度」「缩量」等笼统表述。**两条禁令**：① 禁止以免费剩余查看量推算全天找客或发送上限；② 禁止自创轮次配给（找客按池推进、不按轮配给额度）。**五分支一致口径**：免费身份无扣点续看（免费额度用完须升级 SVIP 或等每日重置）；「免费查看额度用完按 1 点/次自动扣点续看、不缩减原定全天目标」仅对 **SVIP 且已开启自动扣点且点数＞0** 成立。完整状态闭环表与现查规则见 `references/account.md#ACC-QUOTA-LOOP`（规范 ID：`QUOTA-CLOSED-LOOP`）。**用户面收尾要求（对齐 GS-4 与 GS-2）**：面向用户汇报或提示任一额度受限时，须按 GS-4 分项加粗对应分类名与读回数值，并按 `references/account.md#ACC-QUOTA-LOOP` 对应分支给出下一步动作或 `SKILL.md#HR-03` 点选组收尾，严禁只报分类数字即停。
@@ -103,7 +111,7 @@ flowchart TD
 标「灵活规则」的条款只许在信息落盘与查找路径上灵活变通；**发送闸门类硬规矩一律按原文执行、永不灵活放宽**：R1（不统一附加 footer）、R8（70% 审计质量闸，只管本流样本、不是数量目标）、R10（分阶段熔断）、R11（回复/退订/拒收两路硬停）、R13（发送前四查＋验证状态查〔仅自有邮箱路线；系统通道不含此查〕＋禁按联系人更新时间筛选）、R18（原生五状态验证与 30 天复验，仅自有邮箱路线甲/乙/丙①/丁及拟走自有邮箱发送的导入名单适用；系统通道单发与群发均由平台发送时先验）、R19（渠道冲突未核清不发，用户确认指风险已核清后的确认）、R21（全局禁发名单 ⑪ 首查永久生效）、R27（自有邮箱单箱默认 30/硬顶 50/全池 ≤100，严禁套用到系统通道）、R30（冷发默认不带我方公司名与官网）、R31（四类确认必附对照结论，未声明偏离不免责）、R32（收件域名灰名单停发）、R33（发件域名被拦截延后 24 小时重试一次不停批）、发送前验证闸（系统通道单发免技能侧验证、平台发送时先验、无效自动不发、发后回读记账日报显名；仅自有邮箱路线甲/乙/丙①/丁保留技能侧验证闸：valid 与全域可发、unknown 可发、结果未出按 unknown 对待、仅 invalid 不发；群发由平台侧验）。**单发退信脱敏硬规则**：退信原文（`message`）只留后台台账与内部排障；面向用户的汇报与日报严禁出现发信 IP、发信域名、黑/灰名单机构名称；统一用中性表述——一般发送未成功报「发送未成功，建议优化邮件内容，6 小时后或次日重试」，平台拦截类答复「有风险、24 小时后再试」。
 
 ### <a id="HR-08"></a>HR-08 写操作幂等与防重发铁律（R29）
-① **写操作结果不明（超时、断连、响应残缺、`pending` 等）严禁自动重试**——持久化落盘为 `发送中:待确认`（或台账 `unknown`），严禁回退「待发」，必须先查服务端状态或平台已发送列表（`POST /mails/mails-list`）对账核实；未确证未发送前严禁重发。② 同一发送批次实行**单写者＋PID/PGID 进程登记＋名单冻结＋开工请求体自检＋每批首封验证闸＋重复触达熔断（事件级 ≥2 次即停批）**，严禁裸 `nohup` 游离进程。细则见 `references/sending.md#SD-BATCH-SINGLE`、`references/sending.md#SD-SCHEDULING` 与 `references/data-ledger.md#DL-TRACE-RECOVERY`。
+① **写操作结果不明（超时、断连、响应残缺、`pending` 等）严禁自动重试**——持久化落盘为 `发送中:待确认`（或台账 `unknown`），严禁回退「待发」，必须先查服务端状态或平台已发送列表（`POST /mails/mails-list`）对账核实；未确证未发送前严禁重发。**唯一例外（写操作自动重试三条件，本例外为候选 90 定稿新设，非旧 R29 既有许可）**：仅在同时齐备以下三项条件并满足逐次对账闸时，才获准按 `references/agent-channel.md`「四、瞬时故障分级重试（常态处置）」自动重试，缺任一项仍严禁自动重试并按既有口径处置——**(1) 已按本条肯定性判据对账确认原写操作「未被平台受理且未发出」**（「确认未生效」仅是必要条件之一）：肯定性判据须同时满足四要素（查询键〔有 `sendId` 查 `send-status`；结合 `POST /mails/mails-list` 以 `maid`＋`boxName`＋收件邮箱／主题／提交时间窗口交叉核对〕、经平台契约或实测证实的覆盖范围与一致性、经证实的最终一致可见观察时点、平台返回的肯定性未受理／未发出结论）；**「查无记录」严禁单独作为「未被平台受理且未发出」的证明**；其中提交响应丢失／超时／断连、**无 `sendId` 时**因尚无平台契约或实测证据证明无 `sendId` 如何确证未受理且稍后不会发出、`mails-list` 覆盖范围／一致性／可见时点未证实且 `send-status` 无查询键，**该分支显名标「待核」、严禁自动重提**（`send-status` 仍停留在 `pending`／处理中者同标「待核」、严禁自动重提），一律保持 `发送中:待确认`、停手并报用户人工核实（细则见 `references/agent-channel.md` 四·第 4 条）；**(2) 故障类别属 `references/agent-channel.md` 报错翻译表／接口处置表中可核验的明确可重试锚点（接口名＋处置行）**：仅认可表内明确赋予可重试许可的具体锚点，一般瞬时故障适用面不替代本条件，**表标「不要重试」或表未覆盖的类别均不满足（严禁放宽「表未覆盖」规则推定许可、严禁编造类别）**；经核验，本包 `references/agent-channel.md`「三、报错翻译表」当前尚无对 `POST /mails/sendmail-add` 结果不明瞬时故障赋予自动重试许可的处置行（HTTP 500 行参数已齐仍禁原样重试、单发地区拦截行禁重试、单发格式／缺参行属参数错误须修复并重走 8 项自检而非自动重试，其余行均非此发送写操作），因此**本写操作自动重试入口（含下方 (a)(b) 两项）当前暂不可用、保持停手**，在后续补齐经核验的处置表许可锚点与肯定性未受理判据前，一律维持 R29 停手对账与人工核实、不得自动重提；**(3) 该写操作按 R29 及接口规则明确获准自动重试**。**条件 (3) 许可入口（排他清单，写死）**：本写操作自动重试例外为候选 90 定稿新设，适用范围**排他限定为以下两项**锚定 `references/sending.md#SD-BATCH-SINGLE` 既有受控重试情形的写操作，**不扩大到其他写操作**（两项均受上述条件 (1)「待核」分支禁重提与条件 (2)「当前暂不可用、保持停手」状态约束，未补齐核验前均不得触发自动重试）——**(a) 批量单发批内非首封单条受控重试（明确排除首封）**：仅限本批首封已过闸并放行批量后的批内非首封单条（**本项明确排除每批首封；首封一律只许走下方 (b) 项且须满足 (b) 项全部条件，严禁借 (a) 项绕开 (b) 项专项边界**）；经系统通道批量单发调用 `POST /mails/sendmail-add` 出现结果不明后，已按 R29 落盘 `发送中:待确认`（禁回退「待发」）、按条件 (1) 肯定性判据经 `send-status` 及／或 `POST /mails/mails-list` 对账确证原提交未被平台受理且未发出、且命中条件 (2) 表内可核验许可锚点后，在同一批次冻结名单内沿用同一唯一键（`收件邮箱 + 日期 + 轮次`）重新提交（保留提交尝试次数与每次实际发送产生的 `sendId` 留痕，计入 `references/sending.md#SD-SCHEDULING` 逐次请求速率监控与事件级重复触达熔断；锚点：`references/sending.md#SD-BATCH-SINGLE` 第 2 节第 2、4 条）；**(b) 批量单发每批首封验证闸受控重提（首封唯一许可入口，须满足本项全部条件）**：每批首封受控重提**只许走本项且须全部满足本项条件**——经 `POST /mails/sendmail-add` 提交本批首封出现结果不明后，已按 R29 落盘 `发送中:待确认`（禁回退「待发」）、按条件 (1) 肯定性判据经 `send-status` 及／或 `POST /mails/mails-list` 对账确证原首封提交未被平台受理且未发出、且核明命中条件 (2) 表内可核验明确可重试锚点（**参数／格式拒收须先停手修复请求体并重走 8 项自检后再执行首封验证，与自动重试分开表述、不走自动重试**）后，在同一批次冻结名单内沿用同一唯一键重新提交首封（仍须过 `send-status` 终态回读与阶段二阈值定版后方可放行批量；锚点：`references/sending.md#SD-BATCH-SINGLE` 第 1 节第 2 条）。上述两项以外的一切写操作（包括但不限于营销群发建任务／启停、智能跟进计划写操作、定时预约提交、非上述批内受控口径的单发提交、联系人／公司／字段／禁发名单／下单等其他写操作，以及另有独立处置口径的预约取消 `/mails/cancel-timer` 与建字段 11000 换名重试等）**均不列入本许可清单**，一律视为条件 (3) 不满足；本例外句本身与处置表「可重试」类别（条件 (2)）均不单独构成条件 (3) 获准。**逐次对账闸（(a)(b) 两项均须逐轮执行，写死）**：获准按上述 (a) 或 (b) 项进入分级重试的写操作，**每次重新提交后若再次出现超时、断连、响应残缺、`pending` 等结果不明情形，须重新持久化落盘为 `发送中:待确认`（严禁回退「待发」），并对该次重新提交独立重复执行条件 (1) 肯定性未受理判据与 R29 对账（查 `send-status` 及／或 `POST /mails/mails-list`；查无记录不得单独作未受理证明），确证该次提交未生效（未被平台受理且未发出）且仍齐备上述三条件及对应 (a)／(b) 项全部条件后，才许进入下一轮重试；严禁凭首次对账确证连续重提**（若对账确认该次提交已生效，立即按已生效收口并终止重试；若无法确证未生效、命中「待核」分支或转为业务性失败／禁重试错误，立即终止重试序列并按 R29 与对应错误规则停手、留痕并报用户人工核实，衔接 `references/agent-channel.md`「四、瞬时故障分级重试（常态处置）」第 3、4 条）。② 同一发送批次实行**单写者＋PID/PGID 进程登记＋名单冻结＋开工请求体自检＋每批首封验证闸＋重复触达熔断（事件级 ≥2 次即停批）**，严禁裸 `nohup` 游离进程。细则见 `references/sending.md#SD-BATCH-SINGLE`、`references/sending.md#SD-SCHEDULING`、`references/data-ledger.md#DL-TRACE-RECOVERY` 与 `references/agent-channel.md`「四、瞬时故障分级重试（常态处置）」。
 
 ### <a id="HR-09"></a>HR-09 首日千封地板与目标执行纪律
 ① **首日即按 1,000 封地板执行**（原「首日 300 封上限、次日上 1,000 封」口径已废止）：小样试发保留为首批发送前的校验动作（未触发 R10 暂停线、已发送记录回读正常、首份日报正常产出），校验通过即同日继续放量至当日 1,000 封地板；一对一线全程保留每 100 封结批节奏。② 用户设定的每日目标与已确认自动化流程是**指令、不是提案**——直接执行，不事前长篇拦停、不重谈目标、不以质量为由自降到地板以下；只有用户明确不补付费预算或库存经封口判据五项跑完仍真实不足时，才按可达量执行并在当日如实报缺口。细则见 `references/operations.md#OP-DAILY`、`references/operations.md#OP-REVIEW-F1`。
@@ -112,7 +120,7 @@ flowchart TD
 ① **冲突裁决**：以稳定 ID 与规范位置判性质——显式冲突一律从**规范正文**；分线细则对总则的补充不算冲突；摘要区或附属参考材料与分线规范正文不一致时，一律从规范正文。② **依赖异常当下处置**：遇到无法解析的规则、必要依赖缺失、或权威关系未定时，**受影响动作立即暂停**并显名当前状态与解除条件，**未受影响的其余动作照常继续**；「当日日报报出」仅是记录要求，不替代当下暂停处置。细则见 `references/governance.md#GOV-CONFLICT-M6`。
 
 ### <a id="HR-11"></a>HR-11 旧引用兼容与待解析出口
-续跑已落盘工作流程、历史交接或跨技能引用时，先过当版累积分片 `references/section-resolution/current.md` 解析旧章节号、旧文件名（如 `开工卡.md`）、旧标题与旧步骤号，按登记转址打开对应新文件与主题 ID；解析只读当版分片，历史归档分片仅作追溯不参与解析。无法唯一解析时，立即停下受影响动作，用点选组（唯一 👍 推荐＋一行理由）请用户定夺，不猜、不无限卡死；未受影响动作继续。
+续跑已落盘工作流程、历史交接或跨技能引用时，先过当版累积分片 `references/section-resolution/current.md` 解析旧章节号、旧文件名（如 `开工卡.md`）、旧标题与旧步骤号，按登记转址打开对应新文件与主题 ID；解析只读当版分片，历史归档分片仅作追溯不参与解析。无法唯一解析时，立即停下受影响动作，按 `HR-03` 用点选组请用户定夺（仅在有充分依据且符合用户已表达目标时才给唯一 👍 推荐＋对应目标与关键后果的一行理由，依据不足或不符合用户已表达目标时不设推荐、允许零推荐；点选不替代各业务线既有独立同意或授权门），不猜、不无限卡死；未受影响动作继续。
 
 ### <a id="HR-12"></a>HR-12 事实溯源与证据边界（R2 / R12 / R17 / R26）
 ① 无编号不落账、无依据不写信、无留痕不算做；每条结论标明依据类别（用户裁定／档案事实／效果数据／规则条款号）。② 背调严格分栏「已证实事实」（带出处与日期）与「推断」（显名标推断，只可写成问句、不可写成事实）。③ 未经真实使用验证的能力与接口不许写成承诺，逐项标明证据等级（已实测／契约级／未验证），按逐项降级卡执行并显名。④ 尚待平台确认的事实（如 Brook 第 28/29 项）严禁编造，按占位口径如实说明。
@@ -135,11 +143,11 @@ flowchart TD
 |---|---|---|
 | 每次开工自检、旧流程续跑 | `start-card.md`、`references/section-resolution/current.md#SR-PRECHECK` | — |
 | 装包、版本三读、更新四步、被拦三路处置 | `references/installation-update.md#IU-PRECHECK`（兼容前置）、`references/installation-update.md#IU-TRIGGER-TRIAGE`、`references/installation-update.md#IU-BLOCK-3WAY` | `references/rename-cleanup-contract.md`（从 section-resolution） |
-| 首次装机、两包关系、装后确认、开工链 4A、建档 H1–H4 与 C1–C4 | `references/onboarding-wizard.md#OB-STEPS-1-3`、`references/onboarding-wizard.md#OB-CHAIN-4A`、`references/onboarding-wizard.md#OB-GUIDE-BASE` | `references/beginner-guide.md`（从 onboarding，仅用户话术） |
+| 首次装机、两包关系、装后确认、开工链 4A、建档 H1–H4 与 C1–C4、存量环境修复（旧记忆冲突诊断与定向清理） | `references/onboarding-wizard.md#OB-STEPS-1-3`、`references/onboarding-wizard.md#OB-CHAIN-4A`、`references/onboarding-wizard.md#OB-GUIDE-BASE`、`references/onboarding-wizard.md#OB-REPAIR` | `references/beginner-guide.md`（从 onboarding，仅用户话术） |
 | 4B 启动后运行衔接、推客群与首轮后每日任务复核、阶段推荐 | `references/onboarding-wizard.md#OB-CHAIN-4B` | `references/leadgen.md#LG-PIPELINE`、`references/sending.md` |
 | 账号接入与官方通道授权修复、定发送通道／设通知／建台账、登录入口、能力降级 | `references/onboarding-auth-channel.md#OB-AUTH`、`references/onboarding-auth-channel.md#OB-CHANNEL-SETUP`、`references/onboarding-auth-channel.md#OB-CAPABILITY` | `references/beginner-guide.md`、`references/agent-channel.md` |
 | 会员核验、每月权益、查看额度闭环表、点数预算卡、凭据到期提示 | `references/account.md#ACC-QUOTA-LOOP`、`references/account.md#ACC-CRED-EXPIRY` | `references/laifaxin-platform-guide.md`（从 account，参考材料） |
-| 找客流水线、扩池审计、保存入库、发送前验证闸、背调与 AI 评分 | `references/leadgen.md#LG-FLOW`、`references/leadgen.md#LG-PIPELINE`、`references/leadgen.md#LG-RESEARCH`、`references/leadgen.md#LG-SCORING` | `references/agent-channel.md` |
+| 找客流水线、扩池审计、搜索结果较少放量、保存入库、发送前验证闸、背调与 AI 评分 | `references/leadgen.md#LG-FLOW`、`references/leadgen.md#LG-PIPELINE`、`references/leadgen.md#LG-SEARCH-WIDEN`、`references/leadgen.md#LG-RESEARCH`、`references/leadgen.md#LG-SCORING` | `references/agent-channel.md` |
 | 写信双轨（群发模板／精发信／全自动跟进）、发前自检清单 | `references/content.md#CT-DUAL-TRACK`、`references/content.md#CT-BASELINE` | `references/leadgen.md#LG-RESEARCH`（背调/评分触发真源） |
 | 发送通道、市场时间、并发与首封闸、批量单发纪律、调度与熔断、WhatsApp 停用 | `references/sending.md#SD-CHANNEL-GUARD`、`references/sending.md#SD-PRECISION-ROUTE`、`references/sending.md#SD-BATCH-SINGLE`、`references/sending.md#SD-SCHEDULING` | `references/mailbox-binding-guide.md`（从 sending）、`references/agent-channel.md` |
 | 每日任务、询盘监测与收信处置链、周复盘、F1、P-022、记忆回写 | `references/operations.md#OP-DAILY`、`references/operations.md#OP-INQUIRY`、`references/operations.md#OP-REVIEW-F1` | `references/tag-dictionary.md`（标签真源） |
@@ -153,7 +161,7 @@ flowchart TD
 |---|---|---|
 | 更新读不到公开仓、页面被拦、落盘受阻 | `references/known-issues.md`（KI-01） | `references/installation-update.md#IU-BLOCK-3WAY` |
 | 授权码对不上、授权页打不开 | `references/known-issues.md`（KI-02） | `references/onboarding-auth-channel.md#OB-AUTH` |
-| 搜不到客户、扩池命中率低 | `references/known-issues.md`（KI-03） | `references/leadgen.md#LG-AUDIT-SEARCH` |
+| 搜不到客户、扩池命中率低、数据搜索结果较少（低于本轮目标需求） | `references/known-issues.md`（KI-03） | `references/leadgen.md#LG-AUDIT-SEARCH`、`references/leadgen.md#LG-SEARCH-WIDEN` |
 | 发送回「该邮箱无法发送，请联系客服解锁发送」或 `RECIPIENT_REGION_BLOCKED` | `references/known-issues.md`（KI-04） | `references/sending.md#SD-PRECISION-ROUTE`、`references/agent-channel.md` |
 | 收件域名灰名单式临时拒收 | `references/known-issues.md`（KI-05） | `references/governance.md#GOV-COMPLIANCE`（R32） |
 | 对方服务器以我方发件域名被拦截为由拒收（554） | `references/known-issues.md`（KI-06） | `references/governance.md#GOV-COMPLIANCE`（R33） |
@@ -161,6 +169,7 @@ flowchart TD
 | 写操作超时、断连、结果不明 | `references/known-issues.md`（KI-08） | `references/sending.md#SD-BATCH-SINGLE`、`references/data-ledger.md#DL-TRACE-RECOVERY` |
 | 在浏览器里逐字敲模板、网页发信、被说成每天十几封 | `references/known-issues.md`（KI-09） | `references/sending.md#SD-CHANNEL-GUARD` |
 | 找客查询接口返回非 JSON 响应（HTTP 200）、全关键词同败 | `references/known-issues.md#KI-10` | `references/leadgen.md#LG-TRANSIENT-FAULT` |
+| 存量环境装机／连接／升级失败，或 AI 按旧记忆、旧状态行事与现状不符 | 先按存量修复路径做权威读回诊断（`references/onboarding-wizard.md#OB-REPAIR`） | `references/onboarding-wizard.md#OB-REPAIR`（通道接通分诊见 `references/onboarding-auth-channel.md#OB-AUTH`，补装／升级回 `references/installation-update.md#IU-TRIGGER-TRIAGE`） |
 
 ---
 
@@ -207,7 +216,7 @@ flowchart TD
 | `R26` | 未验证能力不许写成承诺，区分「证据等级」（已实测／契约级／未验证）与「运行三态」（`supported`／`blocked`／`degraded`）两套概念，不以三态冒充证据分级，并按逐项降级卡显名 | `SKILL.md#HR-12`、`references/onboarding-auth-channel.md#OB-CAPABILITY`（逐项降级卡）、`references/agent-channel.md` |
 | `R27` | 自有邮箱池每日硬顶（单箱默认 30/硬顶 50/全池 ≤100；绝不套用到系统通道） | `references/sending.md#SD-SCHEDULING` |
 | `R28` | 自有邮箱批量发送警告（绑箱与首发前各一次，提醒级非门槛） | `references/onboarding-auth-channel.md#OB-CHANNEL-SETUP`、`references/sending.md#SD-BULK-SEQ` |
-| `R29` | 官方 Agent 通道纪律（写操作结果不明不自动重试、先对账、`code`/`ai_hint` 处置） | `SKILL.md#HR-08`、`references/agent-channel.md` |
+| `R29` | 官方 Agent 通道纪律（写操作结果不明严禁自动重试、先落盘对账；唯一受控例外须同时齐备 `HR-08` 排他清单 (a)／(b) 项＋三条件〔含肯定性未受理判据与处置表可核验许可锚点〕＋逐次对账闸，当前表未明确许可且无 `sendId` 未受理判据「待核」、该写重试入口暂不可用并保持停手；`code`/`ai_hint` 处置） | `SKILL.md#HR-08`、`references/agent-channel.md` |
 | `R30` | 冷发默认不带我方公司名与官网（知情覆盖仅当批有效；首个真人回复/询盘登记后豁免） | `references/content.md#CT-BASELINE` |
 | `R31` | 四类确认前必附对照结论（P-023），未声明偏离不免责 | `references/operations.md#OP-REPORTING` |
 | `R32` | 收件域名灰名单式临时拒收：当轮起停发该域名、不重试、不自动恢复、日报显名 | `references/governance.md#GOV-COMPLIANCE`、`references/sending.md#SD-SCHEDULING` |

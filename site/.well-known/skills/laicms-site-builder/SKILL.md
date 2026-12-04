@@ -1,11 +1,11 @@
 ---
 name: laicms_site_builder
-version: 3.2.56
+version: 3.2.57
 status: active
 description: 什么时候用我——用户要新建或维护 LaiCMS 独立站、传产品、写文章、美化页面、看数据或开每日更新时用我；双通道执行：环境支持时走接口回放（见发文规范增补第六条），否则走登录网页操作。
 doc_id: laicms-skill
 title: LaiCMS 建站技能
-updated: 2026-12-03
+updated: 2026-12-04
 owner: 贸知事
 ---
 
