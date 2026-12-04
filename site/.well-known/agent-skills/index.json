@@ -1,19 +1,26 @@
 {
- "$schema": "https://schemas.agentskills.io/discovery/0.2.0/schema.json",
- "skills": [
-  {
-   "name": "laicms-site-builder",
-   "description": "什么时候用我——用户要新建或维护 LaiCMS 独立站、传产品、写文章、美化页面、看数据或开每日更新时用我；双通道执行：环境支持时走接口回放（见发文规范增补第六条），否则走登录网页操作。",
-   "digest": "sha256:3089fb6db58ad13808ac599f32c9b4632fbfc3dbb321d9f3dede7dccb4821051",
-   "type": "archive",
-   "url": "laicms-site-builder-v3.2.57.zip"
-  },
-  {
-   "name": "laifaxin-leadgen",
-   "description": "什么时候用我——用户要做外贸获客时用我：找客户、存联系人、AI 评分、系统通道精发与来发信优质通道群发跟进，全程一张台账，严守发送安全闸；平台操作首选来发信官方 Agent 接口通道、网页操作兜底。",
-   "digest": "sha256:14f9dab75f7e4bdbcaf93be0fff811217ca27957c686f55fe59fc28629e9c06c",
-   "type": "archive",
-   "url": "laifaxin-leadgen-v1.6.15.zip"
-  }
- ]
+    "$schema": "https://schemas.agentskills.io/discovery/0.2.0/schema.json",
+    "skills": [
+        {
+            "name": "laicms-site-builder",
+            "description": "什么时候用我——用户要新建或维护 LaiCMS 独立站、传产品、写文章、美化页面、看数据或开每日更新时用我；双通道执行：环境支持时走接口回放（见发文规范增补第六条），否则走登录网页操作。",
+            "digest": "sha256:3089fb6db58ad13808ac599f32c9b4632fbfc3dbb321d9f3dede7dccb4821051",
+            "type": "archive",
+            "url": "laicms-site-builder-v3.2.57.zip"
+        },
+        {
+            "name": "laifaxin-leadgen",
+            "description": "什么时候用我——用户要做外贸获客时用我：找客户、存联系人、AI 评分、系统通道精发与来发信优质通道群发跟进，全程一张台账，严守发送安全闸；平台操作首选来发信官方 Agent 接口通道、网页操作兜底。",
+            "digest": "sha256:14f9dab75f7e4bdbcaf93be0fff811217ca27957c686f55fe59fc28629e9c06c",
+            "type": "archive",
+            "url": "laifaxin-leadgen-v1.6.15.zip"
+        },
+        {
+            "name": "b2b-platforms",
+            "description": "什么时候用我——用户想把公司注册到免费 B2B 平台上做背书、铺公司档案和产品时用我；我负责讲清为什么铺、按清单逐家指引注册、把各平台的公司信息保持一致；密码、手机验证码、证件上传由用户本人完成。",
+            "digest": "sha256:1d601865f5b55a4201550b8fc94c1e8c14eb2afa0fea4986a30d1f58bd93fe47",
+            "type": "archive",
+            "url": "b2b-platforms-v1.2.4.zip"
+        }
+    ]
 }
