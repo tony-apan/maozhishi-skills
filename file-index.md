@@ -37,7 +37,7 @@ owner: 贸知事
 | [social-sharing.md](laicms-site-builder/references/social-sharing.md)（建站） | 文章发布后，四平台现成分享文案的生成规则 |
 | [ai-api-and-language.md](laicms-site-builder/references/ai-api-and-language.md)（建站） | 站点 AI 配置引导（绑 Key 分工与选型）与语言策略：不建议主站开多语言、先英语站见效再按地区建独立站做站群 |
 | [seo-geo-optimization.md](laicms-site-builder/references/seo-geo-optimization.md)（建站） | SEO/GEO 双轨优化：勤更新为主线，标题描述、问答式小节、常见问答与上线验收都由 AI 顺手做完 |
-| [SKILL.md](laifaxin-leadgen/SKILL.md)（获客） | 获客说明书主文件，现行 **v1.6.15** |
+| [SKILL.md](laifaxin-leadgen/SKILL.md)（获客） | 获客说明书主文件，现行 **v1.6.16** |
 | [SKILL.md](b2b-platforms/SKILL.md)（背书） | B2B 平台背书说明书主文件，现行 **v1.2.4** |
 | [platforms.md](b2b-platforms/references/platforms.md)（背书） | 54 家免费 B2B 平台情况清单：免费档口径、注册要求、推荐顺序与先别碰名单 |
 | [start-card.md](b2b-platforms/start-card.md) | B2B 平台背书开工卡：开工先读这一页短卡 |
@@ -49,6 +49,7 @@ owner: 贸知事
 | [beginner-guide.md](laifaxin-leadgen/references/beginner-guide.md)（获客） | 新手使用说明：第一次用先看这份，跟着一个新人从注册、领点数、找客、筛客、发信到跟进走全程 |
 | [mailbox-binding-guide.md](laifaxin-leadgen/references/mailbox-binding-guide.md)（获客） | 邮箱绑定指南：服务器参数表、密码类型速查、授权码获取的逐步引导、绑失败错误码自查 |
 | [agent-channel.md](laifaxin-leadgen/references/agent-channel.md)（获客） | 官方 Agent 通道：平台操作首选的官方接口通道怎么接、哪些操作走哪些接口、接口被拒了怎么降级回网页 |
+| [api-params-excerpt.md](laifaxin-leadgen/references/api-params-excerpt.md)（获客） | 接口参数摘录：获客常用接口的请求参数（逐字摘录自官方参数表），拼参数前先查、表里没有不许自造 |
 | [post-install-checklist.md](laifaxin-leadgen/references/post-install-checklist.md)（获客） | 装后必读清单：规则认知阅读基线核销表（核心层与功能层），只做纯阅读与留痕 |
 | [onboarding-wizard.md](laifaxin-leadgen/references/onboarding-wizard.md)（获客） | 装机向导与开工链线：首次装机、两包关系、装后确认、开工链 4A/4B、建档 H1–H4 与 C1–C4 |
 | [onboarding-auth-channel.md](laifaxin-leadgen/references/onboarding-auth-channel.md)（获客） | 授权、通道与能力线：账号接入与官方通道授权、发送通道、通知、台账、登录入口、能力降级 |

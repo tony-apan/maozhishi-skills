@@ -1,6 +1,17 @@
 {
- "latest": "1.6.17",
+ "latest": "1.6.18",
  "releases": [
+  {
+   "version": "1.6.18",
+   "date": "2026-12-05",
+   "skills": {
+    "laifaxin-leadgen": "1.6.16",
+    "laicms-site-builder": "3.2.57",
+    "b2b-platforms": "1.2.4"
+   },
+   "summary": "来发信 1.6.16 找客主线纠偏、发送日报目标先行、接口参数摘录入包",
+   "renames": []
+  },
   {
    "version": "1.6.17",
    "date": "2026-12-04",

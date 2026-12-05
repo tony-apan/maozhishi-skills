@@ -1,4 +1,4 @@
-<!-- 包内文件版本标识：laifaxin-leadgen v1.6.15 -->
+<!-- 包内文件版本标识：laifaxin-leadgen v1.6.16 -->
 ---
 doc_id: laifaxin-agent-channel
 title: 官方 Agent 通道（接口映射与调用纪律）
@@ -26,13 +26,15 @@ owner: 贸知事
 
 证据等级说明：**读实测**＝2026-11-16 以个人 SVIP 账号（本机账号）经网页授权凭据逐一真实调用成功，实测接口共四个：`/expenses/give-status`、`/sequences/sequence-list`、`/contacts/companies/show`、`/mails/mails-list`；表中标「读：实测」的行即指这四个，其余读接口仍属契约级；**契约级**＝官方接口目录在册、参数契约经官方前端源码核对吻合，写操作未在真实账号试执行——首次经接口执行时按 `references/sending.md#SD-CHANNEL-GUARD` 要求先小步验证、回读确认再放量。
 
+拼请求参数前先查 `references/api-params-excerpt.md`（本 skill 常用接口的参数摘录，逐字摘录自官方参数表真源）：表里没有的算子与参数不许自造（后端对不认识的算子静默丢弃、不报错）；摘录未收的接口按摘录文件尾指针表回真源对应章查。
+
 | 本 skill 操作 | 官方接口（路径） | 证据等级 |
 | --- | --- | --- |
-| 搜客·AI 数据库（找新客） | /refine/company-list（关键词/客群 query_en；**结果不带 domain 字段，取种子域名须另调 /domain/base-info**）、/refine/company-list-by-name、/domain/resolve-domain-name | 实测（2026-11-18） |
+| 搜客·AI 数据库（找新客） | /refine/company-list（关键词/客群 query_en；**结果不带 domain 字段，取种子域名须另调 /domain/base-info**；**【候选 98 增补 · 主线双模式定位，按 Tony 2026-12-04 纠偏与 22:34 双接口澄清，与 Tony 2026-11-25「扩池走 AI 数据库」同向】**：**① S1-2 种子相似扩池主通道（优先）**——经 `references/leadgen.md#LG-PIPELINE` 推演前置硬门从客群前十选定最准**种子集**后，以种子**域名／公司名作 `keyword`** 调本口在 AI 数据库里找相似公司，去重汇池〔**严禁拿相似结果再递归逐家绕圈**；Tony 2026-12-04 原话：「推演会给客群，看客群前 10 个找最准的，然后用最准的客户去找相似——这样搜出来才又准又快；按数据库直拉模式搜出来没有那么准。」〕，衔接平台侧 AI 数据库**相似搜既定参数**：独立验收定版 `k=20`、正文权重约 `0.4`、设门，内部阈值 `0.5` 不对外向用户体现〔**属本 AI 数据库接口参数，与 `/domain/similar-list` 无关**〕；**② S1-3 关键词召回补充（种子相似跑干后）与候选 97 放宽放量**——种子集全部跑完本口种子相似扩池仍不足目标时，改以推演客群关键词或种子品类关键词（`query_en`）调本口补充召回，衔接平台侧**公司搜索 RRF 既定参数**：定版主搜 `k=20`、`company_name` 权重 `0.6` 只留 top 10。**硬门时序（无例外）**：读取推演客群结果并落盘其前十家清单属推演前置硬门的构成动作、本身不算被禁搜索，在此之前不许发出任何 `/refine/company-list` 查询，在此之后的第一笔查询才算 S1-2 开跑；**严禁跳过推演作原始库直拉**）、/refine/company-list-by-name、/domain/resolve-domain-name | 实测（2026-11-18） |
 | 搜客·已保存公司检索 | /contacts/company-search（**只搜账号已保存公司**，客户管理内按名检索用；不用于搜新客）、/contacts/people-search（**只搜账号已保存联系人**，与 company-search 同口径；不用于搜新客） | company-search 实测（2026-11-18）；people-search 契约级 |
 | 公司详情 | /domain/base-info（公司 id 或域名均可） | 实测（2026-11-18） |
 | 搜相似 | /domain/similar-list | **可用**（Tony 2026-11-25 修正，取代 2026-11-21 禁用令）：接口保留可用；大批量找客与扩池须改走 AI 数据库关键词搜索（/refine/company-list，`references/leadgen.md#LG-PIPELINE`、`references/operations.md#OP-INQUIRY`），不许拿 similar 当扩池主路逐家绕圈；非大批量的单家找相似不在此限。历史实测记录：2026-11-18 接口调用实测通过，跨语种相关性为单种子抽样观察（德语种子前 5 家 5/5 相关，非全量验证） |
-| AI 推演客群 | /profile/inference-product-add、inference-segment-generate、inference-segment-list、inference-product-save | 实测（2026-11-18；建产品与生成客群各扣 2 点） |
+| AI 推演客群 | /profile/inference-product-add、inference-segment-generate、inference-segment-list、inference-product-save | 实测（2026-11-18；**成本算总账口径**：建产品 `inference-product-add` 扣 2 点为**一次性开工前置**、同产品后续轮次复用不重扣；生成客群 `inference-segment-generate` 每次扣 2 点，须与跳过推演逐页拉库＋逐家判读产生的查看消耗算总账，严禁以省点/省事跳过推演，详见 `references/leadgen.md#LG-PIPELINE`） |
 | 批量搜索任务 | /refine/task-create、task-list、task-info、task-status、task-delete | 链路实测可用（2026-11-18 阶段 0：create 建完即 finished、delete 后 list 回读确认已删、info 可读回）；**计费口径未证实**（源码口径「有效 −2/未知 −1/无效 0」在本轮实测中未发生——任务计数全 0、creditCount 前后不变，不得作为计费依据，待后续核实） |
 | 搜客·领英/地图/谷歌 | /search/linkedin-company-v2-*、/search/map-data-*、/clouds/google-search/* | 契约级 |
 | AI 评分全流程 | /clues/rating-task-*（启/停/改名/删/查——**该族没有「建任务」端点**）、/clues/rating-result-*（结果/存联系人/存禁发）；**建评分任务按来源走**：AI 数据库 /refine/company-rating、领英 /search/linkedin-company-rating、结果页重评 /clues/rating-result-rating-again | 契约级（含存联系人/存禁发等写动作，未实测） |
@@ -47,7 +49,7 @@ owner: 贸知事
 | 群发任务 | 建/删/启/停：/tasks/mass/add、/tasks/mass/delete、/tasks/mass/drop、/tasks/mass/multi-delete、/tasks/mass/multi-drop、/tasks/mass/start、/tasks/mass/stop；计数：/tasks/mass-count；任务输入回读：/tasks/mass-info；配置：/tasks/get-mass-config、/tasks/save-mass-config；撤销：/tasks/mass-revoke | 读接口实测；写接口仅实测到校验失败路径（2026-11-19：mass-count 与 get-mass-config 真调成功；mass/add 按官方前端源码的向导草稿体提交——模板为空回「邮件模板为空」、收件人为空回「任务对象为空」，零收件人建不了任务）；**成功建任务未实测**——首次正式建群发时，先以 sendAtOnce=false＋未来时间提交**已经用户确认的真实任务**（收件人与内容都已确认），回读 mass-info 核对（任务状态为未发送/待启动、收件数与选区一致）无误、经用户点头才 start，不许拿未确认的名单试发。**口径写死**：mass/add 是提交动作（带 sendAtOnce/timeStart，官方随附说明原文口径），接口全量目录（417 个端点）与官方前端源码里暂未见「只存草稿不提交」的端点（该全量结论待后续专项核验）——用户只说「先准备、不要发」时只存本机方案与模板、不调这个接口，只做选区核对（mass-count）并回报；limitNum:0 表示不限量、不是零封；**重发已有任务时读 /tasks/mass-info 的任务输入**（不要拿统计口 /marketing/task-details 当任务输入读）；请求体字段与网页向导草稿同构（name/mode/match/exclude/contentsIds/attIds/filters/logic/keyword/selectOption/selectSort/selectKeys/selectTotal/skipNum/limitNum/channel/senders/track/timeSleep/fromName/replyTo/proxy/attNormal/sendAtOnce/timeStart/aiGuard），contentsIds 须给真实模板 id、收件人选区须非空（先用 /tasks/mass-count 按同口径数字段数确认 >0 再提交） |
 | 精发/收信/回复/追踪 | /mails/*（列表/打开/存稿/发送/状态/追踪） | 读：实测｜写：单发已实测（官方包配方，见「单发配方要点」）、其余契约级 |
 | 每月权益领取（`references/account.md#ACC-MONTHLY-GIVE`） | /expenses/give-status（查）、/expenses/give-get（领） | 读：实测｜领：契约级（未实测） |
-| 点数/费用读数与算账口径 | /account/*、/expenses/*。**余额三口定位**：本月赠送桶看 /expenses/give-status 的 creditCount、总持有看 /tasks/mass-count 响应的 creditCount、流水查 /expenses/billing/show（须带 filter{source:'total'} 并按时间倒序，空 filter 回空列表）；**扣点口径**：建群发任务不扣点、不预留，实际发送时按封扣（流水 source=send、−1/封；**不存在域名/未验证地址被计入任务后、真发时扣不扣点未验，不许按已扣口径向用户报账**）；AI 推演建产品与生成客群各 −2 点（流水 source='ai'） | 读实测（扣点口径为 2026-11-19 全量对账三余额口互证＋逐笔流水样本） |
+| 点数/费用读数与算账口径 | /account/*、/expenses/*。**余额三口定位**：本月赠送桶看 /expenses/give-status 的 creditCount、总持有看 /tasks/mass-count 响应的 creditCount、流水查 /expenses/billing/show（须带 filter{source:'total'} 并按时间倒序，空 filter 回空列表）；**扣点口径**：建群发任务不扣点、不预留，实际发送时按封扣（流水 source=send、−1/封；**不存在域名/未验证地址被计入任务后、真发时扣不扣点未验，不许按已扣口径向用户报账**）；AI 推演建产品与生成客群各 −2 点（流水 source='ai'；其中建产品为一次性开工前置、复用不重扣，生成客群耗点须与逐页拉库＋逐家判读的查看消耗〔免费额度用完后 SVIP 1 点/次〕算总账，**严禁把库搜表述为「命中才花点」或以省点/省事跳过推演**） | 读实测（扣点口径为 2026-11-19 全量对账三余额口互证＋逐笔流水样本；成本总账口径 2026-12-04 候选 98 补） |
 | 禁发名单登记与查询（⑪） | /contacts/black/*（域名）、companies-black、contacts-black、/mails/mails-address-black | 契约级 |
 | 绑箱状态查询/校验 | /mails/accounts-list、/mails/accounts-check；**只查状态/配置探测三口**：/mails/accounts-config（配置回填）、/mails/accounts-poste-config（邮箱配置探测）、/mails/accounts-show（单个已绑账号详情） | 契约级（三口为 2026-11-19 全量对账补显名；accounts-add、accounts-save 涉填授权码，按 R23 有意不显名、不走接口；同族 accounts-delete 属删账号的账号级动作、回网页，/mailbox/account-items 与 accounts-list 同为账号列表口，本表不单列） |
 | 邮件模板/签名/片段 | 模板：/mailbox/templates-list（**参数口径写死**：{filter:{}, current, pageSize, sort:{_id:1}, owner:"everyone"}，缺 sort/owner 曾实测回参数校验错误）、template-info、template-add、template-save、template-delete、templates-delete、templates-folder-list、template-folder-add、template-folder-save、template-folder-delete、templates-update（移动/共享）、template-score；签名：/mailbox/sign-list、sign-add、sign-save、sign-delete、sign-default-set；片段：/mailbox/snippets-list、snippets-text-list、snippets-content-add、snippets-content-save、snippets-content-delete、snippets-folder-list、snippets-folder-add、snippets-folder-save、snippets-folder-delete、snippets-delete、snippets-move | 实测（2026-11-19 全量对账：自建对象生命周期实测通过、测后删净回查；templates-list 参数口径同轮钉死） |
@@ -55,6 +57,8 @@ owner: 贸知事
 | 跟进记录与跟进任务（record） | 记录：/record/log-list、log-add、log-save、log-delete；任务：/record/task-list、task-info、task-add、task-save、task-delete、tasks-delete（task-list 属缺参 500 家族，配方见下节） | 实测（2026-11-19 全量对账：自建对象生命周期实测通过、测后删净/恢复基线） |
 | 视图（views） | /views/views-list、view-config、view-fields、view-add、view-save、view-rename、view-delete、views-pin、views-pin-save（多带 type 区分视图对象、置顶保存口用 viewType） | 实测（2026-11-19 全量对账通过） |
 | WhatsApp 会话（`references/sending.md#SD-WHATSAPP-RETIRED`） | 已停用（2026-11-24），无接口、不走浏览器通道 | 不适用 |
+
+> **表下独立注行 · 双接口术语澄清（Tony 2026-12-04 22:34，不许混用；原文保留＋增补注行，不改上表第 34 行原文）**：上表第 34 行 `/domain/similar-list` 为平台单家找相似接口，维持 2026-11-25 现行定位（禁止拿它作大批量找客与扩池主路逐家绕圈；非大批量的单家找相似不在此限），**不是扩池主路**；候选 98 方向 (2) 所称「用最准的客户找相似公司／种子相似扩池」走的是上表第 31 行 **AI 数据库接口 `/refine/company-list`**（以种子域名／公司名作 `keyword`），两者严禁混用；AI 数据库相似搜既定参数（`k=20`、正文权重约 `0.4`、设门，内部阈值 `0.5` 不对外体现）属 `/refine/company-list`，与 `/domain/similar-list` 无关。
 
 四条边界与口径写死：
 
