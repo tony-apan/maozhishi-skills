@@ -1,11 +1,11 @@
-<!-- 包内文件版本标识：laifaxin-leadgen v1.6.15 -->
+<!-- 包内文件版本标识：laifaxin-leadgen v1.6.17 -->
 ---
 doc_id: laifaxin-tag-dictionary
 title: 系统标签字典（全网统一，两层制）
 description: 来发信技能的系统标签字典：类别-值格式、字典 v1、生命周期与增删铁规矩；业务标签沿用 B8 复合格式，两层不混用。换账号接续时新 AI 先读本字典再读数据。
 status: active
 updated: 2026-11-19
-owner: 贸知事
+owner: 技能两仓线
 ---
 
 # 系统标签字典

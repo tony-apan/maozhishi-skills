@@ -1,11 +1,11 @@
-<!-- 包内文件版本标识：laifaxin-leadgen v1.6.15 -->
+<!-- 包内文件版本标识：laifaxin-leadgen v1.6.17 -->
 ---
 doc_id: laifaxin-mailbox-binding-guide
 title: 来发信邮箱绑定指南（参数速查与授权码引导）
 description: 常用邮箱绑到来发信的参数表、密码类型速查、授权码获取的检查点引导与错误码排查
 status: active
 updated: 2026-11-20
-owner: 贸知事
+owner: 技能两仓线
 ---
 
 # 来发信邮箱绑定指南（参数速查与授权码引导）

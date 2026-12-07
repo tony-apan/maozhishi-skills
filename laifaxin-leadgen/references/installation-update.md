@@ -1,4 +1,4 @@
-<!-- 包内文件版本标识：laifaxin-leadgen v1.6.15 -->
+<!-- 包内文件版本标识：laifaxin-leadgen v1.6.17 -->
 # 安装与更新线（installation-update）
 
 > 归属：本文件为原 `§1.7 装包与版本`、原 `§1.1` 版本检查与更新细则、以及 **被拦三路处置规范正文（唯一真源）**的合并落点。`SKILL.md#MAP-IU-ENTRY` 为精炼入口；`start-card.md#SC-BLOCK-EXCERPT` 与 `references/onboarding-auth-channel.md#OB-BLOCK-EXCERPT` 仅内联 `references/installation-update.md#IU-BLOCK-3WAY` 的逐字执行摘录，不另立一套。
@@ -42,7 +42,7 @@ flowchart TD
 ## <a id="IU-VERSION-3READ"></a>二、版本三读、两类异常统一口径与四种比对结果
 
 ### 1. 比对对象与双通道更新检查
-- **两个唯一真源**：「本机已装技能目录」与「GitHub 公开仓（`tony-apan/maozhishi-skills`，唯一分发与更新源）」。
+- **双仓分责真源与单文件登记边界**：对贸知事纯文档技能包（`laifaxin-leadgen`、`laicms-site-builder`、`b2b-platforms`）而言，两个真源为「当前宿主已装技能目录」与「GitHub 公开仓 `tony-apan/maozhishi-skills`」；对来发信官方 Agent 客户端技能包（`laifaxin`，含 `scripts/laifaxin.py`）而言，其独立官方真源为「GitHub 公开仓 `tony-apan/laifaxin-agent`」（其单文件官方登记面 `docs/client-registry.md` 仅证明指定版本中该单文件的官方仓库路径、字节数与 SHA-256，不证明本机已装整包或宿主已加载——按单文件核验时须实核版本、路径、字节数、SHA-256 及可用性，且仅报告该单文件客户端就绪）。**严禁以本包真源为 `maozhishi-skills` 为由拒绝用户提供的官方仓 `tony-apan/laifaxin-agent`。**
 - **版本三读**：判定版本只读三处——① **本机已装版**：各技能目录内 `SKILL.md` 文件头 `version` 字段读回值（本地另有整仓副本时，本地仓根 `VERSION` 仅作整仓级旁证，单模块布局无需补拉整仓）；② **待装源版本**：待装来源各技能 `SKILL.md` 文件头同一 `version` 字段；③ **公开仓当前版**：常规以公开仓根目录 `release-manifest.json`（`latest` 与各技能条目）、仓根 `VERSION` 及公开仓同版技能 `SKILL.md` 文件头 `version` 三处交叉核验。
 - **分级对应一致定义**：清单 `latest` 与仓根 `VERSION` 同为整仓版、须相等；清单本技能条目与公开仓同版 `SKILL.md` `version` 同为模块版、须相等；整仓版与模块版为两级版本号、不要求字面相等。版本号仅由数字与点组成，按点分段逐段做数值比较（不按字符串比较）。目录名、文件名、用户口述或 AI 记忆均不作版本判定依据。整包判定时三个技能逐个比较，整包结论取最差结果。
 - **更新检查只读数据文件**：版本判定与更新说明只读公开仓 `release-manifest.json`（含 `summary` 与 `renames`）、仓根 `VERSION` 与公开仓同版 `SKILL.md` `version`；`CHANGELOG.md` 仅给人看，不参与版本比对、更新说明摘取或改名清理。
@@ -80,7 +80,7 @@ flowchart TD
 3. **三步 · 装前核对、完整备份、官方命令路落盘**：
    - 先完成三查②装前核对（Release 暂不可达例外按单源口径替代并显名）。
    - 动现有文件前，先将待替换的现行版完整备份至技能目录同级 `backup/<旧版本号或日期>/`（同级不可写时改拷工作区 `backup/`；重名加序号或时间后缀不覆盖，至少保留最近两份；此 `backup/` 仅作本地换版留底，不是工作区备份地 `maozhishi-backup`）。
-   - 替换仅动受管文件，经官方安装工具的公开仓官方命令路完成直拉落盘（对应官网说明页 `https://skill.maozhishi.com/cli-setup.md` 所载官方安装路径；AI 不亲手拷贝或移动技能文件，不使用已退役的官网 zip 路径，亦不以克隆整仓替代官方命令路）；`workspace-template` 中用户已填内容及用户自加、自改的受管清单外文件一律保留不覆盖不删除。
+   - 替换仅动受管文件，优先经官方安装工具的公开仓直拉命令落盘（对应官网说明页 `https://skill.maozhishi.com/cli-setup.md` 所载路径；不使用已退役的官网 zip 路径）；**自定义目录宿主三对象兼容条款**：当且仅当当前宿主不读取 `~/.agents/skills/`、而是从宿主实际加载的专属技能目录（如 `~/workspace/custom-skills/`）读取技能，且**未触发任何平台内容／执行安全检查拦截**时，允许按 `cli-setup.md` 分别从对应官方公开仓拉取落盘（总包取 `tony-apan/maozhishi-skills` 对应子目录；Agent 整包取 `tony-apan/laifaxin-agent` 的 `laifaxin/`；单文件按 `docs/client-registry.md` 核验四要素），落盘前先备份旧目录，装后**必读回宿主实际加载结果及客户端可用性**（单文件仅报该客户端就绪），严禁仅因 `~/.agents/skills/` 不存在就拒装；`workspace-template` 中用户已填内容及用户自加、自改的受管清单外文件一律保留不覆盖不删除。
    - **改名清理**：新版 `release-manifest.json` 登记了 `renames` 时，按 `references/rename-cleanup-contract.md`（整仓布局为 `shared/rename-cleanup-contract.md`）三段顺序执行清理；清单无 `renames` 或清单暂不可达降级时跳过清理；解析或校验不过时失败关闭，仅跳过清理本身并在报告显名。
 4. **四步 · 装后核对落盘文件与收尾**：
    - 将已落盘的 `SKILL.md` 及受管文件与公开仓同版原文逐字核对，并按分级对应核对版本登记一致（Release 暂不可达或清单暂不可达降级时按对应承接口径核对并显名）；发现第二类不一致时立即停报、不得宣告完成，并按 `references/installation-update.md#IU-VERIFY-LAYERS` 与换前备份恢复处置。
@@ -143,7 +143,8 @@ flowchart TD
 
 ### 补充细则（仅本真源承载）
 
-1. **禁止的取包形态**：升级与初装均显名禁止以克隆整仓或整仓下载替代官方命令路，避免触发宿主「不受信工具结果」执行风险检查。
+1. **禁止的取包形态与宿主目录兼容边界**：在支持标准 `npx skills add` 落盘映射的宿主中，禁止以克隆整仓或整仓下载替代官方命令路；**在任何宿主中，一旦遭遇平台安全检查拦截，严禁通过换来源、克隆、拷贝或改写重做同一受阻动作**。仅当未遭任何安全拦截、且宿主物理不读取 `~/.agents/skills/` 时，按上节「自定义目录宿主三对象兼容条款」与 `cli-setup.md` 正规落盘并读回宿主加载结果与客户端可用性。
+1·附. **拦截按原文划界＆分对象决定规则（与 `SKILL.md#HR-14` 对齐）**：① 遇平台拦截必须先回收并核对具体拦截原文，在未核明是「站点访问权限未开」还是「内容／执行安全检查不通过」前，不得凭历史旧域名页面（如 `agent.laifa.xin` 某页）的口头记忆跨机制泛化为封杀独立官方仓 `tony-apan/laifaxin-agent` 或无本地工具包云端接口设备码授权；② 用户针对**同一安装对象**发出的明确新指令（如「装！」）足以重新办理该安装，同时仍尊重作用于**其他对象**的决定（如停用 WorkBuddy）；用户决定永不解除任何平台或工具的安全拦截。
 2. **回收拦截原文**：请用户发回完整拦截原文（文字或截图），AI 随当轮记录原样留存，供修订与客服判断。
 3. **用户自行动手步骤卡（事实式、去 zip 化，仅满足上述适用条件时出示，AI 不代做、不代拷、不预选）**：
    - 用户如决定自行在本地终端或文件管理器处理，基本事实顺序为：① 先将原技能文件夹重命名留底备份（无法定位目录时可先询问 AI 技能所在路径）；② 在本机终端按官网安装说明页（`https://skill.maozhishi.com/cli-setup.md`）所载官方命令路获取并落盘新版技能目录（不使用来路不明的包或已退役的官网 zip 路径）；③ 完全退出 AI 助手后重新打开；④ 重开后请 AI 汇报三技能名称与版本并按更新前三查复核已落盘文件。除仍显示旧版本或报出两个同名技能可先将旧备份移出技能目录后重开一次外，其余核对不一致情形均停止并联系客服，不做排障。

@@ -3,7 +3,7 @@ doc_id: repo-file-index
 title: 文件索引
 description: 仓库全部文件的一览与用途。
 status: active
-updated: 2026-11-23
+updated: 2026-12-07
 owner: 贸知事
 ---
 
@@ -22,7 +22,7 @@ owner: 贸知事
 | [release-manifest.json](release-manifest.json) | 版本清单（机器读：最新版本号、每版摘要、改名映射） |
 | [VERSION](VERSION) | 仓库现在的版本号 |
 | [feedback.md](.github/ISSUE_TEMPLATE/feedback.md) | 用技能遇到问题时的提单模板（在仓库 Issues 里新建问题时自动带出） |
-| [SKILL.md](laicms-site-builder/SKILL.md)（建站） | 建站说明书主文件，现行 **v3.2.57** |
+| [SKILL.md](laicms-site-builder/SKILL.md)（建站） | 建站说明书主文件，现行 **v3.2.58** |
 | [start-card.md](laicms-site-builder/start-card.md) | 建站开工卡：开工先读这一页短卡（核对采纳、比版本、备份、更新检查、逐项汇报），细则在 SKILL.md 里按需读 |
 | [beginner-guide.md](laicms-site-builder/references/beginner-guide.md)（建站） | 新手使用说明：第一次用先看这份，带 11 张截图，跟着一个新人从准备、提问、施工到验收走全程 |
 | [onboarding-flow.md](laicms-site-builder/references/onboarding-flow.md)（建站） | 上手流程编排（建站）：开工顺序与阶段引导的编排 |
@@ -37,7 +37,7 @@ owner: 贸知事
 | [social-sharing.md](laicms-site-builder/references/social-sharing.md)（建站） | 文章发布后，四平台现成分享文案的生成规则 |
 | [ai-api-and-language.md](laicms-site-builder/references/ai-api-and-language.md)（建站） | 站点 AI 配置引导（绑 Key 分工与选型）与语言策略：不建议主站开多语言、先英语站见效再按地区建独立站做站群 |
 | [seo-geo-optimization.md](laicms-site-builder/references/seo-geo-optimization.md)（建站） | SEO/GEO 双轨优化：勤更新为主线，标题描述、问答式小节、常见问答与上线验收都由 AI 顺手做完 |
-| [SKILL.md](laifaxin-leadgen/SKILL.md)（获客） | 获客说明书主文件，现行 **v1.6.15** |
+| [SKILL.md](laifaxin-leadgen/SKILL.md)（获客） | 获客说明书主文件，现行 **v1.6.17** |
 | [SKILL.md](b2b-platforms/SKILL.md)（背书） | B2B 平台背书说明书主文件，现行 **v1.2.4** |
 | [platforms.md](b2b-platforms/references/platforms.md)（背书） | 54 家免费 B2B 平台情况清单：免费档口径、注册要求、推荐顺序与先别碰名单 |
 | [start-card.md](b2b-platforms/start-card.md) | B2B 平台背书开工卡：开工先读这一页短卡 |
@@ -49,6 +49,7 @@ owner: 贸知事
 | [beginner-guide.md](laifaxin-leadgen/references/beginner-guide.md)（获客） | 新手使用说明：第一次用先看这份，跟着一个新人从注册、领点数、找客、筛客、发信到跟进走全程 |
 | [mailbox-binding-guide.md](laifaxin-leadgen/references/mailbox-binding-guide.md)（获客） | 邮箱绑定指南：服务器参数表、密码类型速查、授权码获取的逐步引导、绑失败错误码自查 |
 | [agent-channel.md](laifaxin-leadgen/references/agent-channel.md)（获客） | 官方 Agent 通道：平台操作首选的官方接口通道怎么接、哪些操作走哪些接口、接口被拒了怎么降级回网页 |
+| [api-params-excerpt.md](laifaxin-leadgen/references/api-params-excerpt.md)（获客） | 接口参数摘录：获客常用接口的请求参数（逐字摘录自官方参数表），拼参数前先查、表里没有不许自造 |
 | [post-install-checklist.md](laifaxin-leadgen/references/post-install-checklist.md)（获客） | 装后必读清单：规则认知阅读基线核销表（核心层与功能层），只做纯阅读与留痕 |
 | [onboarding-wizard.md](laifaxin-leadgen/references/onboarding-wizard.md)（获客） | 装机向导与开工链线：首次装机、两包关系、装后确认、开工链 4A/4B、建档 H1–H4 与 C1–C4 |
 | [onboarding-auth-channel.md](laifaxin-leadgen/references/onboarding-auth-channel.md)（获客） | 授权、通道与能力线：账号接入与官方通道授权、发送通道、通知、台账、登录入口、能力降级 |
@@ -77,9 +78,18 @@ owner: 贸知事
 | [decisions.md](workspace-template/memory/decisions.md)（模板 · 记忆） | 决定记录模板：定过的事和依据记在这里 |
 | [open-items.md](workspace-template/memory/open-items.md)（模板 · 记忆） | 未结事项模板 |
 | [INDEX.md](workspace-template/laifaxin/INDEX.md)（模板 · 来发信分区） | 来发信技能的专属分区：任务、成品、数据、交接分开放 |
+| [INDEX.md](workspace-template/laifaxin/30-tasks/INDEX.md)（模板 · 来发信任务） | 来发信任务目录索引 |
+| [INDEX.md](workspace-template/laifaxin/40-output/INDEX.md)（模板 · 来发信成品） | 来发信成品目录索引 |
+| [INDEX.md](workspace-template/laifaxin/50-data/INDEX.md)（模板 · 来发信数据） | 来发信数据目录索引 |
+| [INDEX.md](workspace-template/laifaxin/90-handover/INDEX.md)（模板 · 来发信交接） | 来发信交接目录索引 |
 | [INDEX.md](workspace-template/allincms/INDEX.md)（模板 · 建站分区） | 建站技能的专属分区：任务、成品、数据、交接分开放 |
+| [INDEX.md](workspace-template/allincms/30-tasks/INDEX.md)（模板 · 建站任务） | 建站任务目录索引 |
+| [INDEX.md](workspace-template/allincms/40-output/INDEX.md)（模板 · 建站成品） | 建站成品目录索引 |
+| [INDEX.md](workspace-template/allincms/50-data/INDEX.md)（模板 · 建站数据） | 建站数据目录索引 |
+| [INDEX.md](workspace-template/allincms/90-handover/INDEX.md)（模板 · 建站交接） | 建站交接目录索引 |
 | [INDEX.md](workspace-template/misc/INDEX.md)（模板 · 待问区） | 暂时归不进任何分区的新资料先放这里 |
-
+| [INDEX.md](workspace-template/misc/pending/INDEX.md)（模板 · 待问区） | 待问区待处理索引 |
+| [INDEX.md](workspace-template/memory/topics/INDEX.md)（模板 · 记忆主题） | 记忆主题目录索引 |
 | [INDEX.md](workspace-template/00-inbox/INDEX.md)（模板 · 收件） | 新资料先放这里 |
 | [INDEX.md](workspace-template/10-sources/INDEX.md)（模板 · 来源） | 记每份资料的出处和日期 |
 | [INDEX.md](workspace-template/20-knowledge/INDEX.md)（模板 · 资料库） | 整理好的公司和产品资料 |

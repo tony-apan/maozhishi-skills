@@ -1,11 +1,11 @@
-<!-- 包内文件版本标识：laifaxin-leadgen v1.6.15 -->
+<!-- 包内文件版本标识：laifaxin-leadgen v1.6.17 -->
 ---
 doc_id: laifaxin-beginner-guide
 title: 新手使用说明
 description: 面向新手的获客全流程说明，跟着一位新人走完注册、找客、筛客、发信到跟进。
 status: active
 updated: 2026-12-02
-owner: 贸知事
+owner: 技能两仓线
 ---
 
 # 新手使用说明：跟着小王，从零发出第一封开发信
@@ -25,7 +25,7 @@ owner: 贸知事
    - ① **AI 助手已安装可用**（如 Muse 可正常对话）；
    - ② **两包获取入口已确认可达**：
      1. **获客技能入口**：按官网安装说明页 **`https://skill.maozhishi.com/cli-setup.md`** 所载官方命令路获取；
-     2. **官方 Agent 技能入口**：按接入页 **`https://agent.laifa.xin`** 所载官方命令路获取；
+     2. **官方 Agent 技能入口**：直写官方 GitHub 安装命令 **`npx skills add tony-apan/laifaxin-agent -g -y`** 获取（独立官方公开仓库 `https://github.com/tony-apan/laifaxin-agent`，不再经接入页转引 URL 命令）；
      3. **两包落盘**：在装机流程内完成，不作说「开始装机」的前置条件；
      4. **装后核对**：在装机流程内完成，不作说「开始装机」的前置条件；
    - ③ **来发信账号已就绪**（已注册或准备由 AI 代办注册）。

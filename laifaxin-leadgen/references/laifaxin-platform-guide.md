@@ -1,11 +1,11 @@
-<!-- 包内文件版本标识：laifaxin-leadgen v1.6.15 -->
+<!-- 包内文件版本标识：laifaxin-leadgen v1.6.17 -->
 ---
 doc_id: laifaxin-platform-guide
 title: 来发信平台介绍与文档地图
 description: 来发信是什么、能干什么、怎么收费，以及官方文档的组织方式与入口。
 status: active
 updated: 2026-11-19
-owner: 贸知事
+owner: 技能两仓线
 ---
 
 # 来发信平台介绍与文档地图

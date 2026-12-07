@@ -1,6 +1,28 @@
 {
- "latest": "1.6.17",
+ "latest": "1.6.19",
  "releases": [
+  {
+   "version": "1.6.19",
+   "date": "2026-12-07",
+   "skills": {
+    "laifaxin-leadgen": "1.6.17",
+    "laicms-site-builder": "3.2.58",
+    "b2b-platforms": "1.2.4"
+   },
+   "summary": "来发信 1.6.17 优化装后授权与开工卡并同步接口参数摘录，建站 3.2.58 同步官网教程索引与模块标准库",
+   "renames": []
+  },
+  {
+   "version": "1.6.18",
+   "date": "2026-12-05",
+   "skills": {
+    "laifaxin-leadgen": "1.6.16",
+    "laicms-site-builder": "3.2.57",
+    "b2b-platforms": "1.2.4"
+   },
+   "summary": "来发信 1.6.16 找客主线纠偏、发送日报目标先行、接口参数摘录入包",
+   "renames": []
+  },
   {
    "version": "1.6.17",
    "date": "2026-12-04",

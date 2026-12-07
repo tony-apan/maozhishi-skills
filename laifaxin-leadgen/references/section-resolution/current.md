@@ -1,4 +1,4 @@
-<!-- 包内文件版本标识：laifaxin-leadgen v1.6.15 -->
+<!-- 包内文件版本标识：laifaxin-leadgen v1.6.17 -->
 # 旧引用兼容登记 · 当版累积分片（section-resolution/current）
 
 > 机制说明：采用累积分片制、多入口前置解析与登记驱动转址机制，三包同守统一格式。
