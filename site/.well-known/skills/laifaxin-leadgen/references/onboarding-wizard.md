@@ -1,4 +1,4 @@
-<!-- 包内文件版本标识：laifaxin-leadgen v1.6.16 -->
+<!-- 包内文件版本标识：laifaxin-leadgen v1.6.15 -->
 # 装机向导与开工链线（onboarding-wizard）
 
 > 归属：本文件由原 `references/onboarding-flow.md` 拆分而来，为**装后引导、两包关系、4A/4B 开工链、关键流程图、极简装机与开工建档（H1–H4、C1–C4）及存量环境修复路径（`#OB-REPAIR`）**规范正文真源。账号注册与官方 Agent 通道授权、发送通道/通知/台账、登录入口、能力验证与被拦三路摘录归口于配套分片 `references/onboarding-auth-channel.md`；附属材料 `references/beginner-guide.md` 从属本线与 `references/onboarding-auth-channel.md`，冲突时以对应分线规范正文为准。

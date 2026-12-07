@@ -1,4 +1,4 @@
-<!-- 包内文件版本标识：laifaxin-leadgen v1.6.16 -->
+<!-- 包内文件版本标识：laifaxin-leadgen v1.6.15 -->
 # 开工卡（start-card · 来发信）
 
 > 本文件由原 `开工卡.md` 改名而来（兼容映射登记于 `references/section-resolution/current.md#SR-TITLES-FILES`）。
