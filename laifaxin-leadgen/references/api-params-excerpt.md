@@ -1,4 +1,4 @@
-<!-- 包内文件版本标识：laifaxin-leadgen v1.6.17 -->
+<!-- 包内文件版本标识：laifaxin-leadgen v1.6.18 -->
 ---
 doc_id: laifaxin-api-params-excerpt
 title: API 参数摘录（常用接口）
