@@ -1,4 +1,4 @@
-<!-- 包内文件版本标识：laifaxin-leadgen v1.6.17 -->
+<!-- 包内文件版本标识：laifaxin-leadgen v1.6.18 -->
 # 旧引用兼容登记 · 当版累积分片（section-resolution/current）
 
 > 机制说明：采用累积分片制、多入口前置解析与登记驱动转址机制，三包同守统一格式。
@@ -19,7 +19,7 @@ flowchart TD
     C -->|无映射或外部未定| F["局部暂停＋点选定夺<br/>references/section-resolution/current.md#SR-PENDING"]
 ```
 
-> 以下整块为 `COMPAT-PRECHECK` 规范正文（唯一真源）；`start-card.md` 与十份分线文件入口段内联的执行摘录必须与下文逐字一致。
+> 以下整块为 `COMPAT-PRECHECK` 规范正文（唯一真源）；`start-card.md#SC-PRECHECK` 按路由索引形态保留摘要与唯一真源指针，十份分线文件入口段内联的执行摘录必须与下文逐字一致。
 
 > **执行摘录｜规范 ID：`COMPAT-PRECHECK`（真源：`references/section-resolution/current.md#SR-PRECHECK`，逐字一致）**
 > 凡续跑已落盘工作流程、历史交接记录或外部/跨技能引用（无论从开工卡、本线入口、中间节点还是跨技能进入），动手前必须先过当版兼容分片 `references/section-resolution/current.md` 解析其中全部旧章节号（`§x.x`）、旧规则号、旧中文标题、旧文件名（如 `开工卡.md`、`references/section-resolution.md`）与旧步骤号，按登记转址打开对应现行文件与稳定主题 ID 后再执行；解析永远只读当版分片（不跨历史分片路由），来源版本未知时照样按当版分片解析；命中一对多映射按表内路由判据定去向；无法唯一解析或查无映射的，立即进入「待解析」出口——暂停受影响动作，按 `SKILL.md#HR-03` 用点选组请用户定夺（仅在有充分依据且符合用户已表达目标时才给唯一 👍 推荐＋对应目标与关键后果的一行理由，依据不足或不符合用户已表达目标时不设推荐、允许零推荐；点选不替代各业务线既有独立同意或授权门），不猜、不无限卡死，未受影响的动作继续。
@@ -42,7 +42,7 @@ flowchart TD
 | `§0` | 0. 总览 | 一对多 | `SKILL.md#MAP-ENTRY`、`SKILL.md#HR-ZONE`、`SKILL.md#MAP-SUMMARY` | 查入口与开工主链→`SKILL.md#MAP-ENTRY`；查通道／溯源／灵活边界硬规矩→`SKILL.md#HR-05`／`SKILL.md#HR-07`／`SKILL.md#HR-12`；查概览速读→`SKILL.md#MAP-SUMMARY` |
 | `§1` | 1. 基础层 | 一对多 | `references/onboarding-wizard.md`、`references/onboarding-auth-channel.md`、`references/installation-update.md`、`references/account.md`、`references/sending.md#SD-MARKET-TIME` | 装后向导/两包关系/开工链/极简装机/采纳/H1–H4/C1–C4→`references/onboarding-wizard.md`；账号授权/发送通道/通知/台账/登录入口/能力降级→`references/onboarding-auth-channel.md`；装包更新/版本/被拦→`references/installation-update.md`；会员/月权益/额度/凭据到期→`references/account.md`；市场时间→`references/sending.md#SD-MARKET-TIME` |
 | `§1.1` | 1.1 安装向导 | 一对多 | `references/onboarding-wizard.md#OB-STEPS-1-3`、`references/onboarding-wizard.md#OB-GUIDE-BASE`、`references/onboarding-auth-channel.md#OB-AUTH`、`references/onboarding-auth-channel.md#OB-CHANNEL-SETUP`、`references/installation-update.md#IU-VERSION-3READ`、`references/installation-update.md#IU-UPDATE-4STEP`、`references/installation-update.md#IU-BLOCK-3WAY`、`references/account.md#ACC-BUDGET-CARD` | 两包关系说明与通用骨架第 1–3 步→`references/onboarding-wizard.md#OB-STEPS-1-3`；极简装机/采纳/工作流程文件/第一天顺序/建档 H1–H4/昵称 C1–C4→`references/onboarding-wizard.md#OB-GUIDE-BASE`；账号注册/官方通道授权/接通分诊→`references/onboarding-auth-channel.md#OB-AUTH`；发送通道/通知/台账→`references/onboarding-auth-channel.md#OB-CHANNEL-SETUP`；版本比对/更新三查/更新批准/救援→`references/installation-update.md#IU-VERSION-3READ`／`references/installation-update.md#IU-UPDATE-4STEP`／`references/installation-update.md#IU-BLOCK-3WAY`；点数预算卡与四规矩→`references/account.md#ACC-BUDGET-CARD` |
-| `§1.2` | 1.2 登录与入口 | 一对多 | `references/onboarding-auth-channel.md#OB-LOGIN-ENTRY`、`references/account.md#ACC-CRED-EXPIRY` | app/web 与官方通道登录入口操作→`references/onboarding-auth-channel.md#OB-LOGIN-ENTRY`；凭据 30 天有效期与到期提示规则→`references/account.md#ACC-CRED-EXPIRY` |
+| `§1.2` | 1.2 登录与入口 | 一对多 | `references/onboarding-auth-channel.md#OB-LOGIN-ENTRY`、`references/account.md#ACC-CRED-EXPIRY` | app/web 与官方通道登录入口操作→`references/onboarding-auth-channel.md#OB-LOGIN-ENTRY`；凭据实际有效期（服务端返回、大于 0 且不超过 30 天）与到期提示规则→`references/account.md#ACC-CRED-EXPIRY` |
 | `§1.3` | 1.3 市场与时间 | 一对一 | `references/sending.md#SD-MARKET-TIME` | — |
 | `§1.4` | 1.4 能力验证与兼容矩阵 | 一对一 | `references/onboarding-auth-channel.md#OB-CAPABILITY` | — |
 | `§1.5` | 1.5 会员状态核验与升级引导 | 一对一 | `references/account.md#ACC-MEMBERSHIP` | — |
