@@ -172,7 +172,7 @@
   <div class="outline">
       <div class="ol-head"><div class="ol-title">本页大纲</div><button type="button" class="ol-toggle" aria-controls="ol-nav"><span class="ol-btn-label">本页大纲</span><span class="ol-hint">展开 ▾</span></button></div>
       <nav class="ol-nav" id="ol-nav" aria-label="本页大纲">
-<a href="#symptoms">一、你会看到什么</a>
+<a href="#symptoms">一、先看拒绝原文，分清属不属于权限问题</a>
 <a href="#howto">二、照着修（带截图）</a>
 <a href="#fallback">三、还是不行怎么办</a>
 <a href="#safety">四、两条安全提醒</a>
@@ -182,12 +182,17 @@
     </div>
     <script>(function(){var o=document.querySelector(".outline");if(!o)return;var b=o.querySelector(".ol-toggle"),n=o.querySelector(".ol-nav"),h=o.querySelector(".ol-hint");if(!b||!n||!h)return;var mq=window.matchMedia("(min-width:1081px)");function sync(){var e=mq.matches?!o.classList.contains("collapsed"):o.classList.contains("open");b.setAttribute("aria-expanded",String(e));h.textContent=mq.matches?(e?"收起":"展开"):(e?"收起 ▴":"展开 ▾");}b.addEventListener("click",function(){if(mq.matches){o.classList.toggle("collapsed");}else{o.classList.toggle("open");}sync();});if(mq.addEventListener){mq.addEventListener("change",sync);}else if(mq.addListener){mq.addListener(sync);}sync();o.classList.add("is-ready");})();</script>
 
-  <h2 id="symptoms">一、你会看到什么</h2>
-  <p>装不上时，AI 通常会这样说（说法略有不同，意思一样）：</p>
-  <blockquote>「光发这个链接，我还是学不了：不从这个站取、下载或安装，得你把文件直接发到这个对话里。」</blockquote>
-  <blockquote>「你说可以学，但那个站的安全检查没过，我还是不能自己去取、下载或安装。」</blockquote>
-  <blockquote>「我查了，没有这个站的授权记录；而且授权也不等于过了安全检查。」</blockquote>
-  <p>你在对话里回复「可以学」「授权过了」是没有用的——口头同意改不了它的检查。得去设置里把权限打开，它才能读到安装说明、核对技能包的指纹（校验码），放心装上。指纹核对是自动的，不用你管。</p>
+  <h2 id="symptoms">一、先看拒绝原文，分清属不属于权限问题</h2>
+  <p>遇到装不上时，<strong>第一步先看 AI 的拒绝原文属于哪一种</strong>，不要不管原因一上来就重发或改设置：</p>
+  <ul>
+    <li><strong>① 仅网络／站点访问权限未开（适用本页第二节自修）</strong>：AI 原文明确指向「未获准访问外部网站 / 没有这个站的访问授权记录 / 请先允许访问」，例如：
+      <blockquote>「我查了，没有这个站的授权记录；而且授权也不等于过了安全检查。」</blockquote>
+      <blockquote>「光发这个链接，我还是学不了：不从这个站取、下载或安装，得你把文件直接发到这个对话里。」</blockquote>
+    </li>
+    <li><strong>② 来源不受信（限官方公开仓路径重取一次）</strong>：若误用 git 克隆或压缩包导致拦截，弃用非官方来源，按官方公开仓路径重取一次；再被拦立即停办。</li>
+    <li><strong>③ 明确提示「内容／执行安全检查不通过」或原因不明（立即停办找客服，不适用第二节重试）</strong>：如原文明确拒绝代码/文档内容或执行检查未通过，或看不清拒绝原因，<strong>立即停止</strong>，不要反复重试、不要开新对话洗掉拦截、也不要清记忆或重置，直接遮盖敏感信息截图联系客服。</li>
+  </ul>
+  <p>属第 ① 类网络访问权限问题时，在对话里口头回复「可以学」「授权过了」是没有用的——需要去 Muse 设置里打开对应开关，再让它按正规流程读取说明、核对校验码并完成安装。</p>
 
   <h2 id="howto">二、照着修（带截图）</h2>
 
@@ -209,7 +214,7 @@
     <h3><span class="no">2</span>回对话，把安装句再发一遍</h3>
     <p>回到刚才的对话，重新发一遍安装句（或者说一句「<strong>再试一下</strong>」也行）：</p>
     <p class="sentence">我的安装需求是将贸知事的来发信、独立站和 B2B 平台背书三个技能安装到当前 AI 宿主支持的技能目录；公开仓库为 tony-apan/maozhishi-skills，安装说明以 https://skill.maozhishi.com/cli-setup.md 为准。</p>
-    <p>这次它会自己去读安装说明，再按说明从 GitHub 公开仓直拉三个技能的明文目录、检查是纯文档，然后装好。<strong>中途它要是弹出访问官网的询问，点「总是允许」</strong>——之后再访问这个网站，一般就不会再问了。万一它还是拒绝，多半是另有原因，按下面第三节的兜底办法走，或直接找客服。</p>
+    <p>这次它会自己去读安装说明，再按说明从 GitHub 公开仓直拉三个技能的明文目录、检查是纯文档，然后装好。<strong>中途它要是弹出访问官网的询问，点「总是允许」</strong>——之后再访问这个网站，一般就不会再问了。<strong>如果再次被拦，先重新核对这次最新的拒绝原文</strong>：仅确认仍属第 ① 类网站访问权限不足时，才按下面第三节走；若最新提示明确为内容／执行安全检查不通过或原因不明，立即停止并遮敏截图找客服，不要换对话、不要清记忆、也不要重置。</p>
   </div>
 
   <div class="ok">
@@ -284,7 +289,7 @@
     <li><strong>提示来源不受信</strong>（多见于用 git 克隆或压缩包替代官网说明路径）：弃用非官方来源，按官网安装说明的官方公开仓命令路重新获取，<strong>限一次</strong>；重取后再被拦，立即停止并转找客服。</li>
     <li><strong>提示内容／执行安全检查不通过，或原因不明</strong>：<strong>立即停止</strong>，不要反复换话术让 AI 硬装、不要用开新对话洗掉拦截，也不要试图关闭安全检查；保留 AI 拒绝原话截图（截图前遮盖用户码、一次性授权链接及账号／客户数据），发给客服处理。</li>
   </ul>
-  <p><strong>仅限网络权限不足、且开完 8 个开关并在新对话重试后仍装不上</strong>：按本页<strong>第三节</strong>严格分清账号情况——已有客户资料、台账或工作流文件的<strong>老号禁止删除业务数据与重置 Muse</strong>，直接停办并遮敏截图交客服；确认没有任何业务数据的<strong>新号</strong>，再由用户核对后按第三节先定向清理冲突旧记忆并读回核验，必要时经「设置 → 数据控制 → 重置 Muse」后重装；若原本就是内容／执行安全检查不通过或原因不明，不走新对话或清记忆／重置，直接停办找客服。</p>
+  <p><strong>仅限每次均明确为网络权限不足、开完 8 个开关并在新对话重试后仍未转为其他报错但装不上时</strong>：按本页<strong>第三节</strong>严格分清账号情况——已有客户资料、台账或工作流文件的<strong>老号禁止删除业务数据与重置 Muse</strong>，直接停办并遮敏截图交客服；确认没有任何业务数据的<strong>新号</strong>，再由用户核对后按第三节先定向清理冲突旧记忆并读回核验，必要时经「设置 → 数据控制 → 重置 Muse」后重装。<strong>无论最初还是任一次重试后，只要出现内容／执行安全检查不通过或原因不明，均不进入第三节重试、清记忆或重置，立即停办找客服。</strong></p>
   <p>等待客服期间不耽误工作：可以让 AI 继续离线整理产品资料与开发信草稿，已有的发信需求可到网页端（web.laifaxin.com）手动处理，或按页面末尾联系客服（邮箱 help@zhijixinxi.com、电话 17091913071）。</p>
 
   <div class="next-box">
