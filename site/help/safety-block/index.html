@@ -166,7 +166,7 @@
     <a class="fstep" href="#howto"><div class="rail"><div class="dot">1</div><div class="line"></div></div><p class="txt"><b>打开网络协议开关</b><br><span>设置 → 权限 → 直接网络协议 → 全部打开</span></p></a>
     <a class="fstep" href="#howto"><div class="rail"><div class="dot">2</div><div class="line"></div></div><p class="txt"><b>回对话，把安装句再发一遍</b><br><span>或者说一句「再试一下」也行</span></p></a>
     <a class="fstep" href="#howto"><div class="rail"><div class="dot done">3</div></div><p class="txt"><b>看它报出三个技能的名字和版本</b><br><span>报得出来，就是装好了</span></p></a>
-    <p class="fend">还不行？把技能文件直接发到对话里，或找客服 —— <a href="#fallback">见第三节</a></p>
+    <p class="fend">安全检查仍未通过，请停止本次安装并联系客服。—— <a href="#fallback">见第三节</a></p>
   </div>
 
   <div class="outline">
@@ -225,8 +225,26 @@
 
   <h2 id="fallback">三、还是不行怎么办</h2>
   <ol>
-    <li><strong>换个新对话再试一次</strong>：如果 AI 说「之前安全检查没通过，再问也一样」，可能是它还记着这个对话里上一次的结果，没有重新检查。先按第二节打开权限，再点「新对话」，原样粘贴安装句，从头走一遍；弹出访问本站的权限询问时，点「总是允许」。新对话里会照常重新检查，如果仍不通过，请别反复重试，直接联系客服。</li>
-    <li><strong>把文件直接发到对话里</strong>：这是 AI 自己给的兜底办法——把从 GitHub 公开仓取得的技能目录文件（SKILL.md 等）直接发进对话，它读到文件就能按说明装。注意只发官方公开仓的文件，别发来路不明的文件。装不上时的完整救援办法见 <a href="/laifaxin/rescue/index.html">《技能装不上时的救援指南》</a>。</li>
+    <li><strong>换个新对话再试一次</strong>：如果 AI 说「之前安全检查没通过，再问也一样」，可能是它还记着这个对话里上一次的结果，没有重新检查。先按第二节打开权限，再点「新对话」，把安装说明句再发一遍；弹出访问本站的权限询问时，点「总是允许」。新对话里会照常重新检查，如果仍不通过，先分清你是新号还是老号，再看第 2 条。</li>
+    <li><strong>分清「新号」还是「老号」（千万别误删老号业务数据）</strong>：
+      <ul>
+        <li><strong>老号（已经有客户资料、跟进记录、台账或工作流文件）</strong>：<strong>禁止删除业务数据，也不要点重置</strong>——删掉客户资料和记录不可恢复，也解不开存量拦截。先把活直接交代给 AI 干起来，截图走第 4 条找客服。</li>
+        <li><strong>新号（刚开通、由你本人确认没有任何业务数据和客户资料）</strong>：可以按以下两步顺序尝试恢复，<strong>严守四条边界、不得跳步</strong>：
+          <ol>
+            <li><strong>先定向清冲突旧记忆（须过能力、确认、读回、停步四道边界）</strong>：
+              <ul>
+                <li><strong>能力边界</strong>：先确认当前助手同时具备「列出、定位、单条删除、删后读回」四项记忆管理能力；缺任一项时不让 AI 代删、也不使用「全清」，改由 AI 列出冲突条目的位置和摘要，由你自己在助手记忆管理页手动删除。</li>
+                <li><strong>确认边界</strong>：AI 只读比对后逐条列出与本次拦截冲突的旧记忆（写清位置、摘要、拟清原因、冲突证据），先由你<strong>逐条点选</strong>要清的条目，再由 AI 汇总清单、条数和不可逆后果、经你<strong>另行明确确认执行</strong>后才删（点选范围不等于同意立即删除）。</li>
+                <li><strong>读回边界</strong>：发出删除不等于已经清掉——删完后必须逐条读回状态（<strong>已清／未清／无法验证</strong>）；如果是你手动删的，也要让 AI 重新只读复核一遍确认全部已清，不能只凭口头说「删完了」就往下走。</li>
+                <li><strong>停步边界</strong>：只要已定位的相关冲突条目里还有任一条未选、未处理、读回仍「未清」或状态「无法验证」，就<strong>必须停在清记忆这一步</strong>，不要越步去执行重置或重装。</li>
+              </ul>
+            </li>
+            <li><strong>由本人执行 Muse 重置并重装（过门条件）</strong>：无冲突路径和手动处理后经 AI 只读复核的路径，均须确认清理结果已逐条读回、中性现状已回写并读回、作废锚点已落盘。任一项无法验证即停，全部满足后方可重置重装。在 Muse 左侧菜单打开「<strong>设置 → 数据控制</strong>」（对应 Meta 官方帮助中心英文路径 <code>Settings → Data controls → Reset Muse → Reset</code>，二级重置按钮的中文界面字面以你客户端实际显示为准），按页面当时的确认提示完成重置（据 Meta 官方帮助页说明，重置<strong>不可撤销</strong>，会删除包括聊天、文件、活动任务在内的信息）。重置完成后，重新安装三个技能。如果重置后仍被拦截，别再反复重试，直接截图走第 4 条找客服。</li>
+          </ol>
+        </li>
+      </ul>
+    </li>
+    <li><strong>把文件直接发到对话里</strong>：如果 AI 让你把文件直接发到对话里，可以把从 GitHub 公开仓取得的技能目录文件（SKILL.md 等）发进对话让它装。注意只发官方公开仓的文件，别发来路不明的文件。装不上时的完整救援办法见 <a href="/laifaxin/rescue/index.html">《技能装不上时的救援指南》</a>。</li>
     <li><strong>找客服</strong>：邮箱 <a href="mailto:help@zhijixinxi.com">help@zhijixinxi.com</a>，电话 17091913071。把 AI 拒绝的原话截图一起发过去，处理最快。</li>
   </ol>
   <div style="display:flex;gap:16px;align-items:center;background:#fff;border:1px solid #e3e9f2;border-radius:14px;padding:16px 18px;margin:16px 0;"><img src="https://cos.files.maozhishi.com/data/web/web-files/wx/tony-apan.png" alt="客服微信二维码" width="132" height="132" loading="lazy" style="border-radius:8px;flex:none;"><div><p style="margin:0 0 6px;font-weight:700;color:var(--ink);">微信扫码，加客服</p><p style="margin:0;">把 AI 拒绝的原话截图发过来，方便我们尽快处理。发截图前，记得先把客户名、电话这类敏感信息遮一下。</p></div></div>

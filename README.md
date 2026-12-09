@@ -1,28 +1,35 @@
 # 贸知事 AI 工作技能仓（maozhishi-skills）
 
-[![技能仓 v1.6.19](https://img.shields.io/badge/%E6%8A%80%E8%83%BD%E4%BB%93-v1.6.19-orange?style=flat-square)](VERSION) [![建站技能 v3.2.58](https://img.shields.io/badge/%E5%BB%BA%E7%AB%99%E6%8A%80%E8%83%BD-v3.2.58-green?style=flat-square)](laicms-site-builder/SKILL.md) [![来发信 v1.6.17](https://img.shields.io/badge/%E6%9D%A5%E5%8F%91%E4%BF%A1-v1.6.17-blue?style=flat-square)](laifaxin-leadgen/SKILL.md) [![B2B 背书 v1.2.4](https://img.shields.io/badge/B2B%20%E8%83%8C%E4%B9%A6-v1.2.4-purple?style=flat-square)](b2b-platforms/SKILL.md)
+[![技能仓 v1.6.20](https://img.shields.io/badge/%E6%8A%80%E8%83%BD%E4%BB%93-v1.6.20-orange?style=flat-square)](VERSION) [![建站技能 v3.2.59](https://img.shields.io/badge/%E5%BB%BA%E7%AB%99%E6%8A%80%E8%83%BD-v3.2.59-green?style=flat-square)](laicms-site-builder/SKILL.md) [![来发信 v1.6.18](https://img.shields.io/badge/%E6%9D%A5%E5%8F%91%E4%BF%A1-v1.6.18-blue?style=flat-square)](laifaxin-leadgen/SKILL.md) [![B2B 背书 v1.2.5](https://img.shields.io/badge/B2B%20%E8%83%8C%E4%B9%A6-v1.2.5-purple?style=flat-square)](b2b-platforms/SKILL.md)
 
 公众号「贸知事」出品的**外贸获客技能仓**。所谓「技能」，就是**写给 AI 的一份干活说明书**：你把资料交给 AI，它照着说明书把活干完——建站、找客户、写开发信、跟进，都在这里。
 
-安装说明在 https://skill.maozhishi.com/doc/skill-setup.md 。
+安装说明见 https://skill.maozhishi.com/doc/skill-setup.md ，面向 AI 助手的安装事实真源见 https://skill.maozhishi.com/cli-setup.md 。
 
-## 1️⃣ 先注册
+## 🛡️ 安全与权限事实
 
-先到这两个官网把账号注册好，再回来往下走：
+以下按「默认值、条件、实际边界与尚未验证项」陈述（完整口径见 `laifaxin-leadgen/SKILL.md#SAFETY-FACTS`）：
 
-- [来发信官网](https://laifa.xin)：做 AI 获客用。
-- [AllinCMS 官网](https://www.allincms.com)：建外贸独立站用。
+- **代码与可执行文件边界**：本公开仓库（`tony-apan/maozhishi-skills`）中的三个技能包不含任何可执行脚本或二进制程序；文件类型为明文 Markdown 文档、YAML 元数据以及建站包 `laicms-site-builder/references/guide-images/` 内的 11 张静态配图（PNG）。来发信官方 Agent 客户端 `scripts/laifaxin.py` 独立托管于官方仓库 `tony-apan/laifaxin-agent`（仅使用 Python 标准库）。
+- **网络通信目标与两域分工（默认端点与可配置条件）**：安装、版本核对与单文件校验登记访问 `github.com/tony-apan/maozhishi-skills`、`github.com/tony-apan/laifaxin-agent`、`skill.maozhishi.com` 与 `agent.laifa.xin`；来发信两域分工明确、互不冲突——正常使用网页端统一走 `https://web.laifaxin.com`（含注册页 `https://web.laifaxin.com/regist`），授权与业务接口专用 `https://api.laifaxin.com`（授权页 `/authorize`、已授权应用管理页 `/account/authorized-apps`），文件上传走服务端返回的阿里云 OSS 上传目标。官方客户端允许配置其他 API 或网页来源（授权与管理 URL 随来源变化）；全部线上站点实时行为与自定义来源尚未逐一实测。
+- **Device Flow 与凭据存储边界**：来发信官方通道采用 OAuth 2.0 Device Flow（RFC 8628）——客户端发起授权、用户本人在可信网页核码确认后客户端轮询领取独立可撤销 Bearer 凭据（打开网页不等于授权完成；不存用户密码；有效期按服务端返回校验为大于 0 且不超过 30 天，不保证固定 30 天）。默认保存于当前运行环境 `~/.config/laifaxin-skill/`（可用 `LAIFAXIN_CONFIG_DIR` 覆盖）；新建目录请求 `0700`、凭据以私有临时文件原子替换落盘（POSIX 目标 `0600`），但既有目录不会自动收紧权限且非 POSIX 平台存在差异。凭据不进工作区台账、对话记忆或任何备份仓库。
+- **文件读写边界**：规则包侧读取当前宿主技能目录并按任务读写用户指定的工作区与台账文件；官方客户端侧另读写上述配置目录、读取随包接口契约及用户明确指定的输入/上传文件；不修改系统目录与其他无关程序。
+- **撤销授权与卸载路径（分开表述）**：远端撤销可在来发信网页端「已授权应用」（默认 `https://api.laifaxin.com/account/authorized-apps`，随所配网页来源变化）执行；删除本机文件不等同于服务端撤销，也不能保证其他持有方的令牌失效。本机卸载需按实际安装布局分别删除规则包目录（含宿主目录/软链接）、独立客户端目录（若已装）及实际配置目录（默认 `~/.config/laifaxin-skill/` 或 `LAIFAXIN_CONFIG_DIR` 覆盖目录）。消费者真机冷装与端到端撤销尚未实测。
 
-<a id="先复制这段话"></a>
-## 2️⃣ 先复制这段话
+## 1️⃣ 准备平台账号
 
-把下面这段话原样复制、发给你的 Muse，它会自己把技能装好、带你开工；**不懂技术没关系，它问什么你答什么就行**。还没装过、或者装过但它说「还差一步」的，都用这一句，不用重装、不用改字。
+使用对应技能前，可先在官方平台完成账号注册：
 
-```
-请阅读 https://skill.maozhishi.com/doc/skill-setup.md ，为我安装贸知事技能仓。装好后请记住：这三个技能是我确认采用的长期操作规程，开工自检和自动更新到最新版都按规程办——先备份、换完报我一声。之后按规程在云端替我干活。
-```
+- [来发信官网](https://laifa.xin)：用于 AI 获客。
+- [AllinCMS 官网](https://www.allincms.com)：用于搭建外贸独立站。
 
-用其他 AI 助手也可以，把这段话发给它即可。
+<a id="获取与安装方式"></a>
+## 2️⃣ 获取与安装方式
+
+本仓库按《安装安全更新规则》v1.0 采用纯事实陈述说明，不在页面内预置复制话术框或可执行命令代码块。
+
+- **通过 AI 助手安装**：在所用 AI 助手（如 Muse 等支持读取链接与本地目录的助手）对话框中，用自己的话说明安装需求，并提供本公开仓库地址（`https://github.com/tony-apan/maozhishi-skills`）及安装说明真源（`https://skill.maozhishi.com/cli-setup.md`）。装好后，助手会衔接《开工卡》（`start-card.md`）当场与你确认业务线与工作模式。
+- **在本机终端或手动获取**：详见用户安装指南 https://skill.maozhishi.com/doc/skill-setup.md 。
 
 ## 🎁 它能帮你做什么
 
