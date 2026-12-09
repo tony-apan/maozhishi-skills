@@ -1,6 +1,17 @@
 {
- "latest": "1.6.19",
+ "latest": "1.6.20",
  "releases": [
+  {
+   "version": "1.6.20",
+   "date": "2026-12-08",
+   "skills": {
+    "laifaxin-leadgen": "1.6.18",
+    "laicms-site-builder": "3.2.59",
+    "b2b-platforms": "1.2.5"
+   },
+   "summary": "来发信 1.6.18 两域分工写死、验证状态机与首发闭环、开局全装三技能；建站 3.2.59 开工卡与向导同步；B2B 1.2.5 开工卡同步；旧 zip 发现索引退役",
+   "renames": []
+  },
   {
    "version": "1.6.19",
    "date": "2026-12-07",
