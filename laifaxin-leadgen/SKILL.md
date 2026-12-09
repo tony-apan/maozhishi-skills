@@ -1,12 +1,12 @@
 ---
 name: laifaxin_leadgen
-version: 1.6.18
+version: 1.6.19
 status: active
 version_status: 正式版
 description: 什么时候用我——用户要做外贸获客时用我：找客户、存联系人、AI 评分、系统通道精发与来发信优质通道群发跟进，全程一张台账，严守发送安全闸；平台操作首选来发信官方 Agent 接口通道、网页操作兜底。
 doc_id: laifaxin-skill
 title: 来发信获客技能
-updated: 2026-12-07
+updated: 2026-12-10
 owner: 贸知事
 ---
 
@@ -17,7 +17,7 @@ owner: 贸知事
 
 ## <a id="SAFETY-FACTS"></a>安全与权限事实
 
-以下五项安全事实按「默认值、条件、实际操作边界与尚未验证项」表述，已对照官方 Agent 包 `tony-apan/laifaxin-agent@0fad8600` 源码与 `SKILL.md` 核对，供用户与宿主安全审查查验：
+以下五项安全事实按「默认值、条件、实际操作边界与尚未验证项」表述，已对照官方 Agent 包 `tony-apan/laifaxin-agent@786dc35f` 源码与 `SKILL.md` 核对，供用户与宿主安全审查查验：
 
 1. **代码与可执行文件边界**：本获客技能包（`laifaxin-leadgen`）由 Markdown 文档与 YAML 元数据组成，不含任何可执行脚本或二进制程序（同仓三套规则包均不含可执行程序，其中建站包内另含 11 张静态配图 PNG）；平台操作客户端 `scripts/laifaxin.py` 独立属于官方仓库 `tony-apan/laifaxin-agent`（仅使用 Python 标准库，无第三方依赖）。
 2. **网络通信目标与域名分工（默认端点、可配置条件与边界）**：两域分工写死、互不冲突、AI 禁止混用——**正常使用网页端统一走 `https://web.laifaxin.com`**（含注册页 `https://web.laifaxin.com/regist`、领取权益、查看核对与受限网页降级；日常执行仍首选官方 Agent 通道）；**授权与接口专用 `https://api.laifaxin.com`**（业务与授权接口 `https://api.laifaxin.com/api`、授权页 `https://api.laifaxin.com/authorize`、已授权应用管理与撤销页 `https://api.laifaxin.com/account/authorized-apps`），文件上传走服务端返回的阿里云 OSS 上传目标；安装、版本核对与单文件校验登记访问 `https://github.com/tony-apan/maozhishi-skills`、`https://github.com/tony-apan/laifaxin-agent`、`https://skill.maozhishi.com` 及登记站 `https://agent.laifa.xin`（`/client-registry.html`）。（注：历史 `app` 域名与 `web.laifaxin.com` 对应同一套网页，不删该域名，但本技能不再将其作为另一独立入口列示。）**条件与边界**：官方客户端允许配置其他 API 或网页来源，授权与管理 URL 随所配来源变化，因此上述域名为默认路径而非所有情形的硬编码唯一地址；**尚未验证项**：已核源码默认路径，未实测核验全部线上站点页面及自定义来源实时行为。

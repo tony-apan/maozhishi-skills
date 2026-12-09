@@ -1,4 +1,4 @@
-<!-- 包内文件版本标识：laifaxin-leadgen v1.6.18 -->
+<!-- 包内文件版本标识：laifaxin-leadgen v1.6.19 -->
 # 已证实问题与绕法（known-issues，指针索引版）
 
 > 从属与定位：本文件为问题记录表，**只记现象、涉及版本、证据锚点、当前状态与处理入口（指向对应分线真源）**；不再承载独立的操作规程或规范正文（原 `KI-04` 地区拦截操作规则已全量迁入 `references/sending.md#SD-PRECISION-ROUTE`）。本文件与分线正文或 `SKILL.md` 硬规矩冲突时，一律以对应分线真源为准。下文版本号均已显名区分「整仓 Release 版本」与「模块版本（`laifaxin-leadgen`）」。

@@ -1,4 +1,4 @@
-<!-- 包内文件版本标识：laifaxin-leadgen v1.6.18 -->
+<!-- 包内文件版本标识：laifaxin-leadgen v1.6.19 -->
 # 安装与更新线（installation-update）
 
 > 归属：本文件为原 `§1.7 装包与版本`、原 `§1.1` 版本检查与更新细则、以及 **被拦三路处置规范正文（唯一真源）**的合并落点。`SKILL.md#MAP-IU-ENTRY` 为精炼入口；`start-card.md#SC-BLOCK-EXCERPT` 为指针索引，`references/onboarding-auth-channel.md#OB-BLOCK-EXCERPT` 内联 `references/installation-update.md#IU-BLOCK-3WAY` 的执行摘录，不另立一套。

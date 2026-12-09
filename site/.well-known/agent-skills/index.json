@@ -4,23 +4,23 @@
   {
    "name": "b2b-platforms",
    "description": "什么时候用我——用户想把公司注册到免费 B2B 平台上做背书、铺公司档案和产品时用我；我负责讲清为什么铺、按清单逐家指引注册、把各平台的公司信息保持一致；密码、手机验证码、证件上传由用户本人完成。",
-   "digest": "sha256:b58e3980ffb9821075cb44f96bd2098475e89228f08b053956c302603f65cf16",
+   "digest": "sha256:2b4347f8679970b55dd6cd83117a011fd8cc027df8aa5f6467154ce7dc05465e",
    "type": "archive",
    "url": "https://skill.maozhishi.com/.well-known/agent-skills/b2b-platforms-v1.2.5.zip"
   },
   {
    "name": "laicms-site-builder",
    "description": "什么时候用我——用户要新建或维护 LaiCMS 独立站、传产品、写文章、美化页面、看数据或开每日更新时用我；双通道执行：环境支持时走接口回放（见发文规范增补第六条），否则走登录网页操作。",
-   "digest": "sha256:d58d98020e2f6eff1e22bfaee6d5916a50573c80f6e54c9853a07a61a37797ad",
+   "digest": "sha256:4c97b8cf0149634aa05d4b429ffa6dcf3b6f3968432b4aab9412e185d092b6a1",
    "type": "archive",
    "url": "https://skill.maozhishi.com/.well-known/agent-skills/laicms-site-builder-v3.2.59.zip"
   },
   {
    "name": "laifaxin-leadgen",
    "description": "什么时候用我——用户要做外贸获客时用我：找客户、存联系人、AI 评分、系统通道精发与来发信优质通道群发跟进，全程一张台账，严守发送安全闸；平台操作首选来发信官方 Agent 接口通道、网页操作兜底。",
-   "digest": "sha256:35ade56f63e5f4acdfb76aa4809b162e5d1ac4340f4fb4d8f43daddf389eef86",
+   "digest": "sha256:50392d203570074b4010825f755846470f6196396ea914cbdff47004eb2ab7b9",
    "type": "archive",
-   "url": "https://skill.maozhishi.com/.well-known/agent-skills/laifaxin-leadgen-v1.6.18.zip"
+   "url": "https://skill.maozhishi.com/.well-known/agent-skills/laifaxin-leadgen-v1.6.19.zip"
   }
  ]
 }

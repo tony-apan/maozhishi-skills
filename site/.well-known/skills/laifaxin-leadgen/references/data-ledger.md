@@ -1,4 +1,4 @@
-<!-- 包内文件版本标识：laifaxin-leadgen v1.6.18 -->
+<!-- 包内文件版本标识：laifaxin-leadgen v1.6.19 -->
 # 台账线（data-ledger）
 
 > 归属：本文件承接原 `SKILL.md §2.1–§2.4`，提供台账用途／读写时机／责任与高频字段摘录、十二页签完整字段字典、编号与溯源链、单写者与崩溃恢复（P-014）、迁移规则及来发信备份关键数据清单声明。跨账号备份与接续全量字段及契约真源归 `references/backup-continuity-spec.md`。

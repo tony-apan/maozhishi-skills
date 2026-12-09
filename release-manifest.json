@@ -1,6 +1,17 @@
 {
- "latest": "1.6.20",
+ "latest": "1.6.21",
  "releases": [
+  {
+   "version": "1.6.21",
+   "date": "2026-12-10",
+   "skills": {
+    "laifaxin-leadgen": "1.6.19",
+    "laicms-site-builder": "3.2.59",
+    "b2b-platforms": "1.2.5"
+   },
+   "summary": "来发信 1.6.19 彻底删除已有账号先登 web.laifaxin.com、云端浏览器直达 API 授权域并实证 L3 验证码冷登录回跳、授权后同轮闭环 AC-02 收集产品资料、按拦截原文严格分诊与救援页同步，并对齐 laifaxin-agent v6.1.49 防呆护栏与官方客户端登记",
+   "renames": []
+  },
   {
    "version": "1.6.20",
    "date": "2026-12-08",
