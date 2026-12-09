@@ -22,10 +22,12 @@
   .nav a { color:var(--ink2); text-decoration:none; font-size:14.5px; font-weight:600; white-space:nowrap; background-image:linear-gradient(currentColor,currentColor); background-size:0% 2px; background-repeat:no-repeat; background-position:0 100%; transition:background-size .3s, color .2s; padding-bottom:2px; }
   .nav a:hover { color:var(--blue); background-size:100% 2px; }
   .has-drop { position:relative; display:inline-block; }
-  .drop { position:absolute; top:calc(100% + 14px); left:0; transform:translateY(8px); width:240px; max-width:calc(100vw - 40px); background:#fff; border:2px solid var(--ink); border-radius:14px; box-shadow:7px 7px 0 rgba(12,31,48,.9); padding:8px; opacity:0; pointer-events:none; transition:opacity .18s, transform .18s; z-index:60; }
-  .drop::before { content:""; position:absolute; left:0; right:0; top:-16px; height:16px; }
-  .has-drop:hover .drop, .has-drop:focus-within .drop, .has-drop.open .drop { opacity:1; pointer-events:auto; transform:translateY(0); }
-  .has-drop.suppressed .drop { opacity:0; pointer-events:none; transform:translateY(8px); }
+  .drop { position:absolute; top:calc(100% + 14px); left:0; transform:translateY(8px); width:240px; max-width:calc(100vw - 40px); background:#fff; border:2px solid var(--ink); border-radius:14px; box-shadow:7px 7px 0 rgba(12,31,48,.9); padding:8px; visibility:hidden; opacity:0; pointer-events:none; transition:opacity .18s, transform .18s, visibility 0s linear .18s; z-index:60; }
+  .has-drop::after { content:""; position:absolute; left:-14px; right:-14px; top:100%; height:22px; pointer-events:none; z-index:59; }
+  .has-drop:hover::after, .has-drop:focus-within::after, .has-drop.open::after { pointer-events:auto; }
+  .has-drop.suppressed::after { pointer-events:none; }
+  .has-drop:hover .drop, .has-drop:focus-within .drop, .has-drop.open .drop { visibility:visible; opacity:1; pointer-events:auto; transform:translateY(0); transition:opacity .18s, transform .18s, visibility 0s; }
+  .has-drop.suppressed .drop, .has-drop.suppressed:hover .drop, .has-drop.suppressed:focus-within .drop { visibility:hidden; opacity:0; pointer-events:none; transform:translateY(8px); transition:opacity .18s, transform .18s, visibility 0s linear .18s; }
   .nav .gh { margin-left:auto; display:inline-flex; align-items:center; gap:7px; color:var(--ink); background-image:none; padding-bottom:0; }
   .nav .gh:hover { color:var(--blue); background-image:none; }
   .nav .gh svg { display:block; }
@@ -246,43 +248,104 @@
   </div>
 </div>
 <script>
-    document.querySelectorAll('.has-drop').forEach(function(hd) {
-    var hdLink = hd.querySelector('a');
-    if (!hdLink) return;
-    function syncAria() {
-      var open = !hd.classList.contains('suppressed') && (hd.classList.contains('open') || hd.matches(':hover') || hd.contains(document.activeElement));
-      hdLink.setAttribute('aria-expanded', open ? 'true' : 'false');
-    }
-    hdLink.addEventListener('click', function(e) {
-      hd.classList.remove('suppressed');
-      if (window.matchMedia('(hover: none)').matches && !hd.classList.contains('open')) {
-        e.preventDefault();
+  (function(){
+    var drops = document.querySelectorAll('.has-drop');
+    var canHover = window.matchMedia('(hover: hover)');
+    drops.forEach(function(hd) {
+      var hdLink = hd.querySelector('a');
+      if (!hdLink) return;
+      var closeTimer = null;
+      var suppressFocusin = false;
+      function clearClose() {
+        if (closeTimer) { clearTimeout(closeTimer); closeTimer = null; }
+      }
+      function syncAria() {
+        var open = !hd.classList.contains('suppressed') && (hd.classList.contains('open') || hd.matches(':hover') || hd.contains(document.activeElement));
+        hdLink.setAttribute('aria-expanded', open ? 'true' : 'false');
+      }
+      function closeNow(blurInside, keepSuppressed) {
+        clearClose();
+        hd.classList.remove('open');
+        if (blurInside && document.activeElement && hd.contains(document.activeElement)) {
+          document.activeElement.blur();
+        }
+        if (!keepSuppressed && !hd.contains(document.activeElement)) {
+          hd.classList.remove('suppressed');
+        }
+        syncAria();
+      }
+      hd._closeNow = function(blurInside) { closeNow(blurInside, false); };
+      function openMenu() {
+        clearClose();
+        drops.forEach(function(other) {
+          if (other !== hd && other._closeNow) { other._closeNow(true); }
+        });
+        hd.classList.remove('suppressed');
         hd.classList.add('open');
-      } else {
-        hd.classList.remove('open');
-      }
-      syncAria();
-    });
-    document.addEventListener('click', function(e) {
-      if (!hd.contains(e.target)) {
-        hd.classList.remove('open');
-        if (document.activeElement && hd.contains(document.activeElement)) { document.activeElement.blur(); }
         syncAria();
       }
-    });
-    document.addEventListener('keydown', function(e) {
-      if (e.key === 'Escape' && (hd.classList.contains('open') || hd.matches(':hover') || hd.contains(document.activeElement))) {
-        hd.classList.remove('open');
-        hd.classList.add('suppressed');
-        if (document.activeElement && hd.contains(document.activeElement)) { document.activeElement.blur(); }
-        syncAria();
+      function scheduleClose() {
+        clearClose();
+        closeTimer = setTimeout(function() { closeNow(false, false); }, 280);
       }
+      hdLink.addEventListener('click', function(e) {
+        clearClose();
+        hd.classList.remove('suppressed');
+        if (!canHover.matches && !hd.classList.contains('open')) {
+          e.preventDefault();
+          openMenu();
+        } else {
+          closeNow(false, false);
+        }
+      });
+      hd.querySelectorAll('.drop a').forEach(function(subLink) {
+        subLink.addEventListener('click', function() {
+          hd.classList.add('suppressed');
+          closeNow(true, true);
+        });
+      });
+      document.addEventListener('click', function(e) {
+        if (!hd.contains(e.target)) {
+          closeNow(true, false);
+        }
+      });
+      document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape' && (hd.classList.contains('open') || hd.matches(':hover') || hd.contains(document.activeElement))) {
+          var hadFocus = document.activeElement && hd.contains(document.activeElement);
+          clearClose();
+          hd.classList.remove('open');
+          hd.classList.add('suppressed');
+          if (hadFocus) {
+            suppressFocusin = true;
+            hdLink.focus();
+            suppressFocusin = false;
+          }
+          syncAria();
+        }
+      });
+      hd.addEventListener('mouseenter', function() { if (canHover.matches) { openMenu(); } });
+      hd.addEventListener('mouseleave', function() { if (canHover.matches) { scheduleClose(); } });
+      hd.addEventListener('focusin', function() {
+        if (suppressFocusin) return;
+        clearClose();
+        drops.forEach(function(other) {
+          if (other !== hd && other._closeNow) { other._closeNow(false); }
+        });
+        hd.classList.remove('suppressed');
+        syncAria();
+      });
+      hd.addEventListener('focusout', function() {
+        setTimeout(function() {
+          if (!hd.contains(document.activeElement)) {
+            clearClose();
+            hd.classList.remove('open');
+            if (!hd.matches(':hover')) { hd.classList.remove('suppressed'); }
+          }
+          syncAria();
+        }, 0);
+      });
     });
-    hd.addEventListener('mouseenter', function() { hd.classList.remove('suppressed'); syncAria(); });
-    hd.addEventListener('mouseleave', function() { hd.classList.remove('suppressed'); syncAria(); });
-    hd.addEventListener('focusin', function() { hd.classList.remove('suppressed'); syncAria(); });
-    hd.addEventListener('focusout', function() { setTimeout(syncAria, 0); });
-  });
+  })();
 </script>
 <div style="text-align:center; color:#8a8a93; font-size:12.5px; padding:20px 16px 28px;">本站技能包开源在 <a class="gh" href="https://github.com/tony-apan/maozhishi-skills" target="_blank" rel="noopener" style="color:#5b5bd6;">GitHub</a>，欢迎查看</div>
 </body>

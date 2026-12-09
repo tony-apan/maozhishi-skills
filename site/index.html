@@ -31,10 +31,12 @@
   .nav a { color:var(--ink2); text-decoration:none; font-size:14px; font-weight:600; white-space:nowrap; transition:color .2s; }
   .nav a:hover, .nav a:focus-visible { color:var(--blue); }
   .has-drop { position:relative; display:inline-block; }
-  .drop { position:absolute; top:calc(100% + 14px); left:0; transform:translateY(6px); width:264px; max-width:calc(100vw - 32px); background:#fff; border:1px solid var(--line); border-radius:14px; box-shadow:var(--sh); padding:8px; opacity:0; pointer-events:none; transition:opacity .18s, transform .18s; z-index:60; }
-  .drop::before { content:""; position:absolute; left:0; right:0; top:-14px; height:14px; }
-  .has-drop:hover .drop, .has-drop:focus-within .drop, .has-drop.open .drop { opacity:1; pointer-events:auto; transform:translateY(0); }
-  .has-drop.suppressed .drop { opacity:0; pointer-events:none; transform:translateY(6px); }
+  .drop { position:absolute; top:calc(100% + 14px); left:0; transform:translateY(6px); width:264px; max-width:calc(100vw - 32px); background:#fff; border:1px solid var(--line); border-radius:14px; box-shadow:var(--sh); padding:8px; visibility:hidden; opacity:0; pointer-events:none; transition:opacity .18s, transform .18s, visibility 0s linear .18s; z-index:60; }
+  .has-drop::after { content:""; position:absolute; left:-14px; right:-14px; top:100%; height:22px; pointer-events:none; z-index:59; }
+  .has-drop:hover::after, .has-drop:focus-within::after, .has-drop.open::after { pointer-events:auto; }
+  .has-drop.suppressed::after { pointer-events:none; }
+  .has-drop:hover .drop, .has-drop:focus-within .drop, .has-drop.open .drop { visibility:visible; opacity:1; pointer-events:auto; transform:translateY(0); transition:opacity .18s, transform .18s, visibility 0s; }
+  .has-drop.suppressed .drop, .has-drop.suppressed:hover .drop, .has-drop.suppressed:focus-within .drop { visibility:hidden; opacity:0; pointer-events:none; transform:translateY(6px); transition:opacity .18s, transform .18s, visibility 0s linear .18s; }
   .nav .gh { margin-left:auto; display:inline-flex; align-items:center; gap:8px; color:var(--ink); }
   .nav .gh:hover { color:var(--blue); }
   .nav .gh svg { display:block; }
@@ -512,43 +514,104 @@
 </div>
 <script>
   (function(){ var nd = new Date(); var dateStr = nd.getFullYear() + ' 年 ' + (nd.getMonth() + 1) + ' 月 ' + nd.getDate() + ' 日'; var b = document.getElementById('docDate'); if (b) { b.textContent = '今日 ' + dateStr; } })();
-    document.querySelectorAll('.has-drop').forEach(function(hd) {
-    var hdLink = hd.querySelector('a');
-    if (!hdLink) return;
-    function syncAria() {
-      var open = !hd.classList.contains('suppressed') && (hd.classList.contains('open') || hd.matches(':hover') || hd.contains(document.activeElement));
-      hdLink.setAttribute('aria-expanded', open ? 'true' : 'false');
-    }
-    hdLink.addEventListener('click', function(e) {
-      hd.classList.remove('suppressed');
-      if (window.matchMedia('(hover: none)').matches && !hd.classList.contains('open')) {
-        e.preventDefault();
+  (function(){
+    var drops = document.querySelectorAll('.has-drop');
+    var canHover = window.matchMedia('(hover: hover)');
+    drops.forEach(function(hd) {
+      var hdLink = hd.querySelector('a');
+      if (!hdLink) return;
+      var closeTimer = null;
+      var suppressFocusin = false;
+      function clearClose() {
+        if (closeTimer) { clearTimeout(closeTimer); closeTimer = null; }
+      }
+      function syncAria() {
+        var open = !hd.classList.contains('suppressed') && (hd.classList.contains('open') || hd.matches(':hover') || hd.contains(document.activeElement));
+        hdLink.setAttribute('aria-expanded', open ? 'true' : 'false');
+      }
+      function closeNow(blurInside, keepSuppressed) {
+        clearClose();
+        hd.classList.remove('open');
+        if (blurInside && document.activeElement && hd.contains(document.activeElement)) {
+          document.activeElement.blur();
+        }
+        if (!keepSuppressed && !hd.contains(document.activeElement)) {
+          hd.classList.remove('suppressed');
+        }
+        syncAria();
+      }
+      hd._closeNow = function(blurInside) { closeNow(blurInside, false); };
+      function openMenu() {
+        clearClose();
+        drops.forEach(function(other) {
+          if (other !== hd && other._closeNow) { other._closeNow(true); }
+        });
+        hd.classList.remove('suppressed');
         hd.classList.add('open');
-      } else {
-        hd.classList.remove('open');
-      }
-      syncAria();
-    });
-    document.addEventListener('click', function(e) {
-      if (!hd.contains(e.target)) {
-        hd.classList.remove('open');
-        if (document.activeElement && hd.contains(document.activeElement)) { document.activeElement.blur(); }
         syncAria();
       }
-    });
-    document.addEventListener('keydown', function(e) {
-      if (e.key === 'Escape' && (hd.classList.contains('open') || hd.matches(':hover') || hd.contains(document.activeElement))) {
-        hd.classList.remove('open');
-        hd.classList.add('suppressed');
-        if (document.activeElement && hd.contains(document.activeElement)) { document.activeElement.blur(); }
-        syncAria();
+      function scheduleClose() {
+        clearClose();
+        closeTimer = setTimeout(function() { closeNow(false, false); }, 280);
       }
+      hdLink.addEventListener('click', function(e) {
+        clearClose();
+        hd.classList.remove('suppressed');
+        if (!canHover.matches && !hd.classList.contains('open')) {
+          e.preventDefault();
+          openMenu();
+        } else {
+          closeNow(false, false);
+        }
+      });
+      hd.querySelectorAll('.drop a').forEach(function(subLink) {
+        subLink.addEventListener('click', function() {
+          hd.classList.add('suppressed');
+          closeNow(true, true);
+        });
+      });
+      document.addEventListener('click', function(e) {
+        if (!hd.contains(e.target)) {
+          closeNow(true, false);
+        }
+      });
+      document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape' && (hd.classList.contains('open') || hd.matches(':hover') || hd.contains(document.activeElement))) {
+          var hadFocus = document.activeElement && hd.contains(document.activeElement);
+          clearClose();
+          hd.classList.remove('open');
+          hd.classList.add('suppressed');
+          if (hadFocus) {
+            suppressFocusin = true;
+            hdLink.focus();
+            suppressFocusin = false;
+          }
+          syncAria();
+        }
+      });
+      hd.addEventListener('mouseenter', function() { if (canHover.matches) { openMenu(); } });
+      hd.addEventListener('mouseleave', function() { if (canHover.matches) { scheduleClose(); } });
+      hd.addEventListener('focusin', function() {
+        if (suppressFocusin) return;
+        clearClose();
+        drops.forEach(function(other) {
+          if (other !== hd && other._closeNow) { other._closeNow(false); }
+        });
+        hd.classList.remove('suppressed');
+        syncAria();
+      });
+      hd.addEventListener('focusout', function() {
+        setTimeout(function() {
+          if (!hd.contains(document.activeElement)) {
+            clearClose();
+            hd.classList.remove('open');
+            if (!hd.matches(':hover')) { hd.classList.remove('suppressed'); }
+          }
+          syncAria();
+        }, 0);
+      });
     });
-    hd.addEventListener('mouseenter', function() { hd.classList.remove('suppressed'); syncAria(); });
-    hd.addEventListener('mouseleave', function() { hd.classList.remove('suppressed'); syncAria(); });
-    hd.addEventListener('focusin', function() { hd.classList.remove('suppressed'); syncAria(); });
-    hd.addEventListener('focusout', function() { setTimeout(syncAria, 0); });
-  });
+  })();
 </script>
 <script>
   document.querySelectorAll('.copy-btn').forEach(function(btn) {

@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>来发信授权流程说明 · 贸知事</title>
-<meta name="description" content="来发信技能的授权是怎么走的：五步流程图文讲清，再摆明安全边界——密码不经 AI 的手、凭据只存你本机、有效期 30 天、随时能撤销。">
+<meta name="description" content="来发信技能的授权是怎么走的：五步流程图文讲清，再摆明安全边界——密码不经 AI 的手、凭据只存当前受限执行环境、有效期由服务端返回（不超过 30 天）、随时能撤销。">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <style>
   :root { --blue:#1668d8; --org:#c94f0e; --ink:#0c1f30; --ink2:#3d5265; --mut:#5d7a93; --line:#dce7f1; --wash:#eef5fc; --paper:#fbfcfe; }
@@ -22,10 +22,12 @@
   .nav a { color:var(--ink2); text-decoration:none; font-size:14.5px; font-weight:600; white-space:nowrap; background-image:linear-gradient(currentColor,currentColor); background-size:0% 2px; background-repeat:no-repeat; background-position:0 100%; transition:background-size .3s, color .2s; padding-bottom:2px; }
   .nav a:hover { color:var(--blue); background-size:100% 2px; }
   .has-drop { position:relative; display:inline-block; }
-  .drop { position:absolute; top:calc(100% + 14px); left:0; transform:translateY(8px); width:240px; max-width:calc(100vw - 40px); background:#fff; border:2px solid var(--ink); border-radius:14px; box-shadow:7px 7px 0 rgba(12,31,48,.9); padding:8px; opacity:0; pointer-events:none; transition:opacity .18s, transform .18s; z-index:60; }
-  .drop::before { content:""; position:absolute; left:0; right:0; top:-16px; height:16px; }
-  .has-drop:hover .drop, .has-drop:focus-within .drop, .has-drop.open .drop { opacity:1; pointer-events:auto; transform:translateY(0); }
-  .has-drop.suppressed .drop { opacity:0; pointer-events:none; transform:translateY(8px); }
+  .drop { position:absolute; top:calc(100% + 14px); left:0; transform:translateY(8px); width:240px; max-width:calc(100vw - 40px); background:#fff; border:2px solid var(--ink); border-radius:14px; box-shadow:7px 7px 0 rgba(12,31,48,.9); padding:8px; visibility:hidden; opacity:0; pointer-events:none; transition:opacity .18s, transform .18s, visibility 0s linear .18s; z-index:60; }
+  .has-drop::after { content:""; position:absolute; left:-14px; right:-14px; top:100%; height:22px; pointer-events:none; z-index:59; }
+  .has-drop:hover::after, .has-drop:focus-within::after, .has-drop.open::after { pointer-events:auto; }
+  .has-drop.suppressed::after { pointer-events:none; }
+  .has-drop:hover .drop, .has-drop:focus-within .drop, .has-drop.open .drop { visibility:visible; opacity:1; pointer-events:auto; transform:translateY(0); transition:opacity .18s, transform .18s, visibility 0s; }
+  .has-drop.suppressed .drop, .has-drop.suppressed:hover .drop, .has-drop.suppressed:focus-within .drop { visibility:hidden; opacity:0; pointer-events:none; transform:translateY(8px); transition:opacity .18s, transform .18s, visibility 0s linear .18s; }
   .nav .gh { margin-left:auto; display:inline-flex; align-items:center; gap:7px; color:var(--ink); background-image:none; padding-bottom:0; }
   .nav .gh:hover { color:var(--blue); background-image:none; }
   .nav .gh svg { display:block; }
@@ -220,13 +222,13 @@
     <p>第二次，等本轮核对材料准备好并展示后，再选择「让 AI 代点允许」或「我自己点允许」。提供「我自己点允许」选项前，也要先备好供你核对的完整材料。选择让 AI 代点，须以本轮完整代点摘要为依据；聊天里说「同意」，不能代替这次选择。</p>
     <p>两次选择都只对本轮有效；重启流程或确认材料变化后，按新一轮流程重新选择。</p>
     <ol>
-      <li><strong>AI 先把官方接入工具装好。</strong>来发信官方提供的工具，装在你自己的电脑上。你什么都不用管，装好 AI 会告诉你。</li>
+      <li><strong>准备好本轮授权方式。</strong>支持直接在云端发起授权，也可以在已装好来发信官方接入工具（<code>laifaxin-agent</code>）的当前受限执行环境里发起。AI 会先确认环境并通知你进入授权。</li>
       <li><strong>AI 把授权链接和授权码发给你。</strong>就在你们的对话里。链接和授权码都是为你一个人生成的——记住这个码，下一步要核对。</li>
-      <li><strong>你打开链接，登录来发信。</strong>先到登录页：微信扫码、验证码、密码登录都行，用你平时的方式。登录发生在来发信官网页面上，AI 不在场、也看不到。</li>
+      <li><strong>你打开链接，按状态完成登录（若未登录）。</strong>如果当前浏览器还没登录来发信，会先到登录页（微信扫码、验证码、密码登录都行；其中手机验证码冷登录已实测可自动回跳授权确认页）；如果当前已有有效登录态，会直接进入授权确认页。登录发生在来发信官网页面上，AI 不在场、也看不到。</li>
     </ol>
     <figure>
       <img src="/guide-images/auth-login-real.png" alt="来发信登录页（真实截图）">
-      <figcaption>真实截图：打开授权链接先到登录页。图中二维码已做处理。</figcaption>
+      <figcaption>真实截图：若浏览器尚未登录，打开授权链接会先到登录页；已有有效会话则会直接进入授权确认页。图中二维码已做处理。</figcaption>
     </figure>
     <ol start="4">
       <li><strong>核对三件事，再点「允许授权」。</strong>一是页面上的<strong>授权码</strong>和对话里那个<strong>一致</strong>；二是<strong>工作空间选对</strong>（有多个工作空间的人，最容易错在这儿）；三是勾选「我已核对授权码，并确认是本人发起的授权」——勾上之后，「允许授权」按钮才会亮。</li>
@@ -236,14 +238,14 @@
       <figcaption>真实截图：授权确认页。这次截图没有勾选确认，「允许授权」还是灰的；授权码、账号、工作区已打码。</figcaption>
     </figure>
     <ol start="5">
-      <li><strong>连上了。</strong>你点完允许，官方工具当场把凭据存进你的电脑。AI 只做一件事：读回账号和工作空间，对得上才宣布连上，然后就能开工了。</li>
+      <li><strong>连上了。</strong>你点完允许，官方工具当场把凭据存进当前受限执行环境（你本机或你的专属云端配置目录）。AI 只做一件事：读回账号和工作空间，对得上才宣布连上，然后就能开工了。</li>
     </ol>
 
     <h2 id="safety">安全边界，四条摆明</h2>
     <ul>
       <li><strong>密码不经 AI 的手。</strong>登录只发生在来发信官网，AI 既看不到、也不保存你的密码。</li>
-      <li><strong>凭据只存你的电脑。</strong>授权换来的是一份通行凭据，可以理解成一把专属钥匙，由官方工具保存在你自己电脑里。AI 干活时用它连接来发信，但不会查看、也不会复制这份凭据。</li>
-      <li><strong>有效期 30 天。</strong>到期不会自动续。哪天 AI 提示未授权，重新办一次授权就行：AI 会先请你选办理方式，之前的客户和记录都在。</li>
+      <li><strong>凭据只存当前受限执行环境。</strong>授权换来的是一份通行凭据，可以理解成一把专属钥匙，由官方工具保存在当前受限执行环境（本机或你的专属云端配置目录，不进聊天记录、台账或任何仓库）。AI 干活时用它连接来发信，但不会查看、也不会复制这份凭据。</li>
+      <li><strong>有效期由服务端返回（不超过 30 天）。</strong>到期不会自动续。哪天 AI 提示未授权，重新办一次授权就行：AI 会先请你选办理方式，之前的客户和记录都在。</li>
       <li><strong>随时能收回。</strong>授权确认页底部有「管理已授权应用」入口，打开就能看到你名下的每一枚授权，撤销哪一条，AI 立刻连不上。</li>
     </ul>
     <figure>
@@ -256,7 +258,7 @@
     <p>存好之后再办授权，AI 会先请你选办理方式：由它在 AI 助手自带的云端浏览器里打开官方授权链接（密码由保险库自动填充，它读不到），还是你自己在电脑上打开。选云端打开的，它会先把确认页给你看，把要连的账号、工作空间和授权范围列成摘要请你核对；最后点「允许授权」由谁来点，也在对话的选项里由你定。你选了让它代点，它逐字核对授权码和工作空间、无误后才会点；你也可以选自己点。办完它会把结果告诉你。</p>
     <p>上面这套「先选办理方式」的做法，适用于来发信技能 v1.6.4 及之后的版本；更早装的版本按当时技能里的说明办，更新到新版后即按本页说明。</p>
     <ul>
-      <li><strong>密码始终不进聊天。</strong>你只在录入卡里填过一次；之后每次授权、30 天到期续授权，都不用再把密码发给任何人。</li>
+      <li><strong>密码始终不进聊天。</strong>你只在录入卡里填过一次；之后每次授权、到期续授权，都不用再把密码发给任何人。</li>
       <li><strong>遇到真人验证会停下来。</strong>碰上滑块、短信验证码这类必须真人完成的，它会停下来交还给你，办完再继续。</li>
       <li><strong>只办授权这一件事。</strong>每次授权只管这一次连接，不等于把账号全权交出去；凭据该撤销照样能撤销（见上面的「已授权应用」）。</li>
     </ul>
@@ -264,7 +266,7 @@
 
     <h2 id="trouble">出问题怎么办</h2>
     <ul>
-      <li><strong>授权失败：</strong>AI 会把平台返回的提示原样告诉你，然后重新发起一轮授权，请你重新选办理方式再继续。它不会改用你的密码去登录，也不会去读你浏览器里的登录状态。</li>
+      <li><strong>授权失败或回执不明：</strong>AI 会把平台返回的提示原样告诉你。若明确失败（如授权码已过期或被拒绝），会重新发起一轮授权、请你重新选择办理方式；<strong>若领取回执不明或中途中断，会先执行只读状态对账确认是否已经成功，不会直接发新码覆盖原有待确认授权</strong>。它不会改用你的密码去登录，也不会去读你浏览器里的登录状态。</li>
       <li><strong>授权码对不上：</strong>停，别点允许。把情况告诉 AI，重新发起一次授权，拿一条新链接。授权码只有 10 分钟有效，过期了也一样，重新发起即可。</li>
       <li><strong>选错工作空间：</strong>打开「已授权应用」页（入口在授权确认页底部的「管理已授权应用」），把选错的那条授权撤销，再重新授权、选对空间。</li>
     </ul>
@@ -276,43 +278,104 @@
   </article>
 </div>
 <script>
-  document.querySelectorAll('.has-drop').forEach(function(hd) {
-    var hdLink = hd.querySelector('a');
-    if (!hdLink) return;
-    function syncAria() {
-      var open = !hd.classList.contains('suppressed') && (hd.classList.contains('open') || hd.matches(':hover') || hd.contains(document.activeElement));
-      hdLink.setAttribute('aria-expanded', open ? 'true' : 'false');
-    }
-    hdLink.addEventListener('click', function(e) {
-      hd.classList.remove('suppressed');
-      if (window.matchMedia('(hover: none)').matches && !hd.classList.contains('open')) {
-        e.preventDefault();
+  (function(){
+    var drops = document.querySelectorAll('.has-drop');
+    var canHover = window.matchMedia('(hover: hover)');
+    drops.forEach(function(hd) {
+      var hdLink = hd.querySelector('a');
+      if (!hdLink) return;
+      var closeTimer = null;
+      var suppressFocusin = false;
+      function clearClose() {
+        if (closeTimer) { clearTimeout(closeTimer); closeTimer = null; }
+      }
+      function syncAria() {
+        var open = !hd.classList.contains('suppressed') && (hd.classList.contains('open') || hd.matches(':hover') || hd.contains(document.activeElement));
+        hdLink.setAttribute('aria-expanded', open ? 'true' : 'false');
+      }
+      function closeNow(blurInside, keepSuppressed) {
+        clearClose();
+        hd.classList.remove('open');
+        if (blurInside && document.activeElement && hd.contains(document.activeElement)) {
+          document.activeElement.blur();
+        }
+        if (!keepSuppressed && !hd.contains(document.activeElement)) {
+          hd.classList.remove('suppressed');
+        }
+        syncAria();
+      }
+      hd._closeNow = function(blurInside) { closeNow(blurInside, false); };
+      function openMenu() {
+        clearClose();
+        drops.forEach(function(other) {
+          if (other !== hd && other._closeNow) { other._closeNow(true); }
+        });
+        hd.classList.remove('suppressed');
         hd.classList.add('open');
-      } else {
-        hd.classList.remove('open');
-      }
-      syncAria();
-    });
-    document.addEventListener('click', function(e) {
-      if (!hd.contains(e.target)) {
-        hd.classList.remove('open');
-        if (document.activeElement && hd.contains(document.activeElement)) { document.activeElement.blur(); }
         syncAria();
       }
-    });
-    document.addEventListener('keydown', function(e) {
-      if (e.key === 'Escape' && (hd.classList.contains('open') || hd.matches(':hover') || hd.contains(document.activeElement))) {
-        hd.classList.remove('open');
-        hd.classList.add('suppressed');
-        if (document.activeElement && hd.contains(document.activeElement)) { document.activeElement.blur(); }
-        syncAria();
+      function scheduleClose() {
+        clearClose();
+        closeTimer = setTimeout(function() { closeNow(false, false); }, 280);
       }
+      hdLink.addEventListener('click', function(e) {
+        clearClose();
+        hd.classList.remove('suppressed');
+        if (!canHover.matches && !hd.classList.contains('open')) {
+          e.preventDefault();
+          openMenu();
+        } else {
+          closeNow(false, false);
+        }
+      });
+      hd.querySelectorAll('.drop a').forEach(function(subLink) {
+        subLink.addEventListener('click', function() {
+          hd.classList.add('suppressed');
+          closeNow(true, true);
+        });
+      });
+      document.addEventListener('click', function(e) {
+        if (!hd.contains(e.target)) {
+          closeNow(true, false);
+        }
+      });
+      document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape' && (hd.classList.contains('open') || hd.matches(':hover') || hd.contains(document.activeElement))) {
+          var hadFocus = document.activeElement && hd.contains(document.activeElement);
+          clearClose();
+          hd.classList.remove('open');
+          hd.classList.add('suppressed');
+          if (hadFocus) {
+            suppressFocusin = true;
+            hdLink.focus();
+            suppressFocusin = false;
+          }
+          syncAria();
+        }
+      });
+      hd.addEventListener('mouseenter', function() { if (canHover.matches) { openMenu(); } });
+      hd.addEventListener('mouseleave', function() { if (canHover.matches) { scheduleClose(); } });
+      hd.addEventListener('focusin', function() {
+        if (suppressFocusin) return;
+        clearClose();
+        drops.forEach(function(other) {
+          if (other !== hd && other._closeNow) { other._closeNow(false); }
+        });
+        hd.classList.remove('suppressed');
+        syncAria();
+      });
+      hd.addEventListener('focusout', function() {
+        setTimeout(function() {
+          if (!hd.contains(document.activeElement)) {
+            clearClose();
+            hd.classList.remove('open');
+            if (!hd.matches(':hover')) { hd.classList.remove('suppressed'); }
+          }
+          syncAria();
+        }, 0);
+      });
     });
-    hd.addEventListener('mouseenter', function() { hd.classList.remove('suppressed'); syncAria(); });
-    hd.addEventListener('mouseleave', function() { hd.classList.remove('suppressed'); syncAria(); });
-    hd.addEventListener('focusin', function() { hd.classList.remove('suppressed'); syncAria(); });
-    hd.addEventListener('focusout', function() { setTimeout(syncAria, 0); });
-  });
+  })();
 </script>
 <div style="text-align:center; color:#8a8a93; font-size:12.5px; padding:20px 16px 28px;">本站技能包开源在 <a class="gh" href="https://github.com/tony-apan/maozhishi-skills" target="_blank" rel="noopener" style="color:#5b5bd6;">GitHub</a>，欢迎查看</div>
 </body>
