@@ -86,15 +86,25 @@
   .install-links .help-chip.guide:hover { background:#e0effe; border-color:#a8cef5; color:#0f539e; }
   .install-links .help-chip.rescue { background:#fff7e6; color:#9a5b06; border:1px solid #f4daa4; }
   .install-links .help-chip.rescue:hover { background:#feefcf; border-color:#e8c273; color:#7f4904; }
+  .install-links .help-link-btn { appearance:none; background:none; border:0; padding:4px 4px; font-family:inherit; font-size:12.5px; font-weight:600; color:var(--mut); cursor:pointer; white-space:nowrap; transition:color .15s; }
+  .install-links .help-link-btn:hover { color:var(--blue); text-decoration:underline; }
   .install-links a.to-muse { margin-left:auto; color:var(--blue); font-weight:700; text-decoration:none; white-space:nowrap; }
   .install-links a.to-muse:hover { text-decoration:underline; }
-  .install-more { margin-top:10px; font-size:12.5px; color:var(--mut); }
-  .install-more summary { cursor:pointer; font-weight:600; color:var(--mut); list-style:none; display:inline-flex; align-items:center; gap:6px; user-select:none; }
-  .install-more summary::-webkit-details-marker { display:none; }
-  .install-more summary::before { content:"▸"; font-size:11px; transition:transform .15s; }
-  .install-more[open] summary::before { transform:rotate(90deg); }
-  .install-more summary:hover { color:var(--blue); }
-  .install-more .note { margin-top:8px; padding:10px 12px; background:var(--sky2); border-radius:10px; font-size:12.5px; line-height:1.65; color:var(--mut); }
+  .safety-modal { margin:auto; padding:0; border:1px solid var(--line); border-radius:20px; width:min(560px, calc(100vw - 32px)); max-height:min(82vh, 680px); background:#fff; color:var(--ink); box-shadow:0 24px 60px -16px rgba(16,36,58,.32); overflow:hidden; }
+  .safety-modal::backdrop { background:rgba(16,36,58,.46); backdrop-filter:blur(3px); }
+  .safety-modal[open] { display:flex; flex-direction:column; }
+  .sm-head { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:18px 22px; border-bottom:1px solid var(--line2); }
+  .sm-head h3 { font-size:17px; font-weight:800; color:var(--ink); }
+  .sm-close { appearance:none; background:var(--sky2); border:0; width:32px; height:32px; border-radius:999px; font-size:20px; line-height:1; color:var(--ink2); cursor:pointer; display:inline-flex; align-items:center; justify-content:center; }
+  .sm-close:hover { background:var(--sky); color:var(--ink); }
+  .sm-body { padding:18px 22px; overflow-y:auto; font-size:13.5px; line-height:1.75; color:var(--ink2); }
+  .sm-body ul { list-style:none; display:flex; flex-direction:column; gap:12px; }
+  .sm-body li { background:var(--sky2); border:1px solid var(--line2); border-radius:12px; padding:12px 14px; }
+  .sm-body li strong { color:var(--ink); }
+  .sm-body code { background:#fff; border:1px solid var(--line2); padding:1px 5px; border-radius:5px; font-size:12px; }
+  .sm-foot { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:14px 22px; border-top:1px solid var(--line2); background:#fbfdff; font-size:13px; }
+  .sm-ok { appearance:none; background:var(--blue); color:#fff; border:0; border-radius:999px; font-size:13.5px; font-weight:700; padding:8px 20px; cursor:pointer; }
+  .sm-ok:hover { background:var(--blue-d); }
   @media (max-width:1200px) {
     .install-card { padding:22px; }
   }
@@ -417,12 +427,9 @@
         <div class="install-links">
           <a href="/setup/index.html" class="help-chip guide">📖 分步指南</a>
           <a href="/help/safety-block/index.html" class="help-chip rescue">🛡️ 被拦截排查</a>
+          <button type="button" class="help-link-btn" id="openSafetyModal" aria-haspopup="dialog" aria-controls="safetyDialog">安全与版本说明</button>
           <a href="/muse/index.html" class="to-muse">认识 Muse →</a>
         </div>
-        <details class="install-more">
-          <summary>安全与版本说明</summary>
-          <p class="note">贸知事公开技能托管于 GitHub 公开仓库（三个纯 Markdown 文档技能，不含可执行脚本），具备所需工具、网络访问及目录权限的环境可使用上述命令直接从 GitHub 公开仓一次以明文目录拉取全部三个技能（安装后标识为 b2b_platforms、laicms_site_builder、laifaxin_leadgen），无需经过官网说明中转，已安装的旧版双源核对口径不再作为前置条件；实际落盘与宿主识别情况分别核实。面向用户的分步操作说明位于 /doc/skill-setup.md，面向 AI 的安全边界与事实说明位于 https://skill.maozhishi.com/cli-setup.md。公开仓库中的各技能内容本身均为纯文本文档集合，当前版本以仓库为准；文件落盘与后续业务启用、平台授权及备份相互独立。仅当最新拒绝明确属于历史官网来源拦截或旧双源约束（而非当前内容／执行安全硬拒或原因不明）、且宿主明确允许对用户亲手上传的文件做纯文件级比对放置时，才可由用户浏览器从 GitHub Release 页面下载官方源码包直传安装（否则须停办并联系客服，详见 /help/safety-block/index.html）；历史未版本化旧 zip 入口已退役，仅 .well-known/agent-skills/ 保留当前版本带校验归档。</p>
-        </details>
       </div>
     </div>
     <div class="report" role="region" aria-label="日报满量运行示意">
@@ -687,6 +694,47 @@
       }
     });
   });
+</script>
+<dialog id="safetyDialog" class="safety-modal" aria-labelledby="safetyModalTitle">
+  <div class="sm-head">
+    <h3 id="safetyModalTitle">安全与版本说明</h3>
+    <button type="button" class="sm-close" id="closeSafetyModal" aria-label="关闭">×</button>
+  </div>
+  <div class="sm-body">
+    <ul>
+      <li><strong>纯文档公开仓：</strong>贸知事公开技能托管于 GitHub 公开仓库（<code>tony-apan/maozhishi-skills</code>，三个纯 Markdown 文档技能，不含可执行脚本；当前版本以仓库为准）。具备所需工具、网络访问及目录权限的环境可直接以明文目录一次拉取全部三个技能（安装后标识为 <code>b2b_platforms</code>、<code>laicms_site_builder</code>、<code>laifaxin_leadgen</code>），无需经过官网说明中转，旧版双源核对口径不再作为前置条件；实际落盘与宿主识别情况分别核实。</li>
+      <li><strong>操作与授权独立：</strong>文件落盘与后续业务启用、平台授权及数据备份相互独立；面向用户的分步操作说明位于 <a href="/setup/index.html">/setup/index.html</a>（纯文本版 <a href="/doc/skill-setup.md">/doc/skill-setup.md</a>），面向 AI 的安全边界与事实说明位于 <code>https://skill.maozhishi.com/cli-setup.md</code>。</li>
+      <li><strong>被拦截时的处理边界：</strong>仅当最新拒绝明确属于历史官网来源拦截或旧双源约束（而非当前内容／执行安全硬拒或原因不明）、且宿主明确允许对用户亲手上传的文件做纯文件级比对放置时，才可由用户浏览器从 GitHub Release 页面下载官方源码包直传安装；否则须停办并联系客服（详见 <a href="/help/safety-block/index.html">被拦截排查</a>）。</li>
+      <li><strong>归档说明：</strong>历史未版本化旧 zip 入口已退役，站内 <code>.well-known/agent-skills/</code> 仅保留当前版本带 SHA-256 校验的技能归档。</li>
+    </ul>
+  </div>
+  <div class="sm-foot">
+    <a href="/doc/skill-setup.md">查看纯文本安装指南</a>
+    <button type="button" class="sm-ok" id="okSafetyModal">我知道了</button>
+  </div>
+</dialog>
+<script>
+  (function(){
+    var dlg = document.getElementById('safetyDialog');
+    var openBtn = document.getElementById('openSafetyModal');
+    var closeBtn = document.getElementById('closeSafetyModal');
+    var okBtn = document.getElementById('okSafetyModal');
+    if (!dlg || !openBtn) return;
+    function openDlg() {
+      if (typeof dlg.showModal === 'function') { dlg.showModal(); }
+      else { dlg.setAttribute('open', ''); }
+    }
+    function closeDlg() {
+      if (typeof dlg.close === 'function') { dlg.close(); }
+      else { dlg.removeAttribute('open'); }
+    }
+    openBtn.addEventListener('click', openDlg);
+    if (closeBtn) closeBtn.addEventListener('click', closeDlg);
+    if (okBtn) okBtn.addEventListener('click', closeDlg);
+    dlg.addEventListener('click', function(e) {
+      if (e.target === dlg) { closeDlg(); }
+    });
+  })();
 </script>
 <div style="text-align:center; color:#8a8a93; font-size:12.5px; padding:20px 16px 28px;">本站技能包开源在 <a class="gh" href="https://github.com/tony-apan/maozhishi-skills" target="_blank" rel="noopener" style="color:#1770cb;">GitHub</a>，欢迎查看</div>
 </body>
