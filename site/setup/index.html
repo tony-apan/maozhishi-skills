@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>分步安装指南｜贸知事技能仓</title>
+<meta name="description" content="3 分钟给 Muse 或本地 AI 助手装齐贸知事三个公开技能包：AI 对话一键安装与命令行直拉教程，附装后流程与被拦截排查入口。">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>
+  :root{
+    --ink:#17324f; --ink2:#3f5a76; --mut:#527494;
+    --blue:#1770cb; --blue-d:#1268bd; --sky:#e8f3fd; --sky2:#f2f8fd;
+    --line:#d9e9f7; --line2:#e7f1fa;
+    --green:#177a4c; --amber:#9a5b06;
+    --r:18px;
+    --sh:0 2px 6px rgba(23,112,203,.05), 0 20px 44px -18px rgba(23,112,203,.20);
+    --sh-sm:0 2px 6px rgba(23,112,203,.04), 0 12px 28px -14px rgba(23,112,203,.14);
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior:smooth; scroll-padding-top:96px; }
+  body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif; color:var(--ink); background:#fff; line-height:1.75; -webkit-font-smoothing:antialiased; overflow-x:hidden; }
+  .wrap { max-width:960px; margin:0 auto; padding:0 32px; }
+  a { color:var(--blue); }
+
+  /* topbar */
+  .topbar { display:flex; justify-content:space-between; align-items:center; gap:32px; padding:18px 0; position:sticky; top:0; z-index:100; background:rgba(255,255,255,.94); backdrop-filter:blur(8px); border-bottom:1px solid var(--line2); }
+  .brand { font-size:20px; font-weight:800; white-space:nowrap; }
+  .brand small { font-weight:400; color:var(--mut); font-size:13px; letter-spacing:.14em; margin-left:8px; }
+  .brand .sep { color:var(--line); font-weight:300; margin:0 10px; }
+  .brand .svc { font-size:14px; font-weight:500; color:var(--ink2); }
+  .nav { display:flex; gap:28px; flex:1; margin-left:28px; align-items:center; }
+  .nav a { color:var(--ink2); text-decoration:none; font-size:14px; font-weight:600; white-space:nowrap; transition:color .2s; }
+  .nav a:hover, .nav a:focus-visible { color:var(--blue); }
+  .has-drop { position:relative; display:inline-block; }
+  .drop { position:absolute; top:calc(100% + 14px); left:0; transform:translateY(6px); width:min(332px, calc(100vw - 32px)); max-height:min(72vh, 660px); overflow-y:auto; background:#fff; border:1px solid var(--line); border-radius:14px; box-shadow:var(--sh); padding:8px; visibility:hidden; opacity:0; pointer-events:none; transition:opacity .18s, transform .18s, visibility 0s linear .18s; z-index:60; }
+  .has-drop::after { content:""; position:absolute; left:-14px; right:-14px; top:100%; height:22px; pointer-events:none; z-index:59; }
+  .has-drop:hover::after, .has-drop:focus-within::after, .has-drop.open::after { pointer-events:auto; }
+  .has-drop.suppressed::after { pointer-events:none; }
+  .has-drop:hover .drop, .has-drop:focus-within .drop, .has-drop.open .drop { visibility:visible; opacity:1; pointer-events:auto; transform:translateY(0); transition:opacity .18s, transform .18s, visibility 0s; }
+  .has-drop.suppressed .drop, .has-drop.suppressed:hover .drop, .has-drop.suppressed:focus-within .drop { visibility:hidden; opacity:0; pointer-events:none; transform:translateY(6px); transition:opacity .18s, transform .18s, visibility 0s linear .18s; }
+  .drop a { display:block; padding:10px 12px; border-radius:10px; white-space:normal; }
+  .drop a:hover { background:var(--sky2); }
+  .drop .t { display:block; font-size:15px; font-weight:700; color:var(--ink); }
+  .drop .d { display:block; font-size:13px; font-weight:500; color:var(--mut); }
+  .drop .g { display:block; font-size:12px; font-weight:700; letter-spacing:.1em; color:var(--mut); padding:10px 12px 0; }
+  .nav .caret { font-size:11px; color:var(--mut); margin-left:3px; }
+  .nav-cta { margin-left:auto; background:var(--blue); color:#fff !important; border-radius:999px; padding:9px 18px !important; font-weight:700; box-shadow:0 8px 18px -8px rgba(22,104,216,.55); }
+  .nav-cta:hover { color:#fff !important; filter:brightness(1.08); }
+
+  /* header */
+  .page-head { padding:44px 0 12px; }
+  .eyebrow { display:inline-flex; align-items:center; gap:9px; font-size:13px; font-weight:700; letter-spacing:.08em; color:var(--blue-d); margin-bottom:14px; }
+  .eyebrow::before { content:""; width:8px; height:8px; border-radius:50%; background:var(--blue); flex:none; }
+  h1 { font-size:clamp(30px, 4.4vw, 42px); font-weight:800; line-height:1.25; }
+  .lead { font-size:16px; color:var(--ink2); margin-top:12px; max-width:660px; }
+
+  /* sections & cards */
+  section { padding:34px 0 0; }
+  .sec-title { font-size:21px; font-weight:800; margin-bottom:14px; display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+  .rec-tag { font-size:11.5px; font-weight:700; color:#fff; background:var(--blue); border-radius:999px; padding:2px 9px; line-height:1.5; }
+  .install-primary { background:linear-gradient(180deg, #eef6ff 0%, #f5faff 100%); border:1.5px solid #9dc6f5; border-radius:var(--r); padding:20px 22px; box-shadow:0 10px 26px -16px rgba(23,112,203,.32); }
+  .ib-head { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:10px; }
+  .ib-title { font-size:14px; font-weight:800; color:var(--ink); }
+  .one-line { background:#fff; border:1px solid #d5e6fa; border-radius:12px; padding:14px 16px; font-size:15.5px; font-weight:600; line-height:1.7; color:var(--ink); }
+  .copy-btn { appearance:none; border:0; border-radius:999px; font-size:13px; font-weight:700; cursor:pointer; transition:background .15s, border-color .15s; white-space:nowrap; }
+  .copy-btn.ib-btn { display:inline-flex; align-items:center; gap:5px; background:var(--blue); color:#fff; padding:8px 18px; min-height:36px; box-shadow:0 8px 16px -8px rgba(23,112,203,.55); }
+  .copy-btn.ib-btn:hover { background:var(--blue-d); }
+  .copy-btn.ghost { background:#fff; color:#475569; border:1px solid #cbd5e1; border-radius:8px; font-size:12.5px; padding:6px 13px; min-height:32px; flex:none; }
+  .copy-btn.ghost:hover { background:#f8fafc; border-color:#94a3b8; color:#0f172a; }
+
+  .mini-steps { display:grid; grid-template-columns:repeat(3, 1fr); gap:14px; margin-top:14px; }
+  .ms { background:#fff; border:1px solid #d9e8f8; border-radius:12px; padding:14px 16px; }
+  .ms b { display:inline-block; font-size:12px; font-weight:800; color:var(--blue-d); background:var(--sky); border-radius:999px; padding:2px 9px; margin-bottom:6px; }
+  .ms h3 { font-size:15px; font-weight:800; margin-bottom:4px; }
+  .ms p { font-size:13.5px; color:var(--ink2); line-height:1.65; }
+
+  .cli-card { background:#fff; border:1px solid var(--line); border-radius:var(--r); padding:20px 22px; box-shadow:var(--sh-sm); }
+  .cmd-inline { display:flex; align-items:center; gap:10px; background:#f5f7fa; border:1px solid #e2e8f0; color:#1e293b; border-radius:12px; padding:10px 10px 10px 14px; }
+  .cmd-prompt { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:12.5px; font-weight:700; color:#94a3b8; user-select:none; flex:none; }
+  .cmd-inline code { flex:1; min-width:0; overflow-x:auto; white-space:nowrap; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:13px; line-height:1.5; color:#1e293b; }
+  .alt-list { margin-top:12px; font-size:13.5px; color:var(--ink2); display:flex; flex-direction:column; gap:6px; }
+  .alt-list code { background:var(--sky2); padding:2px 6px; border-radius:6px; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:12.5px; color:var(--ink); }
+
+  .after-grid { display:grid; grid-template-columns:repeat(3, 1fr); gap:16px; }
+  .after-card { background:var(--sky2); border:1px solid var(--line2); border-radius:14px; padding:16px 18px; }
+  .after-card h3 { font-size:15.5px; font-weight:800; margin-bottom:6px; }
+  .after-card p { font-size:13.5px; color:var(--ink2); line-height:1.7; }
+
+  .rescue-box { background:#fff9ed; border:1px solid #f4daa4; border-left:4px solid #d9820f; border-radius:14px; padding:18px 20px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px; }
+  .rescue-box .rb-text b { display:block; font-size:15.5px; color:var(--ink); margin-bottom:4px; }
+  .rescue-box .rb-text p { font-size:13.5px; color:var(--ink2); line-height:1.65; }
+  .rescue-box .rb-actions { display:flex; flex-wrap:wrap; gap:10px; }
+  .chip-btn { display:inline-flex; align-items:center; gap:5px; padding:8px 15px; border-radius:999px; font-size:13.5px; font-weight:700; text-decoration:none; transition:background .15s, border-color .15s; }
+  .chip-btn.amber { background:#fff; color:var(--amber); border:1px solid #e8c273; }
+  .chip-btn.amber:hover { background:#feefcf; }
+  .chip-btn.blue { background:#fff; color:var(--blue-d); border:1px solid #bfd8f5; }
+  .chip-btn.blue:hover { background:var(--sky); }
+
+  .facts-more { margin-top:28px; background:var(--sky2); border:1px solid var(--line2); border-radius:14px; padding:14px 18px; }
+  .facts-more summary { cursor:pointer; font-size:14px; font-weight:700; color:var(--ink2); list-style:none; display:flex; align-items:center; gap:8px; user-select:none; }
+  .facts-more summary::-webkit-details-marker { display:none; }
+  .facts-more summary::before { content:"▸"; font-size:12px; color:var(--blue); transition:transform .15s; }
+  .facts-more[open] summary::before { transform:rotate(90deg); }
+  .facts-body { margin-top:12px; font-size:13px; color:var(--ink2); line-height:1.75; display:flex; flex-direction:column; gap:8px; }
+  .facts-body code { background:#fff; border:1px solid var(--line2); padding:1px 5px; border-radius:5px; font-size:12px; }
+
+  footer { margin-top:56px; border-top:1px solid var(--line2); padding:22px 0 36px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; font-size:13.5px; color:var(--mut); }
+  footer a { color:var(--mut); text-decoration:none; font-weight:600; }
+  footer a:hover { color:var(--blue); }
+
+  @media (max-width:760px) {
+    .wrap { padding:0 18px; }
+    html { scroll-padding-top:80px; }
+    .topbar { flex-wrap:wrap; row-gap:10px; padding:12px 0; }
+    .brand { font-size:17px; }
+    .brand small, .brand .svc, .brand .sep { display:none; }
+    .nav { flex:none; width:100%; margin-left:0; gap:16px; flex-wrap:wrap; row-gap:8px; position:relative; }
+    .nav-cta { margin-left:0; width:100%; text-align:center; }
+    .has-drop { position:static; }
+    .drop { left:0; right:0; width:auto; max-width:none; top:calc(100% + 8px); }
+    .mini-steps, .after-grid { grid-template-columns:1fr; }
+    .install-primary, .cli-card { padding:16px; }
+    .copy-btn.ib-btn, .copy-btn.ghost { min-height:36px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <div class="brand">贸知事<small>MAOZHISHI</small><span class="sep">|</span><span class="svc">AI 工作技能仓</span></div>
+    <div class="nav">
+      <a href="/">首页</a>
+      <span class="has-drop"><a href="/#skills" aria-expanded="false">工作技能<span class="caret" aria-hidden="true">▾</span></a><span class="drop">
+        <a href="/laifaxin/index.html"><span class="t">找客户发开发信</span><span class="d">主动获客 · 来发信，自动找买家、写开发信</span></a>
+        <a href="/laicms/index.html"><span class="t">建外贸官网与推广</span><span class="d">独立站建站 · SEO 与 AI 搜索优化</span></a>
+        <a href="/b2b/index.html"><span class="t">免费 B2B 平台背书</span><span class="d">几十家免费平台批量入驻，客户更信任</span></a>
+      </span></span>
+      <span class="has-drop"><a href="/#tutorials" aria-expanded="false">使用教程<span class="caret" aria-hidden="true">▾</span></a><span class="drop">
+        <span class="g">第一步 · 新手必看</span>
+        <a href="/muse/index.html"><span class="t">先认识你的 AI 助手</span><span class="d">Muse 是什么、怎么注册开通</span></a>
+        <a href="/setup/index.html"><span class="t">怎么给助手装上技能包</span><span class="d">图文分步，3 分钟装齐三个技能</span></a>
+        <span class="g">第二步 · 各技能使用说明</span>
+        <a href="/laifaxin/index.html"><span class="t">找客户发开发信 · 使用说明</span><span class="d">开发信获客，全程一篇</span></a>
+        <a href="/laicms/index.html"><span class="t">建外贸官网与推广 · 使用说明</span><span class="d">建站全程，带真实截图</span></a>
+        <a href="/b2b/index.html"><span class="t">免费 B2B 平台背书 · 使用说明</span><span class="d">平台清单与注册指引</span></a>
+        <span class="g">遇到问题 · 排障自查</span>
+        <a href="/help/safety-block/index.html"><span class="t">装技能被安全拦截怎么办</span><span class="d">开权限自修 · 3 步自己解决</span></a>
+      </span></span>
+      <a href="/contact/index.html">联系客服</a>
+      <a class="nav-cta" href="/start/index.html">新手从这里开始</a>
+    </div>
+  </div>
+
+  <div class="page-head">
+    <p class="eyebrow">分步安装指南 · 开源免费 · 纯文档无脚本</p>
+    <h1>3 分钟装齐贸知事技能仓</h1>
+    <p class="lead">一次装齐建站、来发信获客、B2B 平台背书三个纯 Markdown 技能；新老 AI 助手都能用，装好再选方向开工。</p>
+  </div>
+
+  <section>
+    <h2 class="sec-title">方式一 · 发给 AI 助手 <span class="rec-tag">新手推荐</span></h2>
+    <div class="install-primary">
+      <div class="ib-head">
+        <span class="ib-title">复制到 Muse 或你的 AI 助手对话框即可</span>
+        <button type="button" class="copy-btn ib-btn" data-copy-from="#setupSentence" data-done-text="已复制 ✓"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span class="cb-t">一键复制</span></button>
+      </div>
+      <p class="one-line" id="setupSentence">请从 GitHub 仓库 tony-apan/maozhishi-skills 安装贸知事全部 3 个技能，并核对版本号。</p>
+      <div class="mini-steps">
+        <div class="ms"><b>第 1 步</b><h3>发给 AI 助手</h3><p>打开 Muse（或支持工具的 AI 客户端），把上面那句话直接发给它。</p></div>
+        <div class="ms"><b>第 2 步</b><h3>按提示点确认</h3><p>若助手弹出联网或目录写入确认，点「允许」即可自动拉取三个目录。</p></div>
+        <div class="ms"><b>第 3 步</b><h3>选方向再开工</h3><p>装完后 AI 会给出 3 个方向简报，由你点选业务线和运行模式。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="sec-title">方式二 · 本机终端直接拉取</h2>
+    <div class="cli-card">
+      <div class="cmd-inline">
+        <span class="cmd-prompt" aria-hidden="true">$</span>
+        <code id="setupCommand">npx skills add tony-apan/maozhishi-skills -g -y --all</code>
+        <button type="button" class="copy-btn ghost" data-copy-from="#setupCommand" data-done-text="已复制 ✓"><span class="cb-t">复制</span></button>
+      </div>
+      <div class="alt-list">
+        <p><strong>只装单个技能：</strong>把命令末尾的 <code>--all</code> 换成 <code>--skill &lt;标识&gt;</code>（<code>laifaxin_leadgen</code> / <code>laicms_site_builder</code> / <code>b2b_platforms</code>）。</p>
+        <p><strong>无 npx 但有 Git：</strong>运行 <code>git clone --depth 1 https://github.com/tony-apan/maozhishi-skills.git</code>，再将对应技能子目录放入宿主技能目录。</p>
+        <p><strong>纯网页端或移动端对话：</strong>无命令行环境时可在浏览器查看仓库内各技能的 <code>SKILL.md</code>，但仅文本阅读不等同于完整本地安装。</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="sec-title">装好之后会怎样？</h2>
+    <div class="after-grid">
+      <div class="after-card"><h3>① 落盘不等于自动干活</h3><p>装完只是把说明书放到宿主技能目录，不会擅自建站、发信或扣点数；由你先选方向与工作模式再开始。</p></div>
+      <div class="after-card"><h3>② 平台授权随后再做</h3><p>来发信账号、AllinCMS 建站账号与数据备份都不卡安装步骤；进入对应业务时 AI 会逐步带你授权连接。</p></div>
+      <div class="after-card"><h3>③ 随时可核对、撤销与卸载</h3><p>版本以仓库登记与本机 <code>SKILL.md</code> 一致核对为准；删本地目录与网页端撤销授权彼此独立、互不冲突。</p></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="rescue-box">
+      <div class="rb-text">
+        <b>遇到「安全检查没过」或环境拉取失败？</b>
+        <p>按弹窗原文对症处理最快：权限未开走排查指南，环境受限走救援通道；也可联系技术支持 <code>help@zhijixinxi.com</code>。</p>
+      </div>
+      <div class="rb-actions">
+        <a href="/help/safety-block/index.html" class="chip-btn amber">🛡️ 被拦截排查 →</a>
+        <a href="/laifaxin/rescue/index.html" class="chip-btn blue">🔧 救援指南 →</a>
+      </div>
+    </div>
+  </section>
+
+  <details class="facts-more">
+    <summary>安全与权限事实（完整边界与存档入口）</summary>
+    <div class="facts-body">
+      <p><strong>1. 代码与文件边界：</strong>本公开仓三个技能均为纯 Markdown 与 YAML 文档（含建站包内静态配图），不含可执行脚本或二进制程序。来发信官方 Agent 客户端 <code>scripts/laifaxin.py</code> 独立托管于公开仓 <code>tony-apan/laifaxin-agent</code>。</p>
+      <p><strong>2. 网络与两域分工：</strong>安装与校验访问 <code>github.com/tony-apan/maozhishi-skills</code>、<code>github.com/tony-apan/laifaxin-agent</code>、<code>skill.maozhishi.com</code> 与 <code>agent.laifa.xin</code>；来发信网页端走 <code>https://web.laifaxin.com</code>，授权与业务接口走 <code>https://api.laifaxin.com</code>。</p>
+      <p><strong>3. 授权凭据与本地读写：</strong>官方通道使用 OAuth 2.0 Device Flow，不保存登录密码，凭据仅存本机配置目录 <code>~/.config/laifaxin-skill/</code>（支持 <code>LAIFAXIN_CONFIG_DIR</code> 覆盖），不写入工作区或备份仓。</p>
+      <p><strong>4. 撤销与卸载：</strong>远端可在来发信网页端「管理已授权应用」（<code>https://api.laifaxin.com/account/authorized-apps</code>）撤销；本地可按宿主安装路径删除技能目录与配置目录。</p>
+      <p><strong>5. 存档文档入口：</strong><a href="/doc/skill-setup.md">纯文本用户安装指南（/doc/skill-setup.md）</a> · <a href="/cli-setup.md">面向 AI 的安装事实真源（/cli-setup.md）</a></p>
+    </div>
+  </details>
+
+  <footer>
+    <span>贸知事 AI 工作技能仓</span>
+    <span>运营：南京知机信息科技有限公司</span>
+    <span><a href="https://github.com/tony-apan/maozhishi-skills" target="_blank" rel="noopener">GitHub 公开仓</a></span>
+  </footer>
+</div>
+<script>
+  (function(){
+    var drops = document.querySelectorAll('.has-drop');
+    var canHover = window.matchMedia('(hover: hover)');
+    drops.forEach(function(hd) {
+      var hdLink = hd.querySelector('a');
+      if (!hdLink) return;
+      var closeTimer = null;
+      var suppressFocusin = false;
+      function clearClose() { if (closeTimer) { clearTimeout(closeTimer); closeTimer = null; } }
+      function syncAria() {
+        var open = !hd.classList.contains('suppressed') && (hd.classList.contains('open') || hd.matches(':hover') || hd.contains(document.activeElement));
+        hdLink.setAttribute('aria-expanded', open ? 'true' : 'false');
+      }
+      function closeNow(blurInside, keepSuppressed) {
+        clearClose();
+        hd.classList.remove('open');
+        if (blurInside && document.activeElement && hd.contains(document.activeElement)) { document.activeElement.blur(); }
+        if (!keepSuppressed && !hd.contains(document.activeElement)) { hd.classList.remove('suppressed'); }
+        syncAria();
+      }
+      hd._closeNow = function(blurInside) { closeNow(blurInside, false); };
+      function openMenu() {
+        clearClose();
+        drops.forEach(function(other) { if (other !== hd && other._closeNow) { other._closeNow(true); } });
+        hd.classList.remove('suppressed');
+        hd.classList.add('open');
+        syncAria();
+      }
+      function scheduleClose() {
+        clearClose();
+        closeTimer = setTimeout(function() { closeNow(false, false); }, 280);
+      }
+      hdLink.addEventListener('click', function(e) {
+        clearClose();
+        hd.classList.remove('suppressed');
+        if (!canHover.matches && !hd.classList.contains('open')) { e.preventDefault(); openMenu(); }
+        else { closeNow(false, false); }
+      });
+      hd.querySelectorAll('.drop a').forEach(function(subLink) {
+        subLink.addEventListener('click', function() { hd.classList.add('suppressed'); closeNow(true, true); });
+      });
+      document.addEventListener('click', function(e) { if (!hd.contains(e.target)) { closeNow(true, false); } });
+      document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape' && (hd.classList.contains('open') || hd.matches(':hover') || hd.contains(document.activeElement))) {
+          var hadFocus = document.activeElement && hd.contains(document.activeElement);
+          clearClose(); hd.classList.remove('open'); hd.classList.add('suppressed');
+          if (hadFocus) { suppressFocusin = true; hdLink.focus(); suppressFocusin = false; }
+          syncAria();
+        }
+      });
+      hd.addEventListener('mouseenter', function() { if (canHover.matches) { openMenu(); } });
+      hd.addEventListener('mouseleave', function() { if (canHover.matches) { scheduleClose(); } });
+      hd.addEventListener('focusin', function() {
+        if (suppressFocusin) return;
+        clearClose();
+        drops.forEach(function(other) { if (other !== hd && other._closeNow) { other._closeNow(false); } });
+        hd.classList.remove('suppressed');
+        syncAria();
+      });
+      hd.addEventListener('focusout', function() {
+        setTimeout(function() {
+          if (!hd.contains(document.activeElement)) {
+            clearClose(); hd.classList.remove('open');
+            if (!hd.matches(':hover')) { hd.classList.remove('suppressed'); }
+          }
+          syncAria();
+        }, 0);
+      });
+    });
+  })();
+  document.querySelectorAll('.copy-btn').forEach(function(btn) {
+    var labelEl = btn.querySelector('.cb-t') || btn;
+    var original = labelEl.textContent;
+    var doneText = btn.getAttribute('data-done-text') || '已复制 ✓';
+    var timer = null;
+    function showDone() {
+      labelEl.textContent = doneText;
+      if (timer) { clearTimeout(timer); }
+      timer = setTimeout(function() { labelEl.textContent = original; }, 2000);
+    }
+    function fallbackCopy(text) {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { if (document.execCommand('copy')) { showDone(); } } catch (e) {}
+      document.body.removeChild(ta);
+    }
+    btn.addEventListener('click', function() {
+      var target = document.querySelector(btn.getAttribute('data-copy-from'));
+      if (!target) { return; }
+      var text = target.textContent.trim();
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(showDone, function() { fallbackCopy(text); });
+      } else {
+        fallbackCopy(text);
+      }
+    });
+  });
+</script>
+</body>
+</html>

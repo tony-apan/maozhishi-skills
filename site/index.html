@@ -372,7 +372,7 @@
       <span class="has-drop"><a href="/#tutorials" aria-expanded="false">使用教程<span class="caret" aria-hidden="true">▾</span></a><span class="drop">
         <span class="g">第一步 · 新手必看</span>
         <a href="/muse/index.html"><span class="t">先认识你的 AI 助手</span><span class="d">Muse 是什么、怎么注册开通</span></a>
-        <a href="/doc/skill-setup.md"><span class="t">怎么给助手装上技能包</span><span class="d">一句话装上三个技能</span></a>
+        <a href="/setup/index.html"><span class="t">怎么给助手装上技能包</span><span class="d">图文分步，3 分钟装齐三个技能</span></a>
         <span class="g">第二步 · 各技能使用说明</span>
         <a href="/laifaxin/index.html"><span class="t">找客户发开发信 · 使用说明</span><span class="d">开发信获客，全程一篇</span></a>
         <a href="/laicms/index.html"><span class="t">建外贸官网与推广 · 使用说明</span><span class="d">建站全程，带真实截图</span></a>
@@ -415,7 +415,7 @@
           </div>
         </div>
         <div class="install-links">
-          <a href="/doc/skill-setup.md" class="help-chip guide">📖 分步指南</a>
+          <a href="/setup/index.html" class="help-chip guide">📖 分步指南</a>
           <a href="/help/safety-block/index.html" class="help-chip rescue">🛡️ 被拦截排查</a>
           <a href="/muse/index.html" class="to-muse">认识 Muse →</a>
         </div>
@@ -484,8 +484,8 @@
     </div>
 
     <div class="mini-rows">
-      <div class="mini"><span class="m-no">03</span><h4>社媒运营</h4><p>多平台日常运营，网站新内容自动转帖、一键分发。</p><span class="pill test">测试中</span></div>
-      <div class="mini"><span class="m-no">04</span><h4>工作区模板</h4><p>内置清单、跟进表与交接规范，开箱即用，数据全留本地。</p><span class="pill gray">随仓更新</span></div>
+      <div class="mini"><span class="m-no">04</span><h4>社媒运营</h4><p>多平台日常运营，网站新内容自动转帖、一键分发。</p><span class="pill test">测试中</span></div>
+      <div class="mini"><span class="m-no">05</span><h4>工作区模板</h4><p>内置清单、跟进表与交接规范，开箱即用，数据全留本地。</p><span class="pill gray">随仓更新</span></div>
     </div>
   </section>
 
@@ -513,18 +513,17 @@
   <section id="install">
     <div class="sec-head"><h2>怎么装</h2></div>
     <div class="steps">
-      <div class="step"><span class="num">01</span><div><h3>运行环境与入口选择</h3><p>支持读取外部链接与调用命令行工具的 AI 助手，或本机终端，在具备所需工具、网络访问及目标目录写入权限的条件下，可使用公开仓直拉命令；实际拉取、落盘与宿主识别情况分别核实。</p></div></div>
-      <div class="step"><span class="num">02</span><div><h3>提交安装需求或使用公开仓直拉命令</h3><span class="btn-row qtop-r"><button type="button" class="copy-btn" data-copy-from="#cmdSentence2">复制说明句</button></span><p>面向 AI 助手的安装说明句：<span id="cmdSentence2">请从 GitHub 仓库 tony-apan/maozhishi-skills 安装贸知事全部 3 个技能，并核对版本号。</span></p><p>命令行直拉主命令：<span id="cmdCommand2">npx skills add tony-apan/maozhishi-skills -g -y --all</span> <button type="button" class="copy-btn" data-copy-from="#cmdCommand2">复制安装命令</button></p></div></div>
-      <div class="step"><span class="num">03</span><div><h3>装后确认与后续业务对接</h3><p>文件落盘本身不启动业务操作；装后确认、账号关联、平台授权与数据备份均不属于安装完成的前置条件，具体规则以公开仓库内各技能文档为准。后续开展具体业务时，可按需对接 AllinCMS（<a href="https://www.allincms.com" target="_blank" rel="noopener">www.allincms.com</a>）或来发信（<a href="https://laifa.xin" target="_blank" rel="noopener">laifa.xin</a>）。</p></div></div>
+      <div class="step"><span class="num">01</span><div><h3>选对使用方式</h3><p>推荐直接发给支持工具的 AI 助手（如 Muse 云端助手）；习惯用本机终端的用户也可以直接用命令行一键拉取。</p></div></div>
+      <div class="step"><span class="num">02</span><div><h3>发给 AI，或终端直拉</h3><div class="step-body" style="grid-area:body;display:flex;flex-direction:column;gap:10px;margin-top:8px;"><div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px;"><span style="font-size:14px;color:var(--ink);"><strong>发给 AI：</strong><span id="cmdSentence2">请从 GitHub 仓库 tony-apan/maozhishi-skills 安装贸知事全部 3 个技能，并核对版本号。</span></span><button type="button" class="copy-btn ib-btn" data-copy-from="#cmdSentence2" data-done-text="已复制 ✓">复制说明句</button></div><div class="cmd-inline"><span class="cmd-prompt" aria-hidden="true">$</span><code id="cmdCommand2">npx skills add tony-apan/maozhishi-skills -g -y --all</code><button type="button" class="copy-btn ghost" data-copy-from="#cmdCommand2" data-done-text="已复制 ✓">复制命令</button></div><p style="margin:0;font-size:13.5px;">完整图文步骤与故障排查入口见 <a href="/setup/index.html">📖 分步指南 →</a></p></div></div></div>
+      <div class="step"><span class="num">03</span><div><h3>装好再开工，按需连平台</h3><p>安装只是把技能说明放进本机目录，不会自动外发或扣点。装好后按 AI 简报点选方向，需要建站再开 <a href="https://www.allincms.com" target="_blank" rel="noopener">AllinCMS</a>，需要获客再连 <a href="https://laifa.xin" target="_blank" rel="noopener">来发信</a>。</p></div></div>
     </div>
-    <p class="note">拉取过程中，部分 AI 助手或平台可能弹出权限或操作确认界面，呈现待访问网址或待执行命令，由用户按实际情况自行决定是否允许；宿主可能在访问、读取、写入或采用技能内容的任一阶段，依据平台规则或权限设置暂停或拒绝相应操作，实际拉取、落盘与宿主识别结果取决于所处运行环境与网络条件。</p>
     <details class="cmd-wrap">
-      <summary>其他环境说明与旧版入口预告</summary>
-      <p class="note">按需单装：仅需安装其中某一个技能时，对应命令为将主命令中的 --all 替换为 --skill &lt;技能标识&gt;（标识分别为 b2b_platforms、laicms_site_builder、laifaxin_leadgen；仅面向用户参考的分步说明位于 /doc/skill-setup.md）。</p>
+      <summary>更多环境说明、权限与旧版入口</summary>
+      <p class="note">权限与确认提示：拉取过程中 AI 助手或宿主可能弹出网址或命令确认，由你当场决定是否允许；实际拉取与识别结果取决于运行环境与网络条件。</p>
+      <p class="note">按需单装：仅需安装其中某一个技能时，将命令中的 --all 替换为 --skill &lt;技能标识&gt;（标识分别为 b2b_platforms、laicms_site_builder、laifaxin_leadgen；图文指南位于 <a href="/setup/index.html">/setup/index.html</a>，纯文本版位于 /doc/skill-setup.md）。</p>
       <p class="note">无 npx 但有 git 的环境：可通过 git clone --depth 1 https://github.com/tony-apan/maozhishi-skills.git 获取公开仓库的明文目录，并按所用助手的目录规范存放对应子目录。</p>
-      <p class="note">无终端环境：未提供命令行能力或本地技能目录入口的网页或移动端对话工具无法直接执行本地命令行拉取；在浏览器中查阅仓库单个 SKILL.md 仅属于文本阅读，不等同于完整本地安装，相关说明见 /doc/skill-setup.md。</p>
-      <p class="note">其他入口说明：独立官方来发信 Agent 客户端位于官方仓 <a href="https://github.com/tony-apan/laifaxin-agent" target="_blank" rel="noopener">tony-apan/laifaxin-agent</a>（配套登记站 <code>agent.laifa.xin/client-registry.html</code>）；历史未版本化旧 zip 入口已退役，站内 <code>.well-known/agent-skills/</code> 仅保留当前版本带 SHA-256 校验的技能归档。若浏览器直接下载整仓源码安装包，请从 GitHub Release / 标签页下载官方压缩包。</p>
-      <p class="note">支持与指南：用户分步安装指南位于 /doc/skill-setup.md，访问权限受阻与老号历史来源拦截排查参考位于 /help/safety-block/index.html，救援说明位于 /laifaxin/rescue/index.html，技术支持邮箱为 help@zhijixinxi.com。</p>
+      <p class="note">无终端环境：网页或移动端纯对话工具无法直接执行本地拉取；在浏览器查阅单个 SKILL.md 仅属于文本阅读，不等同于完整本地安装。</p>
+      <p class="note">其他入口与救援：独立官方来发信 Agent 客户端位于 <a href="https://github.com/tony-apan/laifaxin-agent" target="_blank" rel="noopener">tony-apan/laifaxin-agent</a>（配套登记站 <code>agent.laifa.xin/client-registry.html</code>）；历史未版本化旧 zip 入口已退役，站内 <code>.well-known/agent-skills/</code> 仅保留当前版本带校验归档。安全拦截排查见 /help/safety-block/index.html，环境救援见 /laifaxin/rescue/index.html，技术支持邮箱 help@zhijixinxi.com。</p>
     </details>
   </section>
 
