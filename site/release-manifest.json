@@ -1,6 +1,17 @@
 {
-  "latest": "2.0.0",
+  "latest": "2.0.1",
   "releases": [
+    {
+      "version": "2.0.1",
+      "date": "2026-12-10",
+      "skills": {
+        "laifaxin-leadgen": "1.7.1",
+        "laicms-site-builder": "3.3.1",
+        "b2b-platforms": "1.3.0"
+      },
+      "summary": "补齐 R19 渠道冲突、R29 保守无自动重提硬锁（消除后继行隐含再发口径并补禁重试清单）、HR-03/10/11、B1/B3/B6/B7/F1/G1/H2/H3、会员权益实际有效期到期、巡检、3 张精简 Mermaid 流程图及备份写前验权与跨机四步检查点；去除了来发信/建站开工卡双源摘要残留，并勘误 v2.0.0 摘要：check_ai_facing_docs.py 门禁脚本位于维护母仓管线、公开技能包零脚本，旧分节锚点与三册冗余文档属有意退役。",
+      "renames": []
+    },
     {
       "version": "2.0.0",
       "date": "2026-12-10",
@@ -9,7 +20,7 @@
         "laicms-site-builder": "3.3.0",
         "b2b-platforms": "1.3.0"
       },
-      "summary": "全域精简与模块化重构：撤除三技能包随附的 41.7KB 冗余备份大文档与过度强令措辞；laifaxin-leadgen 26 文件合并精简为 8 文件，laicms-site-builder 主文件精简至 38 行并分拆建站施工/域名数据/日常运维三册，b2b-platforms 同步瘦身至 3 文件，完整保留三方向开机引导与全部业务规则，并新增 check_ai_facing_docs.py 门禁",
+      "summary": "全域精简与模块化重构：撤除三技能包随附的 41.7KB 冗余备份大文档与过度强令措辞；laifaxin-leadgen 26 文件合并精简为 8 文件，laicms-site-builder 主文件精简至 38 行并分拆建站施工/域名数据/日常运维三册，b2b-platforms 同步瘦身至 3 文件，保留三方向开机引导与核心业务主线（遗漏细节于 2.0.1 补齐），并在维护母仓发布管线新增 check_ai_facing_docs.py 门禁（公开技能包零脚本）",
       "renames": []
     },
     {

@@ -11,16 +11,16 @@
   {
    "name": "laicms-site-builder",
    "description": "用于协助外贸企业或个人使用 LaiCMS（AllinCMS）搭建和维护独立站、上架产品、撰写 SEO/GEO 文章、美化页面、绑定域名、接入 GA4/GSC 数据及每日运营更新。",
-   "digest": "sha256:26e5554225adaff0a151617bfdc66b6263f5bf627b7d22415c8fd986419a8e4b",
+   "digest": "sha256:4faf91662918c2ef805b2d4fbb907d8fe6d940358cc24a81f2dc759d0b1dad3d",
    "type": "archive",
-   "url": "https://skill.maozhishi.com/.well-known/agent-skills/laicms-site-builder-v3.3.0.zip"
+   "url": "https://skill.maozhishi.com/.well-known/agent-skills/laicms-site-builder-v3.3.1.zip"
   },
   {
    "name": "laifaxin-leadgen",
    "description": "用于协助外贸用户通过来发信完成目标买家推演找客、保存建档、AI 评分、写信、系统通道一对一精发与群发跟进及询盘监测回流；优先使用官方来发信 Agent 客户端通道，网页端用于授权及账号设置。",
-   "digest": "sha256:0b4473b857e26caff12b0a9f74d0a36d2aace06230c2f4c84967ef535cfc80b3",
+   "digest": "sha256:954c5c01546a932b6b482325db939b72fb2c71c572d82a1d8fc008610f039148",
    "type": "archive",
-   "url": "https://skill.maozhishi.com/.well-known/agent-skills/laifaxin-leadgen-v1.7.0.zip"
+   "url": "https://skill.maozhishi.com/.well-known/agent-skills/laifaxin-leadgen-v1.7.1.zip"
   }
  ]
 }
