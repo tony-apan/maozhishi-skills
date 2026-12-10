@@ -3,24 +3,24 @@
  "skills": [
   {
    "name": "b2b-platforms",
-   "description": "什么时候用我——用户想把公司注册到免费 B2B 平台上做背书、铺公司档案和产品时用我；我负责讲清为什么铺、按清单逐家指引注册、把各平台的公司信息保持一致；密码、手机验证码、证件上传由用户本人完成。",
-   "digest": "sha256:2b4347f8679970b55dd6cd83117a011fd8cc027df8aa5f6467154ce7dc05465e",
+   "description": "当用户需要把公司信息注册到免费 B2B 平台、铺设公司档案与主打产品用于客户背调背书时使用。密码、手机验证码和证件上传始终由用户本人在页面完成。",
+   "digest": "sha256:b70afd5653ad7cd558d014355aea513eaac1502cb4d9214fa463ac3c36c25fca",
    "type": "archive",
-   "url": "https://skill.maozhishi.com/.well-known/agent-skills/b2b-platforms-v1.2.5.zip"
+   "url": "https://skill.maozhishi.com/.well-known/agent-skills/b2b-platforms-v1.3.0.zip"
   },
   {
    "name": "laicms-site-builder",
-   "description": "什么时候用我——用户要新建或维护 LaiCMS 独立站、传产品、写文章、美化页面、看数据或开每日更新时用我；双通道执行：环境支持时走接口回放（见发文规范增补第六条），否则走登录网页操作。",
-   "digest": "sha256:4c97b8cf0149634aa05d4b429ffa6dcf3b6f3968432b4aab9412e185d092b6a1",
+   "description": "用于协助外贸企业或个人使用 LaiCMS（AllinCMS）搭建和维护独立站、上架产品、撰写 SEO/GEO 文章、美化页面、绑定域名、接入 GA4/GSC 数据及每日运营更新。",
+   "digest": "sha256:26e5554225adaff0a151617bfdc66b6263f5bf627b7d22415c8fd986419a8e4b",
    "type": "archive",
-   "url": "https://skill.maozhishi.com/.well-known/agent-skills/laicms-site-builder-v3.2.59.zip"
+   "url": "https://skill.maozhishi.com/.well-known/agent-skills/laicms-site-builder-v3.3.0.zip"
   },
   {
    "name": "laifaxin-leadgen",
-   "description": "什么时候用我——用户要做外贸获客时用我：找客户、存联系人、AI 评分、系统通道精发与来发信优质通道群发跟进，全程一张台账，严守发送安全闸；平台操作首选来发信官方 Agent 接口通道、网页操作兜底。",
-   "digest": "sha256:50392d203570074b4010825f755846470f6196396ea914cbdff47004eb2ab7b9",
+   "description": "用于协助外贸用户通过来发信完成目标买家推演找客、保存建档、AI 评分、写信、系统通道一对一精发与群发跟进及询盘监测回流；优先使用官方来发信 Agent 客户端通道，网页端用于授权及账号设置。",
+   "digest": "sha256:591a26e2f81da174dd18ea9bd2bef70f5684bb280b99eb7f80122aeaa3053542",
    "type": "archive",
-   "url": "https://skill.maozhishi.com/.well-known/agent-skills/laifaxin-leadgen-v1.6.19.zip"
+   "url": "https://skill.maozhishi.com/.well-known/agent-skills/laifaxin-leadgen-v1.7.0.zip"
   }
  ]
 }

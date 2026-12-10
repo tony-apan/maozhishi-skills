@@ -1,8 +1,19 @@
 {
- "latest": "1.6.21",
- "releases": [
-  {
-   "version": "1.6.21",
+  "latest": "2.0.0",
+  "releases": [
+    {
+      "version": "2.0.0",
+      "date": "2026-12-10",
+      "skills": {
+        "laifaxin-leadgen": "1.7.0",
+        "laicms-site-builder": "3.3.0",
+        "b2b-platforms": "1.3.0"
+      },
+      "summary": "全域精简与模块化重构：撤除三技能包随附的 41.7KB 冗余备份大文档与过度强令措辞；laifaxin-leadgen 26 文件合并精简为 8 文件，laicms-site-builder 主文件精简至 38 行并分拆建站施工/域名数据/日常运维三册，b2b-platforms 同步瘦身至 3 文件，完整保留三方向开机引导与全部业务规则，并新增 check_ai_facing_docs.py 门禁",
+      "renames": []
+    },
+    {
+      "version": "1.6.21",
    "date": "2026-12-10",
    "skills": {
     "laifaxin-leadgen": "1.6.19",
