@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>页面没找到 · 贸知事技能仓</title>
 <meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <script>
 (function () {
   var p = location.pathname;
@@ -16,25 +17,29 @@
 </script>
 <style>
   * { margin:0; padding:0; box-sizing:border-box; }
-  body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif; background:#f7f8fa; color:#1c2733; min-height:100vh; display:flex; align-items:center; justify-content:center; padding:24px; }
-  .card { background:#fff; border:1px solid #e4e8ee; border-radius:14px; max-width:520px; width:100%; padding:36px 32px; text-align:center; box-shadow:0 6px 24px rgba(20,40,80,.06); }
-  h1 { font-size:22px; margin-bottom:10px; }
-  p { font-size:15px; line-height:1.7; color:#5a6a7a; margin-bottom:22px; }
+  body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif; background:#fbfcfe; color:#17324f; min-height:100vh; display:flex; align-items:center; justify-content:center; padding:24px; }
+  .card { background:#fff; border:1px solid #d9e9f7; border-radius:18px; max-width:540px; width:100%; padding:38px 32px; text-align:center; box-shadow:0 2px 6px rgba(23,112,203,.05), 0 20px 44px -18px rgba(23,112,203,.18); }
+  .eyebrow { display:inline-block; font-size:12px; font-weight:700; color:#1268bd; background:#e8f3fd; border-radius:999px; padding:3px 11px; margin-bottom:14px; }
+  h1 { font-size:24px; font-weight:800; margin-bottom:10px; }
+  p { font-size:15px; line-height:1.7; color:#527494; margin-bottom:24px; }
   .links { display:flex; flex-wrap:wrap; gap:10px; justify-content:center; }
-  .links a { display:inline-block; padding:9px 16px; border:1px solid #d7dee8; border-radius:999px; color:#14509e; text-decoration:none; font-size:14px; }
-  .links a:first-child { background:#e8590c; border-color:#e8590c; color:#fff; }
+  .links a { display:inline-flex; align-items:center; gap:4px; padding:9px 17px; border:1px solid #d9e9f7; border-radius:999px; color:#1770cb; background:#f2f8fd; text-decoration:none; font-size:14px; font-weight:600; transition:background .15s, border-color .15s; }
+  .links a:hover { background:#e8f3fd; border-color:#a8cef5; }
+  .links a:first-child { background:#1770cb; border-color:#1770cb; color:#fff; box-shadow:0 8px 18px -8px rgba(23,112,203,.5); }
+  .links a:first-child:hover { background:#1268bd; }
 </style>
 </head>
 <body>
   <div class="card">
+    <span class="eyebrow">404 · 页面未找到</span>
     <h1>这个页面没找到</h1>
-    <p>链接可能已经变更。如果是教程页面，正在为你自动跳转；没有跳转的话，点下面的入口直接进。</p>
+    <p>链接可能已调整。如果是教程页面，系统正在自动跳转；未跳转请点击下方常用入口：</p>
     <div class="links">
       <a href="/index.html">技能仓首页</a>
-      <a href="/muse/index.html">Muse 使用指南</a>
-      <a href="/laifaxin/index.html">来发信教程</a>
-      <a href="/laicms/index.html">建站教程</a>
-      <a href="/contact/index.html">联系我们</a>
+      <a href="/setup/index.html">📖 分步安装指南</a>
+      <a href="/start/index.html">新手从这里开始</a>
+      <a href="/help/safety-block/index.html">🛡️ 被拦截排查</a>
+      <a href="/contact/index.html">联系客服</a>
     </div>
   </div>
 </body>
