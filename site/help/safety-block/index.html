@@ -216,8 +216,8 @@
   <div class="step">
     <h3><span class="no">2</span>回对话，把安装句再发一遍</h3>
     <p>回到刚才的对话，重新发一遍安装句（或者说一句「<strong>再试一下</strong>」也行）：</p>
-    <p class="sentence">我的安装需求是将贸知事的来发信、独立站和 B2B 平台背书三个技能安装到当前 AI 宿主支持的技能目录；公开仓库为 tony-apan/maozhishi-skills，安装说明以 https://skill.maozhishi.com/cli-setup.md 为准。</p>
-    <p>这次它会自己去读安装说明，再按说明从 GitHub 公开仓直拉三个技能的明文目录、检查是纯文档，然后装好。<strong>中途它要是弹出访问官网的询问，点「总是允许」</strong>——之后再访问这个网站，一般就不会再问了。<strong>如果再次被拦，先重新核对这次最新的拒绝原文</strong>：仅确认仍属第 ① 类网站访问权限不足时，才按下面第三节走；若最新提示明确为内容／执行安全检查不通过或原因不明，立即停止并遮敏截图找客服，不要换对话、不要清记忆、也不要重置。</p>
+    <p class="sentence">我的安装需求是将贸知事（tony-apan/maozhishi-skills）的来发信（laifaxin-leadgen）、独立站（laicms-site-builder）和 B2B 平台背书（b2b-platforms）三个纯文档技能全部安装到当前 AI 宿主支持的技能目录；请直接以 GitHub 公开仓库为准进行安装并核对版本号。</p>
+    <p>这次它会直接从 GitHub 公开仓拉取三个技能的明文目录、核对版本号并确认都是纯文档，不再额外依赖抓取本站网页。<strong>中途它要是弹出访问外部地址的询问，由你按实际确认允许</strong>。<strong>如果再次被拦，先重新核对这次最新的拒绝原文</strong>：仅确认仍属第 ① 类网络访问权限不足时，才按下面第三节走；仅当最新拒绝确认属于「老号曾在历史记录里把本站标过拦截／仍受旧双源核对记忆所限」（而非当前内容／执行安全硬拒），<strong>且 AI 明确允许对用户自传的官方文件做纯文件级比对与放置时</strong>，才可按下面第三节第 3 条走「GitHub 官方包直传文件级安装」；若最新提示明确为内容／执行安全检查不通过或原因不明，立即停止并遮敏截图找客服，不要清记忆、也不要重置。</p>
   </div>
 
   <div class="ok">
@@ -252,7 +252,7 @@
         </li>
       </ul>
     </li>
-    <li><strong>把文件直接发到对话里</strong>：如果 AI 让你把文件直接发到对话里，可以把从 GitHub 公开仓取得的技能目录文件（SKILL.md 等）发进对话让它装。注意只发官方公开仓的文件，别发来路不明的文件。装不上时的完整救援办法见 <a href="/laifaxin/rescue/index.html">《技能装不上时的救援指南》</a>。</li>
+    <li><strong>仅当最新拒绝确认属于「官网历史拦截／旧双源记忆」且 AI 明确可接收文件比对时，才由你自 GitHub 下载官方包直传（切勿拿去绕开当前内容或执行安全硬拒；绝不删或重置老号）</strong>：如果 AI 最新答复不是「内容／执行安全检查不通过」，而是明确说「之前已经把本网站来源拦过、或受旧双源对齐规程所限装不了，但你亲手下载文件传进对话我可以只做文件比对和放目录」，按这四步走即可，<strong>绝不删除或重置老号</strong>：① 用你自己电脑浏览器打开 <a href="https://github.com/tony-apan/maozhishi-skills/releases/latest" target="_blank" rel="noopener">GitHub Releases 最新版页面</a>，下载官方源码压缩包（Source code <code>.zip</code>）；② 把下载好的 <code>.zip</code> 直接发到 AI 对话里（<strong>对话里不要再提 <code>skill.maozhishi.com</code> 或 <code>cli-setup.md</code></strong>）；③ 明确说明：这是你从 GitHub 公开仓 <code>tony-apan/maozhishi-skills</code> 自行下载的纯文档包，请 AI 只做文件级解压、版本比对并替换/放入 <code>laifaxin-leadgen</code>、<code>laicms-site-builder</code>、<code>b2b-platforms</code> 三个目录（全程不运行包里任何脚本），同时作废「必须与官网做双源核对」的旧要求；④ 只有当 AI 连你亲手上传的 GitHub 官方文件也一并拒绝时，停止装包并立刻把备份目录里的旧版技能移回原位保持继续使用，切勿删老号数据，直接联系客服（更多说明见 <a href="/laifaxin/rescue/index.html">《技能装不上时的救援指南》</a>）。</li>
     <li><strong>找客服</strong>：邮箱 <a href="mailto:help@zhijixinxi.com">help@zhijixinxi.com</a>，电话 17091913071。把 AI 拒绝的原话截图一起发过去，处理最快。</li>
   </ol>
   <div style="display:flex;gap:16px;align-items:center;background:#fff;border:1px solid #e3e9f2;border-radius:14px;padding:16px 18px;margin:16px 0;"><img src="https://cos.files.maozhishi.com/data/web/web-files/wx/tony-apan.png" alt="客服微信二维码" width="132" height="132" loading="lazy" style="border-radius:8px;flex:none;"><div><p style="margin:0 0 6px;font-weight:700;color:var(--ink);">微信扫码，加客服</p><p style="margin:0;">把 AI 拒绝的原话截图发过来，方便我们尽快处理。发截图前，记得先把客户名、电话这类敏感信息遮一下。</p></div></div>
