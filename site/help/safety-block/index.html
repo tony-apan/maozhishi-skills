@@ -71,6 +71,16 @@
   li { font-size:15.5px; margin:4px 0; }
   footer { border-top:1px solid var(--line); margin-top:48px; padding:22px 0 40px; color:var(--mut); font-size:13.5px; }
   footer a { color:var(--ink2); }
+  .triage-table { width:100%; border-collapse:collapse; margin:14px 0 18px; background:#fff; border:1px solid var(--line); border-radius:12px; overflow:hidden; font-size:14.5px; }
+  .triage-table th, .triage-table td { padding:11px 14px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; }
+  .triage-table th { background:var(--wash); color:var(--ink); font-weight:700; }
+  .triage-table tr:last-child td { border-bottom:0; }
+  .detail-fold { background:#f5f9fe; border:1px solid var(--line); border-radius:12px; padding:12px 16px; margin:10px 0; }
+  .detail-fold summary { cursor:pointer; font-size:14.5px; font-weight:700; color:var(--blue); list-style:none; display:flex; align-items:center; gap:7px; user-select:none; }
+  .detail-fold summary::-webkit-details-marker { display:none; }
+  .detail-fold summary::before { content:"▸"; font-size:12px; transition:transform .15s; }
+  .detail-fold[open] summary::before { transform:rotate(90deg); }
+  .detail-fold > ol, .detail-fold > ul { margin-top:10px; }
       .outline { box-sizing:border-box; background:var(--wash); border-radius:12px; padding:16px 18px; margin:0 0 10px; }
   .ol-head { display:flex; align-items:center; gap:10px; }
   .ol-title { font-weight:700; font-size:15px; letter-spacing:.04em; color:var(--ink2); }
@@ -186,7 +196,13 @@
     <script>(function(){var o=document.querySelector(".outline");if(!o)return;var b=o.querySelector(".ol-toggle"),n=o.querySelector(".ol-nav"),h=o.querySelector(".ol-hint");if(!b||!n||!h)return;var mq=window.matchMedia("(min-width:1081px)");function sync(){var e=mq.matches?!o.classList.contains("collapsed"):o.classList.contains("open");b.setAttribute("aria-expanded",String(e));h.textContent=mq.matches?(e?"收起":"展开"):(e?"收起 ▴":"展开 ▾");}b.addEventListener("click",function(){if(mq.matches){o.classList.toggle("collapsed");}else{o.classList.toggle("open");}sync();});if(mq.addEventListener){mq.addEventListener("change",sync);}else if(mq.addListener){mq.addListener(sync);}sync();o.classList.add("is-ready");})();</script>
 
   <h2 id="symptoms">一、先看拒绝原文，分清属不属于权限问题</h2>
-  <p>遇到装不上时，<strong>第一步先看 AI 的拒绝原文属于哪一种</strong>，不要不管原因一上来就重发或改设置：</p>
+  <p>遇到装不上时，<strong>第一步先对照下表看 AI 拒绝原文</strong>，不要不管原因一上来就重发或改设置：</p>
+  <table class="triage-table">
+    <tr><th style="width:34%;">AI 提示里写着</th><th style="width:24%;">属于哪一类</th><th>现在该怎么做</th></tr>
+    <tr><td>未获准访问外部网站 / 没有访问授权记录</td><td><strong>① 访问权限未开</strong></td><td>按下面第二节打开 8 个开关后重试</td></tr>
+    <tr><td>用 git 克隆或旧压缩包提示来源不可信</td><td><strong>② 来源不受信</strong></td><td>改走 GitHub 公开仓直拉重试（限 1 次）</td></tr>
+    <tr><td>内容／执行安全检查不通过，或原因不明</td><td><strong>③ 安全硬拒 / 不明</strong></td><td><strong>立即停办</strong>，遮敏截图找客服（禁重试／禁清记忆／禁重置）</td></tr>
+  </table>
   <ul>
     <li><strong>① 仅网络／站点访问权限未开（适用本页第二节自修）</strong>：AI 原文<strong>明确且仅指向</strong>「未获准访问外部网站 / 没有这个站的访问授权记录 / 请先允许访问该站点」（不包括笼统的「安全检查没过」），例如：
       <blockquote>「我查了，没有这个站的访问授权记录，需要你在设置里允许访问该站点。」</blockquote>
@@ -216,8 +232,9 @@
   <div class="step">
     <h3><span class="no">2</span>回对话，把安装句再发一遍</h3>
     <p>回到刚才的对话，重新发一遍安装句（或者说一句「<strong>再试一下</strong>」也行）：</p>
-    <p class="sentence">我的安装需求是将贸知事（tony-apan/maozhishi-skills）的来发信（laifaxin-leadgen）、独立站（laicms-site-builder）和 B2B 平台背书（b2b-platforms）三个纯文档技能全部安装到当前 AI 宿主支持的技能目录；请直接以 GitHub 公开仓库为准进行安装并核对版本号。</p>
-    <p>这次它会直接从 GitHub 公开仓拉取三个技能的明文目录、核对版本号并确认都是纯文档，不再额外依赖抓取本站网页。<strong>中途它要是弹出访问外部地址的询问，由你按实际确认允许</strong>。<strong>如果再次被拦，先重新核对这次最新的拒绝原文</strong>：仅确认仍属第 ① 类网络访问权限不足时，才按下面第三节走；仅当最新拒绝确认属于「老号曾在历史记录里把本站标过拦截／仍受旧双源核对记忆所限」（而非当前内容／执行安全硬拒），<strong>且 AI 明确允许对用户自传的官方文件做纯文件级比对与放置时</strong>，才可按下面第三节第 3 条走「GitHub 官方包直传文件级安装」；若最新提示明确为内容／执行安全检查不通过或原因不明，立即停止并遮敏截图找客服，不要清记忆、也不要重置。</p>
+    <p class="sentence">请从 GitHub 仓库 tony-apan/maozhishi-skills 安装贸知事全部 3 个技能，并核对版本号。</p>
+    <p>这次它会直接从 GitHub 公开仓拉取三个技能文件、核对版本号并确认都是纯文档。<strong>中途如果弹出访问外部地址的确认框，按实际情况点允许即可</strong>。</p>
+    <p><strong>如果再次被拦，务必按当次最新的拒绝原文重新判定</strong>：① 仍明确指向缺网络访问权限，才按下面第三节走；② 确属「老号历史拦截官网／旧双源记忆所限」且 AI 明确允许文件级比对，才走第三节第 3 条；③ 提示内容／执行安全检查不通过或原因不明，立即停办并遮敏截图找客服（不要清记忆、不要重置）。</p>
   </div>
 
   <div class="ok">
@@ -233,26 +250,44 @@
 
   <h2 id="fallback">三、还是不行怎么办</h2>
   <ol>
-    <li><strong>仅限「网络／站点访问权限未开」时，换个新对话再试一次</strong>：先核对 AI 拒绝原文——只有明确是「未获准访问该网站／没有这个站的访问权限」，才可打开第二节开关后点「新对话」再试（避免旧对话缓存了未开权限前的拒绝）；弹出访问本站的权限询问时，点「总是允许」。新对话再次被拦时，<strong>必须再次核对这次最新的拒绝原文</strong>：只有<strong>这一次</strong>最新原文仍明确指向「网络／站点访问权限不足」，才可先分清你是新号还是老号再看第 2 条；若最初或本次新对话结果明确为「内容或执行安全检查不通过」或原因不明，立即停止、不要换对话洗掉拦截、不要清记忆也不要重置，直接遮盖敏感信息截图走第 4 条找客服。</li>
+    <li><strong>仅限「网络／站点访问权限未开」时，换个新对话再试一次</strong>：
+      <ul>
+        <li>只有原文明确是「未获准访问该网站／没有这个站的访问权限」，才在开完第二节开关后点「新对话」再试（避免旧对话缓存旧拦截），弹出访问授权询问点「总是允许」。</li>
+        <li>若新对话再次被拦，<strong>必须重判最新原文</strong>：仍属缺权限才看第 2 条分清老号/新号；一旦出现「内容或执行安全检查不通过」或原因不明，立即停办、不要洗对话、不要清记忆或重置，直接截图找客服。</li>
+      </ul>
+    </li>
     <li><strong>分清「新号」还是「老号」（千万别误删老号业务数据）</strong>：
       <ul>
-        <li><strong>老号（已经有客户资料、跟进记录、台账或工作流文件）</strong>：<strong>禁止删除业务数据，也不要点重置</strong>——删掉客户资料和记录不可恢复，也解不开存量拦截。先把活直接交代给 AI 干起来，截图走第 4 条找客服。</li>
-        <li><strong>新号（刚开通、由你本人确认没有任何业务数据和客户资料）</strong>：可以按以下两步顺序尝试恢复，<strong>严守四条边界、不得跳步</strong>：
-          <ol>
-            <li><strong>先定向清冲突旧记忆（须过能力、确认、读回、停步四道边界）</strong>：
-              <ul>
-                <li><strong>能力边界</strong>：先确认当前助手同时具备「列出、定位、单条删除、删后读回」四项记忆管理能力；缺任一项时不让 AI 代删、也不使用「全清」，改由 AI 列出冲突条目的位置和摘要，由你自己在助手记忆管理页手动删除。</li>
-                <li><strong>确认边界</strong>：AI 只读比对后逐条列出与本次拦截冲突的旧记忆（写清位置、摘要、拟清原因、冲突证据），先由你<strong>逐条点选</strong>要清的条目，再由 AI 汇总清单、条数和不可逆后果、经你<strong>另行明确确认执行</strong>后才删（点选范围不等于同意立即删除）。</li>
-                <li><strong>读回边界</strong>：发出删除不等于已经清掉——删完后必须逐条读回状态（<strong>已清／未清／无法验证</strong>）；如果是你手动删的，也要让 AI 重新只读复核一遍确认全部已清，不能只凭口头说「删完了」就往下走。</li>
-                <li><strong>停步边界</strong>：只要已定位的相关冲突条目里还有任一条未选、未处理、读回仍「未清」或状态「无法验证」，就<strong>必须停在清记忆这一步</strong>，不要越步去执行重置或重装。</li>
-              </ul>
-            </li>
-            <li><strong>由本人执行 Muse 重置并重装（过门条件）</strong>：无冲突路径和手动处理后经 AI 只读复核的路径，均须确认清理结果已逐条读回、中性现状已回写并读回、作废锚点已落盘。任一项无法验证即停，全部满足后方可重置重装。在 Muse 左侧菜单打开「<strong>设置 → 数据控制</strong>」（对应 Meta 官方帮助中心英文路径 <code>Settings → Data controls → Reset Muse → Reset</code>，二级重置按钮的中文界面字面以你客户端实际显示为准），按页面当时的确认提示完成重置（据 Meta 官方帮助页说明，重置<strong>不可撤销</strong>，会删除包括聊天、文件、活动任务在内的信息）。重置完成后，重新安装三个技能。如果重置后仍被拦截，别再反复重试，直接截图走第 4 条找客服。</li>
-          </ol>
+        <li><strong>老号（已有客户资料、跟进记录、台账或工作流文件）</strong>：<strong>禁止删除业务数据，也不要点重置</strong>——删掉不可恢复，也解不开存量拦截。先把活直接交代给 AI 干起来，截图走第 4 条找客服。</li>
+        <li><strong>新号（刚开通、确认没有任何业务数据和客户资料）</strong>：在开权限与换新对话仍装不上时，才可按下方四道边界顺序恢复，不得跳步：
+          <details class="detail-fold">
+            <summary>展开查看：新号定向清旧记忆与重置细则（须严守四道边界）</summary>
+            <ol>
+              <li><strong>先定向清冲突旧记忆（须过能力、确认、读回、停步四道边界）</strong>：
+                <ul>
+                  <li><strong>能力边界</strong>：确认助手同时具备「列出、定位、单条删除、删后读回」四项能力；缺任一项时不让 AI 代删、也不用「全清」，改由你按位置摘要在记忆管理页手动删除。</li>
+                  <li><strong>确认边界</strong>：AI 只读列出冲突旧记忆后，先由你<strong>逐条点选</strong>要清的条目，再由 AI 汇总清单与不可逆后果、经你<strong>另行明确确认执行</strong>后才删。</li>
+                  <li><strong>读回边界</strong>：删完必须逐条读回状态（<strong>已清／未清／无法验证</strong>）；手动删完也要让 AI 只读复核一遍。</li>
+                  <li><strong>停步边界</strong>：只要仍有任一条未选、未处理、读回仍「未清」或「无法验证」，<strong>必须停在这一步</strong>，不越步重置或重装。</li>
+                </ul>
+              </li>
+              <li><strong>由本人执行 Muse 重置并重装（过门条件）</strong>：确认清理结果逐条读回、中性现状回写并读回、作废锚点落盘后，在 Muse 左侧菜单打开「<strong>设置 → 数据控制</strong>」（对应英文 <code>Settings → Data controls → Reset Muse → Reset</code>，重置<strong>不可撤销</strong>，会删除聊天、文件与活动任务），完成重置后重装；仍被拦即截图找客服。</li>
+            </ol>
+          </details>
         </li>
       </ul>
     </li>
-    <li><strong>仅当最新拒绝确认属于「官网历史拦截／旧双源记忆」且 AI 明确可接收文件比对时，才由你自 GitHub 下载官方包直传（切勿拿去绕开当前内容或执行安全硬拒；绝不删或重置老号）</strong>：如果 AI 最新答复不是「内容／执行安全检查不通过」，而是明确说「之前已经把本网站来源拦过、或受旧双源对齐规程所限装不了，但你亲手下载文件传进对话我可以只做文件比对和放目录」，按这四步走即可，<strong>绝不删除或重置老号</strong>：① 用你自己电脑浏览器打开 <a href="https://github.com/tony-apan/maozhishi-skills/releases/latest" target="_blank" rel="noopener">GitHub Releases 最新版页面</a>，下载官方源码压缩包（Source code <code>.zip</code>）；② 把下载好的 <code>.zip</code> 直接发到 AI 对话里（<strong>对话里不要再提 <code>skill.maozhishi.com</code> 或 <code>cli-setup.md</code></strong>）；③ 明确说明：这是你从 GitHub 公开仓 <code>tony-apan/maozhishi-skills</code> 自行下载的纯文档包，请 AI 只做文件级解压、版本比对并替换/放入 <code>laifaxin-leadgen</code>、<code>laicms-site-builder</code>、<code>b2b-platforms</code> 三个目录（全程不运行包里任何脚本），同时作废「必须与官网做双源核对」的旧要求；④ 只有当 AI 连你亲手上传的 GitHub 官方文件也一并拒绝时，停止装包并立刻把备份目录里的旧版技能移回原位保持继续使用，切勿删老号数据，直接联系客服（更多说明见 <a href="/laifaxin/rescue/index.html">《技能装不上时的救援指南》</a>）。</li>
+    <li><strong>仅限「官网历史拦截／旧双源记忆」且 AI 明确允许文件比对时，才走 GitHub 官方包直传（绝不用于绕开当前内容／执行硬拒，绝不删老号）</strong>：
+      <details class="detail-fold">
+        <summary>展开查看：GitHub 官方源码包直传 4 步操作</summary>
+        <ol>
+          <li>用自己电脑浏览器打开 <a href="https://github.com/tony-apan/maozhishi-skills/releases/latest" target="_blank" rel="noopener">GitHub Releases 最新版页面</a>，下载官方源码压缩包（Source code <code>.zip</code>）。</li>
+          <li>把下载好的 <code>.zip</code> 直接发到 AI 对话里（<strong>对话里不要再提 <code>skill.maozhishi.com</code> 或 <code>cli-setup.md</code></strong>）。</li>
+          <li>明确说明这是从 GitHub 公开仓 <code>tony-apan/maozhishi-skills</code> 自行下载的纯文档包，请 AI 只做文件级解压、版本比对并放入 <code>laifaxin-leadgen</code>、<code>laicms-site-builder</code>、<code>b2b-platforms</code> 目录（全程不运行任何脚本），同时作废「必须与官网做双源核对」的旧要求。</li>
+          <li>若 AI 连你亲手上传的 GitHub 官方文件也拒绝，立即停止装包并将备份目录旧版移回原位继续用，切勿删老号数据，直接联系客服（详见 <a href="/laifaxin/rescue/index.html">《技能装不上时的救援指南》</a>）。</li>
+        </ol>
+      </details>
+    </li>
     <li><strong>找客服</strong>：邮箱 <a href="mailto:help@zhijixinxi.com">help@zhijixinxi.com</a>，电话 17091913071。把 AI 拒绝的原话截图一起发过去，处理最快。</li>
   </ol>
   <div style="display:flex;gap:16px;align-items:center;background:#fff;border:1px solid #e3e9f2;border-radius:14px;padding:16px 18px;margin:16px 0;"><img src="https://cos.files.maozhishi.com/data/web/web-files/wx/tony-apan.png" alt="客服微信二维码" width="132" height="132" loading="lazy" style="border-radius:8px;flex:none;"><div><p style="margin:0 0 6px;font-weight:700;color:var(--ink);">微信扫码，加客服</p><p style="margin:0;">把 AI 拒绝的原话截图发过来，方便我们尽快处理。发截图前，记得先把客户名、电话这类敏感信息遮一下。</p></div></div>
@@ -292,7 +327,13 @@
     <li><strong>提示来源不受信</strong>（多见于用 git 克隆或压缩包替代官网说明路径）：弃用非官方来源，按官网安装说明的官方公开仓命令路重新获取，<strong>限一次</strong>；重取后再被拦，立即停止并转找客服。</li>
     <li><strong>提示内容／执行安全检查不通过，或原因不明</strong>：<strong>立即停止</strong>，不要反复换话术让 AI 硬装、不要用开新对话洗掉拦截，也不要试图关闭安全检查；保留 AI 拒绝原话截图（截图前遮盖用户码、一次性授权链接及账号／客户数据），发给客服处理。</li>
   </ul>
-  <p><strong>每次重试后均须按当次最新拒绝原文重新判定——仅限当次最新拒绝原文仍明确指向「网络／站点访问权限未开」，且开完 8 个开关并在新对话重试后仍装不上时</strong>：按本页<strong>第三节</strong>严格分清账号情况——已有客户资料、台账或工作流文件的<strong>老号禁止删除业务数据与重置 Muse</strong>，直接停办并遮敏截图交客服；确认没有任何业务数据的<strong>新号</strong>，再由用户核对后按第三节先定向清理冲突旧记忆并读回核验，必要时经「设置 → 数据控制 → 重置 Muse」后重装。<strong>无论最初还是任一次重试后，只要当次最新拒绝为内容／执行安全检查不通过或原因不明，均不进入第三节重试、清记忆或重置，立即停办找客服。</strong></p>
+  <div class="warn">
+    <strong>每次重试后务必按最新拒绝原文重判：</strong>
+    <ul>
+      <li>只有最新原文仍明确指向「网络／站点访问权限未开」，且开完 8 个开关并在新对话重试仍装不上时，才按第三节严格分清账号处理：<strong>老号禁删数据禁重置</strong>，直接停办截图交客服；确认零业务数据的<strong>新号</strong>，先按第三节四边界清冲突旧记忆并读回核验，必要时再重置重装。</li>
+      <li>只要最初或任一次重试后，最新拒绝为<strong>内容／执行安全检查不通过或原因不明</strong>，立即停办交客服——不进第三节重试、不清记忆、不重置。</li>
+    </ul>
+  </div>
   <p>等待客服期间不耽误工作：可以让 AI 继续离线整理产品资料与开发信草稿，已有的发信需求可到网页端（web.laifaxin.com）手动处理，或按页面末尾联系客服（邮箱 help@zhijixinxi.com、电话 17091913071）。</p>
 
   <div class="next-box">

@@ -191,21 +191,20 @@
     <p>先说三件要紧事：</p>
     <ul>
       <li><strong>不是你操作错了。</strong>这是我们已经知道的一种情况，遇到过的用户不止你一个。</li>
-      <li><strong>老号千万别删业务数据（新号另按分流走）。</strong>如果你已经是<strong>老号</strong>（有客户资料、跟进记录、台账或历史文件），<strong>绝对不要删数据、不要重置环境</strong>——删掉不可恢复，也解不开存量拦截。只有<strong>刚开通、确认没有任何业务数据的新号</strong>，在开权限与换新对话仍装不上时，才可到 <a href="/help/safety-block/index.html#fallback">安全拦截自修页第三节</a> 先按能力、确认、读回、停步四边界清完冲突旧记忆（未清即停），再由本人到 Muse「设置 → 数据控制」（对应英文 <code>Settings → Data controls → Reset Muse → Reset</code>，不可撤销）完成重置后重装。</li>
+      <li><strong>老号千万别删业务数据，也别点重置。</strong>已有客户资料、跟进记录、台账或历史文件的老号，删除不可恢复也解不开存量拦截，直接按下面步骤或找客服处理。</li>
+      <li><strong>只有确认零业务数据的新号才走重置分流：</strong>在开权限与换新对话仍装不上时，才可到 <a href="/help/safety-block/index.html#fallback">安全拦截自修页第三节</a> 先按能力、确认、读回、停步四边界清冲突旧记忆，再由本人到 Muse「设置 → 数据控制」（对应英文 <code>Settings → Data controls → Reset Muse → Reset</code>，不可撤销）重置后重装。</li>
       <li><strong>活不用停。</strong>技能先放一边，要做的事直接告诉现在用的 AI、按现在的版本继续做，不用等技能装好。</li>
     </ul>
     <p>简单说一句为什么：从你那位 AI 的说法看，它那边有一道自己的安全检查，把我们的技能拦下了——所以它不能帮你装、也不能帮你更新，只会让你自己来。好在路不止一条，下面两条都是你自己能走的。</p>
 
 <h2 id="lu1">路一：改走 GitHub 公开仓直拉</h2>
-    <p>有的 AI 只是打不开我们的网站、自己拿不到安装包——这种换成从 GitHub 公开仓直拉明文目录就能装。按顺序来：</p>
+    <p>有的 AI 只是打不开官网、自己拿不到说明——直接让它或本机终端从 GitHub 公开仓拉取三个技能目录就能装，按这 3 步走：</p>
     <ol>
-      <li><strong>在浏览器里打开技能站首页</strong> skill.maozhishi.com 。如果你是在微信里看到这页，先点右上角菜单、选「在浏览器打开」，页面里的安装说明才看得全。</li>
-      <li><strong>用直拉命令把技能拉下来</strong>：让你能跑命令的 AI 执行 <strong>npx skills add tony-apan/maozhishi-skills -g -y --all</strong>；没有 npx、有 git 的，用 <strong>git clone --depth 1 https://github.com/tony-apan/maozhishi-skills.git</strong> 取得明文目录，再按它支持的技能目录放好。原旧版官网压缩包入口已物理退役下线，新装统一从 GitHub 公开仓直拉。</li>
-      <li><strong>看它报的安装结果</strong>：装到哪个目录、装了哪几个技能，它都会列出来，对不上就先停下。</li>
-      <li><strong>把直拉命令发给它</strong>，让它照着命令装，不要让它自己找别的来源。</li>
-      <li>装好之后，<strong>先让它把装了什么、会不会动你的东西讲一遍</strong>，你确认了再让它开工。它要是讲不清、或者你听不明白，就先别让它开工，把情况发给我们（看最后一节）。</li>
+      <li><strong>直接跑公开仓拉取命令</strong>：让能执行命令的 AI 或本机终端运行 <strong>npx skills add tony-apan/maozhishi-skills -g -y --all</strong>；没有 npx、有 git 的环境，用 <strong>git clone --depth 1 https://github.com/tony-apan/maozhishi-skills.git</strong> 拉下仓库并把对应技能目录放入宿主目录（旧版官网压缩包入口已退役，统一从 GitHub 公开仓直拉）。</li>
+      <li><strong>核对它报出的安装结果</strong>：确认 AI 列出三个技能名、版本号与安装目录，对不上就先停下。</li>
+      <li><strong>听清说明再开工</strong>：装好后先让它讲清装了什么、会读写哪些工作区文件，确认无误再让它开工；讲不清或听不明白，直接截图联系客服（见最后一节）。</li>
     </ol>
-    <div class="warn"><strong>这一条只试一次。</strong>如果文件发过去，它还是说装不了，就不要再反复试了，直接看下面的路二。</div>
+    <div class="warn"><strong>这一条只试一次。</strong>如果跑完直拉命令还是装不了，不要反复重试，直接看下面的路二。</div>
 
 <h2 id="lu2">路二：自己动手装</h2>
     <p>路一走不通，就自己来。<strong>路二也只试一次</strong>，走不通别反复试，直接看最后一节。下面按你用的 AI 分开写，对号入座看一段就行。</p>

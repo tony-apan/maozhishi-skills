@@ -73,6 +73,13 @@
   figcaption { text-align:center; color:var(--mut); font-size:14px; margin-top:8px; }
   .warn { background:#fdf1e7; border-left:5px solid var(--org); color:var(--ink2); }
   .note strong, .warn strong { color:var(--ink); }
+  .flow-4 { display:grid; grid-template-columns:repeat(4, 1fr); gap:10px; margin:18px 0 6px; }
+  .f4-item { background:#f4f8fd; border:1px solid var(--line); border-radius:12px; padding:12px 14px; }
+  .f4-item b { display:inline-block; font-size:12px; color:var(--blue); background:#fff; border:1px solid var(--line); border-radius:999px; padding:1px 8px; margin-bottom:4px; }
+  .f4-item span { display:block; font-size:14px; font-weight:700; color:var(--ink); }
+  .f4-item small { display:block; font-size:12.5px; color:var(--mut); line-height:1.5; margin-top:2px; }
+  .sample-quote { background:#f6f9fd; border-left:4px solid var(--blue); border-radius:10px; padding:12px 16px; margin:12px 0; font-family:ui-serif,Georgia,serif; font-size:15px; color:var(--ink); }
+  @media (max-width:760px) { .flow-4 { grid-template-columns:1fr 1fr; } }
   .faq dt { font-weight:800; color:var(--ink); margin-top:1.3em; }
   .faq dd { color:var(--ink2); margin:.3em 0 0; }
   .next { display:block; background:#fff; border:2px solid var(--ink); border-radius:16px; padding:24px 28px 20px; text-decoration:none; color:var(--ink); box-shadow:7px 7px 0 rgba(12,31,48,.9); margin-top:52px; transition:transform .15s, box-shadow .15s; }
@@ -185,6 +192,12 @@
     </div>
     <script>(function(){var o=document.querySelector(".outline");if(!o)return;var b=o.querySelector(".ol-toggle"),n=o.querySelector(".ol-nav"),h=o.querySelector(".ol-hint");if(!b||!n||!h)return;var mq=window.matchMedia("(min-width:1081px)");function sync(){var e=mq.matches?!o.classList.contains("collapsed"):o.classList.contains("open");b.setAttribute("aria-expanded",String(e));h.textContent=mq.matches?(e?"收起":"展开"):(e?"收起 ▴":"展开 ▾");}b.addEventListener("click",function(){if(mq.matches){o.classList.toggle("collapsed");}else{o.classList.toggle("open");}sync();});if(mq.addEventListener){mq.addEventListener("change",sync);}else if(mq.addListener){mq.addListener(sync);}sync();o.classList.add("is-ready");})();</script>
     <article>
+<div class="flow-4" aria-label="精发四步节奏">
+  <div class="f4-item"><b>第 1 步</b><span>备齐三件小事</span><small>改发件名、认准系统通道</small></div>
+  <div class="f4-item"><b>第 2 步</b><span>找客与六看背调</span><small>找相似同行、查事实不做假</small></div>
+  <div class="f4-item"><b>第 3 步</b><span>写信与先验邮箱</span><small>75–125 词一客一信，无效不发</small></div>
+  <div class="f4-item"><b>第 4 步</b><span>3 / 7 / 14 天跟进</span><small>自动算账、收到退订立刻停</small></div>
+</div>
 <h2 id="prep">发送前：先办三件小事</h2>
     <h3>一、先把发件人名称改好</h3>
     <p>对方在收件箱里先看到的是发件人名称。来发信的默认名称是「laifaxin」，不改的话，客户看到的就是这个平台名。开工第一件事：</p>
@@ -282,7 +295,9 @@
       <tr><td>❌ Best SUP Factory in China!!!</td><td>自夸＋感叹号，对方看不出跟自己有什么关系——最典型的标题党</td></tr>
       <tr><td>❌ Cooperation Opportunity</td><td>空泛，谁都能用、说了等于没说，点开率垫底</td></tr>
     </table>
-    <p>首句同理（虚构示例）：「Noticed your 2026 inflatable range went live last week — the 11' touring board is usually the first to sell out before the season starts.」先摆事实（新品上周上线），再点麻烦（旺季前先卖断的偏偏是主力款）——对方会觉得你真做过功课。</p>
+    <p>首句同理（虚构示例）：</p>
+    <blockquote class="sample-quote">“Noticed your 2026 inflatable range went live last week — the 11' touring board is usually the first to sell out before the season starts.”</blockquote>
+    <p>先摆事实（新品上周上线），再点麻烦（旺季前先卖断的偏偏是主力款）——对方一眼就知道你真做过功课。</p>
     <h3>写信的其他底线</h3>
     <ul>
       <li><strong>首封先给你看</strong>：首封和小样先过你的目、你点头才发；跟进信由 AI 按你确认过的规则自动写、自动发，发送前 AI 会自检（查禁发、查状态、查额度），你随时能喊停。第一次先挑几家小样试发，看送达、退信、回复都正常，再按排期放量。</li>
@@ -334,7 +349,12 @@
     <ol>
       <li><strong>先按你的余额，小量跑起来</strong>：量是余额定的，不是拍脑袋定的。先按你现在的点数余额定一个实际发送量、从小量开始逐步爬坡；余额不足当天停发并在日报里报告，<strong>不许目标空转烧钱</strong>。缺口会明示提醒你充值，充不充你定。</li>
       <li><strong>目标先摆出来</strong>：默认目标是每天发送 <strong>1,000 封</strong>经背调的开发信起步（走系统通道）。效果好，AI 会问你要不要再提量，提量同样先算账、你确认了才提。</li>
-      <li><strong>账怎么算</strong>：发送点（群发成功 1 点/封，现行参照——1,000 封/天约合每月 30,000 封，发送点约 3 万点起）＋保存点（新公司邮箱，有效 2 点/个，另计）＋验证点（见验邮箱一节）。对照你每月能领的：个人版 3,000 点、企业版 8,000 点（现行口径，领取时以权益页当时显示为准）——离千封档差得远，真要跑这个量级得靠加油包补（现行参照：1,000 元＝100,000 点）。这笔账 AI 在建任务前会逐项算给你看，以平台账单口径为准。</li>
+      <li><strong>账怎么算</strong>（建任务前 AI 会按平台口径逐项算清给你确认）：
+        <ul>
+          <li><strong>消耗项</strong>：发送点（群发成功 1 点/封，按 1,000 封/天 ≈ 每月 30,000 封估算约 3 万点起）＋保存点（新公司邮箱有效 2 点/个，另计）＋验证点（单次 ≤10 个免费，超出按验证额度/点数）。</li>
+          <li><strong>每月领取与缺口</strong>：个人版每月约 3,000 点、企业版约 8,000 点（以权益页实时显示为准）；若跑千封档需配合加油包补充（现行参照：1,000 元＝100,000 点）。</li>
+        </ul>
+      </li>
       <li><strong>装好时就把任务建上</strong>：在 Muse 里建一个每日定时任务。不建，第二天不会自动跑，全自动就断链了——所以安装和开工时 AI 会带着你当场建好，并回读确认任务在位；次日没产出日报，就按没启用处理、提醒你处理。自动跑不等于乱发：任务是你点头后才建的，跟进信到点前由 AI 看最新情况现写、自检后自动发，新信写好先在日报里给你看，异常先停再报。</li>
       <li><strong>每天的执行顺序是固定的</strong>：先同步回复和退订、执行停发 → 再处理到期跟进 → 最后做新开发和发送。周末也跑找客、背调、写信和日报，实际发送仍按对方市场的工作日来。</li>
       <li><strong>背调分两层保产能</strong>：种子层做深背调（全套六看），扩展层做快速背调（官网存活与相关性、邮箱验证、禁发名单、发送前四查，最低核验清单一道不少）。只有深背调的信才叫「精准」，日报里分层报数，不注水。</li>

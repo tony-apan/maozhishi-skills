@@ -78,6 +78,14 @@
   .next { display:block; background:#fff; border:2px solid var(--ink); border-radius:16px; padding:24px 28px 20px; text-decoration:none; color:var(--ink); box-shadow:7px 7px 0 rgba(12,31,48,.9); margin-top:52px; transition:transform .15s, box-shadow .15s; }
   .routes { margin-top:52px; }
   .routes .next { margin-top:0; }
+  .list-fold { margin:16px 0; border:1px solid var(--line); border-radius:14px; background:#fff; overflow:hidden; }
+  .list-fold summary { cursor:pointer; padding:14px 18px; background:var(--wash); font-size:17px; font-weight:800; color:var(--ink); list-style:none; display:flex; align-items:center; gap:8px; user-select:none; }
+  .list-fold summary::-webkit-details-marker { display:none; }
+  .list-fold summary::before { content:"▸"; font-size:13px; color:var(--blue); transition:transform .15s; }
+  .list-fold[open] summary::before { transform:rotate(90deg); }
+  .list-fold summary span { margin-left:auto; font-size:12.5px; font-weight:600; color:var(--mut); }
+  .list-fold-body { padding:14px 18px; }
+  .list-fold-body > table:first-child { margin-top:0; }
   .routes .next + .next { margin-top:22px; }
   @media (min-width:1081px) { .routes { display:grid; grid-template-columns:1fr 1fr; gap:22px; } .routes .next + .next { margin-top:0; } }
   .next:hover { transform:translate(-2px,-2px); box-shadow:9px 9px 0 rgba(12,31,48,.9); }
@@ -284,8 +292,10 @@
       <tr><td><strong>中国制造网 Made-in-China</strong>（made-in-china.com）</td><td>中国供应商卖向全球，工业品、机械类尤其对口</td><td>免费会员默认 20 条产品（官方口径，未确认）；发产品前要先传营业执照审核（官方口径，未确认）</td><td>第一步手机短信验证，用你自己的大陆手机号</td></tr>
       <tr><td><strong>SupplierGo</strong>（suppliergo.com）</td><td>全球买家，中国供应商为主，全品类</td><td>免费档可发 100 个产品（群友实测）；有真实长尾个案：注册后 6 年没打理，累计收到 6 个询盘、成交 1 个整柜（个案，不代表普遍效果）</td><td>官网写免费即时注册，群友实测中国公司可注册并上架；验证要素以页面当时显示为准</td></tr>
     </table>
-    <h3>二、可以顺手铺（22 家）</h3>
-    <table>
+    <details class="list-fold">
+      <summary>二、可以顺手铺（22 家）<span>有空再补 · 点击展开</span></summary>
+      <div class="list-fold-body">
+        <table>
       <tr><th>平台</th><th>主要市场</th><th>免费档</th><th>注册要点</th></tr>
       <tr><td><strong>ExportersIndia</strong>（exportersindia.com）</td><td>印度为主，面向全球</td><td>免费会员可加 400 个产品（官方口径，未确认；这是平台的说法，不等于有效果）</td><td>手机号必填，认不认中国号还没确认，没有 +86 就先跳过</td></tr>
       <tr><td><strong>Allbiz</strong>（all.biz）</td><td>俄罗斯、独联体，外加 90 个国家</td><td>有免费档，数量未公布（官方口径，未确认）</td><td>邮箱注册，点邮件里的确认链接激活</td></tr>
@@ -309,9 +319,13 @@
       <tr><td><strong>B2Brazil 家族</strong>（b2brazil.com，另有四国分站）</td><td>巴西为主，一套账号覆盖五国</td><td>有免费档，数量未公布（官方口径，未确认）</td><td>手机号必填（选中国自动 +86）；公司执照号也是必填，填你营业执照上的统一社会信用代码，不要编</td></tr>
       <tr><td><strong>HiSupplier</strong>（hisupplier.com）</td><td>中国供应商卖向全球，工业品、原材料比较多</td><td>有免费档，数量未公布（官方口径，未确认）</td><td>电话和手机都必填，写死了中国 +86——正好用你自己的大陆手机号和公司电话；不用营业执照</td></tr>
       <tr><td><strong>Echemi</strong>（echemi.com）</td><td>全球化工行业（中国运营）</td><td>有免费档，数量未公布（官方口径，未确认）</td><td>第二步手机号必填，区号可选 +86、用你自己的号；只适合化工品类</td></tr>
-    </table>
-    <h3>三、观望（19 家）</h3>
-    <table>
+        </table>
+      </div>
+    </details>
+    <details class="list-fold">
+      <summary>三、观望（19 家）<span>先放一放 · 点击展开</span></summary>
+      <div class="list-fold-body">
+        <table>
       <tr><th>平台</th><th>主要市场</th><th>免费档</th><th>观望原因</th></tr>
       <tr><td><strong>Kompass</strong>（kompass.com）</td><td>全球 60 多个国家（官方口径，未确认）的企业目录</td><td>有免费档，数量未公布；免费能不能发产品，官方两处说法对不上，还没确认</td><td>先等免费发产品的口径确认了再说，只建主页背书价值有限</td></tr>
       <tr><td><strong>BizVibe</strong>（bizvibe.com）</td><td>全球，偏企业数据和采购需求</td><td>有免费档，额度没写明</td><td>注册第二步是「填付款信息」——性质没确认之前，不要往里填卡</td></tr>
@@ -332,15 +346,21 @@
       <tr><td><strong>IndiaMART</strong>（indiamart.com）</td><td>印度，主要面向印度本土卖家</td><td>有免费档，数量未公布</td><td>第一步就强制印度手机号收短信验证码，中国号码过不了</td></tr>
       <tr><td><strong>Impexly</strong>（impexly.com）</td><td>全球 100 多个国家（官方口径，未确认）</td><td>有免费档，数量未公布（官方口径，未确认）；常见问题里称完全免费</td><td>网站的安全证书已经过期、打不开，平台也很新，等它把证书修好再说</td></tr>
       <tr><td><strong>Market Link Africa</strong>（marketlinkafrica.com）</td><td>非洲对全球</td><td>有免费档，数量未公布（官方口径，未确认）；官网写了免费加入、免费上架</td><td>网站打不开，注册要求还没摸清，等它修好再看</td></tr>
-    </table>
-    <h3>四、先别碰（12 家）</h3>
-    <p>下面这些就别花时间了，分三种情况：</p>
-    <ul>
-      <li><strong>要收费才能发产品</strong>：阿里巴巴国际站（中国供应商开店走付费会员，一年约 3 万起）、敦煌网 DHgate（先交平台使用费才能上货）、IndoTrading（海外供应商通道 900 美元／年起，没有免费档）、HKTDC Sourcing（没查到普通供应商免费自助发品的现行官方说法）。</li>
-      <li><strong>已经关门或暂停</strong>：SoloStocks（网站已经变成别人的承接页，平台不存在了）、BDTDC（网站已经变成域名出售页）、eWorldTrade（域名被美国执法部门查封）、JETRO e-Venue（官方公告临时停止服务，没有恢复日期）。</li>
-      <li><strong>只收当地公司，中国公司注册不了</strong>：ThomasNet（只收北美本地公司）、tradeKorea（卖家只限韩国公司）、Taiwantrade（只限台湾供应商）、Xtiende（注册第一步就要智利税号）。</li>
-    </ul>
-    <p>另外还有一批连清单都没进的：有的只对买家免费、有的免费会员根本发不了产品、有的只有社交媒体上在宣传、官网拿不出免费条款——遇到生面孔平台，先按这份清单的标记习惯核对一遍再动手。</p>
+        </table>
+      </div>
+    </details>
+    <details class="list-fold">
+      <summary>四、先别碰（12 家）<span>避坑名单 · 点击展开</span></summary>
+      <div class="list-fold-body">
+        <p style="margin-top:0;">下面这些就别花时间了，分三种情况：</p>
+        <ul>
+          <li><strong>要收费才能发产品</strong>：阿里巴巴国际站（中国供应商开店走付费会员，一年约 3 万起）、敦煌网 DHgate（先交平台使用费才能上货）、IndoTrading（海外供应商通道 900 美元／年起，没有免费档）、HKTDC Sourcing（没查到普通供应商免费自助发品的现行官方说法）。</li>
+          <li><strong>已经关门或暂停</strong>：SoloStocks（网站已经变成别人的承接页，平台不存在了）、BDTDC（网站已经变成域名出售页）、eWorldTrade（域名被美国执法部门查封）、JETRO e-Venue（官方公告临时停止服务，没有恢复日期）。</li>
+          <li><strong>只收当地公司，中国公司注册不了</strong>：ThomasNet（只收北美本地公司）、tradeKorea（卖家只限韩国公司）、Taiwantrade（只限台湾供应商）、Xtiende（注册第一步就要智利税号）。</li>
+        </ul>
+        <p>另外还有一批连清单都没进的：有的只对买家免费、有的免费会员根本发不了产品、有的只有社交媒体上在宣传、官网拿不出免费条款——遇到生面孔平台，先按这份清单的标记习惯核对一遍再动手。</p>
+      </div>
+    </details>
 
 <h2 id="faq">常见问题</h2>
     <dl class="faq">
