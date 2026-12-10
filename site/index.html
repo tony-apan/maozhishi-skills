@@ -69,12 +69,16 @@
   .p-label { font-size:16px; font-weight:800; color:var(--ink); letter-spacing:.01em; white-space:nowrap; }
   .p-badge { font-size:12px; font-weight:700; color:var(--blue-d); background:var(--sky); border-radius:999px; padding:4px 11px; white-space:nowrap; }
   .install-block { display:flex; flex-direction:column; gap:8px; }
-  .install-block + .install-block { margin-top:16px; }
+  .install-primary { background:linear-gradient(180deg, #eef6ff 0%, #f5faff 100%); border:1.5px solid #9dc6f5; border-radius:14px; padding:15px 16px; box-shadow:0 8px 20px -14px rgba(23,112,203,.32); gap:10px; }
+  .ib-title-main { display:inline-flex; align-items:center; gap:7px; flex-wrap:wrap; font-size:14px; font-weight:800; color:var(--ink); }
+  .rec-tag { font-size:11px; font-weight:700; color:#fff; background:var(--blue); border-radius:999px; padding:2px 8px; line-height:1.4; letter-spacing:.02em; }
+  .install-primary .one-line { background:#fff; border:1px solid #d5e6fa; border-radius:10px; padding:13px 15px; font-size:15px; font-weight:600; line-height:1.7; color:var(--ink); }
+  .cmd-block { margin-top:14px; gap:6px; }
   .ib-head { display:flex; align-items:center; justify-content:space-between; gap:12px; }
-  .ib-title { font-size:12.5px; font-weight:700; color:var(--mut); letter-spacing:.02em; }
-  .cmd-inline { display:flex; align-items:center; gap:8px; background:#10243a; color:#e6f1fb; border-radius:12px; padding:9px 10px 9px 14px; }
-  .cmd-prompt { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:12px; font-weight:700; color:#6ab0f3; user-select:none; flex:none; }
-  .cmd-inline code { flex:1; min-width:0; overflow-x:auto; white-space:nowrap; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:11.5px; line-height:1.5; scrollbar-width:thin; }
+  .ib-title { font-size:12px; font-weight:600; color:var(--mut); letter-spacing:.02em; }
+  .cmd-inline { display:flex; align-items:center; gap:8px; background:#f5f7fa; border:1px solid #e2e8f0; color:#1e293b; border-radius:10px; padding:7px 8px 7px 12px; }
+  .cmd-prompt { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:12px; font-weight:700; color:#94a3b8; user-select:none; flex:none; }
+  .cmd-inline code { flex:1; min-width:0; overflow-x:auto; white-space:nowrap; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:11.5px; line-height:1.5; color:#1e293b; scrollbar-width:thin; }
   .install-links { display:flex; align-items:center; flex-wrap:wrap; gap:8px; margin-top:18px; padding-top:14px; border-top:1px solid var(--line2); font-size:13px; }
   .install-links .help-chip { display:inline-flex; align-items:center; gap:5px; padding:5px 12px; border-radius:999px; font-size:12.5px; font-weight:700; line-height:1.4; text-decoration:none; transition:background .15s, border-color .15s, transform .15s; }
   .install-links .help-chip:hover { text-decoration:none; transform:translateY(-1px); }
@@ -124,9 +128,9 @@
   /* copy buttons / safe note / report extras (review fix) */
   .copy-btn { appearance:none; background:var(--blue); color:#fff; border:0; border-radius:999px; font-size:15px; font-weight:700; letter-spacing:.04em; padding:12px 26px; min-height:44px; cursor:pointer; box-shadow:0 10px 22px -10px rgba(23,112,203,.5); transition:background .15s; }
   .copy-btn:hover { background:var(--blue-d); }
-  .copy-btn.ib-btn { display:inline-flex; align-items:center; gap:5px; font-size:13px; padding:6px 14px; min-height:32px; box-shadow:0 6px 14px -8px rgba(23,112,203,.55); white-space:nowrap; }
-  .copy-btn.ghost { background:rgba(255,255,255,.12); color:#fff; border:1px solid rgba(255,255,255,.22); border-radius:8px; font-size:12.5px; padding:5px 12px; min-height:30px; box-shadow:none; white-space:nowrap; flex:none; }
-  .copy-btn.ghost:hover { background:rgba(255,255,255,.22); }
+  .copy-btn.ib-btn { display:inline-flex; align-items:center; gap:5px; font-size:13px; padding:7px 16px; min-height:34px; box-shadow:0 8px 16px -8px rgba(23,112,203,.55); white-space:nowrap; }
+  .copy-btn.ghost { background:#fff; color:#475569; border:1px solid #cbd5e1; border-radius:7px; font-size:12px; padding:5px 11px; min-height:28px; box-shadow:none; white-space:nowrap; flex:none; }
+  .copy-btn.ghost:hover { background:#f8fafc; border-color:#94a3b8; color:#0f172a; }
   .copy-row { margin-top:12px; }
   .qbox { margin-top:12px; }
   .qtop { display:flex; justify-content:flex-end; margin-bottom:8px; }
@@ -395,10 +399,10 @@
           <span class="p-label">快速安装</span>
           <span class="p-badge">开源免费 · 3 个技能</span>
         </div>
-        <div class="install-block">
+        <div class="install-block install-primary">
           <div class="ib-head">
-            <span class="ib-title">方式一 · 发给 AI 助手</span>
-            <button type="button" class="copy-btn ib-btn" data-copy-from="#heroSentence" data-done-text="已复制 ✓"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span class="cb-t">复制</span></button>
+            <span class="ib-title-main">方式一 · 发给 AI 助手 <span class="rec-tag">新手推荐</span></span>
+            <button type="button" class="copy-btn ib-btn" data-copy-from="#heroSentence" data-done-text="已复制 ✓"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span class="cb-t">一键复制</span></button>
           </div>
           <p class="one-line" id="heroSentence">请从 GitHub 仓库 tony-apan/maozhishi-skills 安装贸知事全部 3 个技能，并核对版本号。</p>
         </div>
