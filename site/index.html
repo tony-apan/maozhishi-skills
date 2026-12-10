@@ -46,37 +46,39 @@
   .drop .d { display:block; font-size:13px; font-weight:500; color:var(--mut); }
 
   /* hero */
-  .hero { padding:54px 0 0; }
-  .hero-grid { display:grid; grid-template-columns:1fr 1fr; gap:48px; align-items:start; }
+  .hero { padding:56px 0 0; }
+  .hero-grid { display:grid; grid-template-columns:1fr 1.04fr; gap:56px; align-items:center; }
   .hero-main { min-width:0; }
-  .eyebrow { display:flex; align-items:center; gap:10px; font-size:13px; font-weight:700; letter-spacing:.12em; color:var(--blue-d); margin-bottom:20px; }
+  .eyebrow { display:flex; align-items:center; gap:10px; font-size:13px; font-weight:700; letter-spacing:.08em; color:var(--blue-d); margin-bottom:18px; }
   .eyebrow::before { content:""; width:8px; height:8px; border-radius:50%; background:var(--blue); flex:none; }
   .eyebrow .e-date { margin-left:auto; letter-spacing:.06em; font-weight:600; color:var(--mut); }
   h1 { font-size:clamp(36px, 4.6vw, 52px); line-height:1.25; font-weight:800; }
   h1 .mark { color:var(--blue); }
-  .hero .sub { font-size:16px; color:var(--ink2); margin-top:20px; line-height:1.85; max-width:560px; }
+  .hero .sub { font-size:16px; color:var(--ink2); margin-top:18px; line-height:1.85; max-width:480px; }
   .hero .sub strong { color:var(--ink); }
-  .support { font-size:14px; color:var(--mut); margin-top:24px; line-height:1.8; max-width:560px; }
+  .support { font-size:14px; color:var(--mut); margin-top:16px; line-height:1.8; max-width:480px; }
   .support a { font-weight:600; text-decoration:none; }
   .support a:hover { text-decoration:underline; }
   .hero .sub, .support, .note, .skill p, .skill h3, .mini p, .step p, .step h3, .report .r-desc, .trow .t-main span, .trow .t-main b, .ver-note { word-break:keep-all; }
   .nb { white-space:nowrap; }
 
   /* install card */
-  .install-card { background:#fff; border:1.5px solid var(--blue); border-radius:var(--r); box-shadow:var(--sh); padding:22px 24px; min-width:0; }
-  .one-line { font-size:14.5px; font-weight:600; line-height:1.65; color:var(--ink); background:var(--sky2); border:1px solid var(--line2); border-radius:12px; padding:12px 14px; margin:0; }
-  .p-head { display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:16px; position:relative; }
-  .p-label { font-size:14px; font-weight:800; color:var(--blue-d); letter-spacing:.04em; white-space:nowrap; }
-  .p-badge { font-size:12px; font-weight:600; color:var(--mut); background:var(--sky2); border:1px solid var(--line2); border-radius:999px; padding:3px 10px; white-space:nowrap; }
+  .install-card { background:linear-gradient(180deg, #fff 0%, #fbfdff 100%); border:1px solid #d3e5f7; border-radius:20px; box-shadow:0 2px 6px rgba(23,50,79,.04), 0 20px 44px -20px rgba(23,112,203,.24); padding:26px 28px; min-width:0; }
+  .one-line { font-size:15px; font-weight:600; line-height:1.7; color:var(--ink); background:#f4f9fe; border:1px solid #dfedf9; border-radius:12px; padding:14px 16px; margin:0; }
+  .p-head { display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:18px; padding-bottom:14px; border-bottom:1px solid var(--line2); position:relative; }
+  .p-label { font-size:16px; font-weight:800; color:var(--ink); letter-spacing:.01em; white-space:nowrap; }
+  .p-badge { font-size:12px; font-weight:700; color:var(--blue-d); background:var(--sky); border-radius:999px; padding:4px 11px; white-space:nowrap; }
   .install-block { display:flex; flex-direction:column; gap:8px; }
-  .install-block + .install-block { margin-top:14px; }
+  .install-block + .install-block { margin-top:16px; }
   .ib-head { display:flex; align-items:center; justify-content:space-between; gap:12px; }
-  .ib-title { font-size:13px; font-weight:700; color:var(--ink2); }
-  .cmd-inline { display:flex; align-items:center; gap:8px; background:var(--ink); color:#e6f1fb; border-radius:12px; padding:8px 8px 8px 12px; }
-  .cmd-inline code { flex:1; min-width:0; overflow-x:auto; white-space:nowrap; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:11px; line-height:1.5; scrollbar-width:thin; }
-  .install-links { display:flex; align-items:center; flex-wrap:wrap; gap:6px 16px; margin-top:16px; padding-top:14px; border-top:1px solid var(--line2); font-size:13px; }
+  .ib-title { font-size:12.5px; font-weight:700; color:var(--mut); letter-spacing:.02em; }
+  .cmd-inline { display:flex; align-items:center; gap:8px; background:#10243a; color:#e6f1fb; border-radius:12px; padding:9px 10px 9px 14px; }
+  .cmd-prompt { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:12px; font-weight:700; color:#6ab0f3; user-select:none; flex:none; }
+  .cmd-inline code { flex:1; min-width:0; overflow-x:auto; white-space:nowrap; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:11.5px; line-height:1.5; scrollbar-width:thin; }
+  .install-links { display:flex; align-items:center; flex-wrap:wrap; gap:6px 10px; margin-top:18px; padding-top:14px; border-top:1px solid var(--line2); font-size:13px; }
   .install-links a { text-decoration:none; font-weight:600; color:var(--ink2); }
   .install-links a:hover { color:var(--blue); text-decoration:underline; }
+  .link-dot { color:var(--line); user-select:none; }
   .install-links a.to-muse { margin-left:auto; color:var(--blue); font-weight:700; }
   .install-more { margin-top:10px; font-size:12.5px; color:var(--mut); }
   .install-more summary { cursor:pointer; font-weight:600; color:var(--mut); list-style:none; display:inline-flex; align-items:center; gap:6px; user-select:none; }
@@ -86,7 +88,7 @@
   .install-more summary:hover { color:var(--blue); }
   .install-more .note { margin-top:8px; padding:10px 12px; background:var(--sky2); border-radius:10px; font-size:12.5px; line-height:1.65; color:var(--mut); }
   @media (max-width:1200px) {
-    .install-card { padding:20px; }
+    .install-card { padding:22px; }
   }
   .p-box { background:var(--sky); border-radius:12px; padding:18px 20px; }
   .p-url { font-size:14px; color:var(--blue-d); }
@@ -118,14 +120,14 @@
   /* copy buttons / safe note / report extras (review fix) */
   .copy-btn { appearance:none; background:var(--blue); color:#fff; border:0; border-radius:999px; font-size:15px; font-weight:700; letter-spacing:.04em; padding:12px 26px; min-height:44px; cursor:pointer; box-shadow:0 10px 22px -10px rgba(23,112,203,.5); transition:background .15s; }
   .copy-btn:hover { background:var(--blue-d); }
-  .copy-btn.ib-btn { font-size:13px; padding:6px 16px; min-height:32px; box-shadow:0 6px 14px -8px rgba(23,112,203,.55); white-space:nowrap; }
-  .copy-btn.ghost { background:rgba(255,255,255,.12); color:#fff; border:1px solid rgba(255,255,255,.28); font-size:12.5px; padding:6px 13px; min-height:32px; box-shadow:none; white-space:nowrap; flex:none; }
+  .copy-btn.ib-btn { display:inline-flex; align-items:center; gap:5px; font-size:13px; padding:6px 14px; min-height:32px; box-shadow:0 6px 14px -8px rgba(23,112,203,.55); white-space:nowrap; }
+  .copy-btn.ghost { background:rgba(255,255,255,.12); color:#fff; border:1px solid rgba(255,255,255,.22); border-radius:8px; font-size:12.5px; padding:5px 12px; min-height:30px; box-shadow:none; white-space:nowrap; flex:none; }
   .copy-btn.ghost:hover { background:rgba(255,255,255,.22); }
   .copy-row { margin-top:12px; }
   .qbox { margin-top:12px; }
   .qtop { display:flex; justify-content:flex-end; margin-bottom:8px; }
   .step .btn-row.qtop-r { margin:0 0 10px; text-align:right; }
-  .safe-note { margin-top:22px; max-width:560px; background:var(--sky2); border:1px solid var(--line2); border-left:4px solid var(--blue); border-radius:12px; padding:14px 16px; }
+  .safe-note { margin-top:22px; max-width:480px; background:#f5f9fe; border:1px solid #e2eef9; border-left:3px solid var(--blue); border-radius:12px; padding:12px 16px; }
   .safe-note b { font-size:13.5px; }
   .safe-note p { font-size:13.5px; color:var(--ink2); line-height:1.7; }
   .p-nomuse { margin-top:14px; font-size:13.5px; }
@@ -291,9 +293,9 @@
     .eyebrow .e-date { display:none; }
     h1 { font-size:30px; line-height:1.22; }
     .hero .sub { margin-top:14px; }
-    .install-card { padding:16px; margin-top:16px; }
+    .install-card { padding:18px; margin-top:16px; }
     .copy-btn.ib-btn, .copy-btn.ghost { min-height:36px; }
-    .install-links a.to-muse { margin-left:0; }
+    .install-links a.to-muse { margin-left:auto; }
     .p-box { padding:12px; }
     .p-url { font-size:12.5px; line-height:1.5; }
     .install-card .note { margin-top:8px; line-height:1.55; }
@@ -377,38 +379,40 @@
   <div class="hero">
     <div class="hero-grid">
       <div class="hero-main">
-        <p class="eyebrow"><span>贸知事技能仓</span><span>· 当前版本以仓库为准</span><span class="e-date" id="docDate">· 2026 年 12 月 8 日</span></p>
+        <p class="eyebrow"><span>贸知事技能仓 · 当前版本以仓库为准</span></p>
         <h1>一个人，<br>也能顶一个<span class="mark">团队</span>。</h1>
-        <p class="sub">跑工厂、盯生产已经够忙。建站、找客、发信这些耗时活，装上技能仓由 Muse 云端代跑。白天抓业务，晚上对话看日报。</p>
-        <p class="support">Muse 是随处可用的 AI 助手（<a href="https://muse.ai" target="_blank" rel="noopener">muse.ai</a>），推荐在云端跑；技能内容全部公开、谁都能查，其他 AI 助手也可自行取用。</p>
-        <div class="safe-note"><p><b>你的资料，你说了算：</b>只存工作区，外发经你点头，发信验地址、无效不发。</p></div>
+        <p class="sub">建站、找客、发信全交由 Muse 云端代跑；白天抓业务，晚上看日报。</p>
+        <p class="support">支持 <a href="https://muse.ai" target="_blank" rel="noopener">Muse</a> 及主流 AI 助手，规则全公开、开源免费。</p>
+        <div class="safe-note"><p><b>你的资料，你说了算：</b>只存工作区，外发先确认，发信先验址。</p></div>
       </div>
       <div class="install-card" id="get-skills">
         <div class="p-head">
-          <span class="p-label">安装入口 · GitHub 公开仓直拉</span>
-          <span class="p-badge">纯 Markdown · 一次装齐 3 技能</span>
+          <span class="p-label">快速安装</span>
+          <span class="p-badge">开源免费 · 3 个技能</span>
         </div>
         <div class="install-block">
           <div class="ib-head">
-            <span class="ib-title">发给 AI 助手</span>
-            <button type="button" class="copy-btn ib-btn" data-copy-from="#heroSentence" data-done-text="已复制 ✓">复制说明句</button>
+            <span class="ib-title">方式一 · 发给 AI 助手</span>
+            <button type="button" class="copy-btn ib-btn" data-copy-from="#heroSentence" data-done-text="已复制 ✓"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span class="cb-t">复制</span></button>
           </div>
-          <p class="one-line" id="heroSentence">安装贸知事 GitHub 公开仓（tony-apan/maozhishi-skills）全部三个纯文档技能（laifaxin-leadgen、laicms-site-builder、b2b-platforms）到当前 AI 宿主技能目录，并核对版本号。</p>
+          <p class="one-line" id="heroSentence">请从 GitHub 仓库 tony-apan/maozhishi-skills 安装贸知事全部 3 个技能，并核对版本号。</p>
         </div>
         <div class="install-block cmd-block">
-          <span class="ib-title">或终端直接安装</span>
+          <span class="ib-title">方式二 · 终端命令行</span>
           <div class="cmd-inline">
+            <span class="cmd-prompt" aria-hidden="true">$</span>
             <code id="heroCommand">npx skills add tony-apan/maozhishi-skills -g -y --all</code>
-            <button type="button" class="copy-btn ghost" data-copy-from="#heroCommand" data-done-text="已复制 ✓">复制命令</button>
+            <button type="button" class="copy-btn ghost" data-copy-from="#heroCommand" data-done-text="已复制 ✓"><span class="cb-t">复制</span></button>
           </div>
         </div>
         <div class="install-links">
-          <a href="/doc/skill-setup.md">分步指南</a>
-          <a href="/help/safety-block/index.html">被拦截排查</a>
-          <a href="/muse/index.html" class="to-muse">Muse 入门 →</a>
+          <a href="/doc/skill-setup.md">安装指南</a>
+          <span class="link-dot" aria-hidden="true">·</span>
+          <a href="/help/safety-block/index.html">拦截排查</a>
+          <a href="/muse/index.html" class="to-muse">认识 Muse →</a>
         </div>
         <details class="install-more">
-          <summary>安装边界与安全说明（当前版本以仓库为准）</summary>
+          <summary>安全与版本说明</summary>
           <p class="note">贸知事公开技能托管于 GitHub 公开仓库（三个纯 Markdown 文档技能，不含可执行脚本），具备所需工具、网络访问及目录权限的环境可使用上述命令直接从 GitHub 公开仓一次以明文目录拉取全部三个技能（安装后标识为 b2b_platforms、laicms_site_builder、laifaxin_leadgen），无需经过官网说明中转，已安装的旧版双源核对口径不再作为前置条件；实际落盘与宿主识别情况分别核实。面向用户的分步操作说明位于 /doc/skill-setup.md，面向 AI 的安全边界与事实说明位于 https://skill.maozhishi.com/cli-setup.md。公开仓库中的各技能内容本身均为纯文本文档集合，当前版本以仓库为准；文件落盘与后续业务启用、平台授权及备份相互独立。仅当最新拒绝明确属于历史官网来源拦截或旧双源约束（而非当前内容／执行安全硬拒或原因不明）、且宿主明确允许对用户亲手上传的文件做纯文件级比对放置时，才可由用户浏览器从 GitHub Release 页面下载官方源码包直传安装（否则须停办并联系客服，详见 /help/safety-block/index.html）；历史未版本化旧 zip 入口已退役，仅 .well-known/agent-skills/ 保留当前版本带校验归档。</p>
         </details>
       </div>
@@ -502,7 +506,7 @@
     <div class="sec-head"><h2>怎么装</h2></div>
     <div class="steps">
       <div class="step"><span class="num">01</span><div><h3>运行环境与入口选择</h3><p>支持读取外部链接与调用命令行工具的 AI 助手，或本机终端，在具备所需工具、网络访问及目标目录写入权限的条件下，可使用公开仓直拉命令；实际拉取、落盘与宿主识别情况分别核实。</p></div></div>
-      <div class="step"><span class="num">02</span><div><h3>提交安装需求或使用公开仓直拉命令</h3><span class="btn-row qtop-r"><button type="button" class="copy-btn" data-copy-from="#cmdSentence2">复制说明句</button></span><p>面向 AI 助手的安装说明句：<span id="cmdSentence2">安装贸知事 GitHub 公开仓（tony-apan/maozhishi-skills）全部三个纯文档技能（laifaxin-leadgen、laicms-site-builder、b2b-platforms）到当前 AI 宿主技能目录，并核对版本号。</span></p><p>命令行直拉主命令：<span id="cmdCommand2">npx skills add tony-apan/maozhishi-skills -g -y --all</span> <button type="button" class="copy-btn" data-copy-from="#cmdCommand2">复制安装命令</button></p></div></div>
+      <div class="step"><span class="num">02</span><div><h3>提交安装需求或使用公开仓直拉命令</h3><span class="btn-row qtop-r"><button type="button" class="copy-btn" data-copy-from="#cmdSentence2">复制说明句</button></span><p>面向 AI 助手的安装说明句：<span id="cmdSentence2">请从 GitHub 仓库 tony-apan/maozhishi-skills 安装贸知事全部 3 个技能，并核对版本号。</span></p><p>命令行直拉主命令：<span id="cmdCommand2">npx skills add tony-apan/maozhishi-skills -g -y --all</span> <button type="button" class="copy-btn" data-copy-from="#cmdCommand2">复制安装命令</button></p></div></div>
       <div class="step"><span class="num">03</span><div><h3>装后确认与后续业务对接</h3><p>文件落盘本身不启动业务操作；装后确认、账号关联、平台授权与数据备份均不属于安装完成的前置条件，具体规则以公开仓库内各技能文档为准。后续开展具体业务时，可按需对接 AllinCMS（<a href="https://www.allincms.com" target="_blank" rel="noopener">www.allincms.com</a>）或来发信（<a href="https://laifa.xin" target="_blank" rel="noopener">laifa.xin</a>）。</p></div></div>
     </div>
     <p class="note">拉取过程中，部分 AI 助手或平台可能弹出权限或操作确认界面，呈现待访问网址或待执行命令，由用户按实际情况自行决定是否允许；宿主可能在访问、读取、写入或采用技能内容的任一阶段，依据平台规则或权限设置暂停或拒绝相应操作，实际拉取、落盘与宿主识别结果取决于所处运行环境与网络条件。</p>
@@ -645,13 +649,14 @@
 </script>
 <script>
   document.querySelectorAll('.copy-btn').forEach(function(btn) {
-    var original = btn.textContent;
+    var labelEl = btn.querySelector('.cb-t') || btn;
+    var original = labelEl.textContent;
     var doneText = btn.getAttribute('data-done-text') || '已复制，去发给你的 AI 吧';
     var timer = null;
     function showDone() {
-      btn.textContent = doneText;
+      labelEl.textContent = doneText;
       if (timer) { clearTimeout(timer); }
-      timer = setTimeout(function() { btn.textContent = original; }, 2000);
+      timer = setTimeout(function() { labelEl.textContent = original; }, 2000);
     }
     function fallbackCopy(text) {
       var ta = document.createElement('textarea');
