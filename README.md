@@ -19,7 +19,7 @@
 复制下面这句话，发给 [Muse](https://muse.ai) 或其他支持技能的 AI 助手：
 
 ```text
-请从 GitHub 仓库 tony-apan/maozhishi-skills 安装贸知事全部 3 个技能，并核对版本号。
+请联网看 GitHub 仓库 tony-apan/maozhishi-skills 最新版（别用旧记录），装齐贸知事全部 3 个技能并核对版本号。
 ```
 
 ### 方式二 · 终端命令行直拉
