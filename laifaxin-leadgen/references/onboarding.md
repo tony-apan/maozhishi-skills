@@ -1,4 +1,4 @@
-<!-- 包内文件版本标识：laifaxin-leadgen v1.7.4 -->
+<!-- 包内文件版本标识：laifaxin-leadgen v1.7.5 -->
 # 装机引导、授权对接、4A 启动链与绑箱指南（onboarding）
 
 本文件覆盖从装包验收、三方向选线、自动装 `laifaxin-agent`、云端直达授权、4A 资料建档与预算到绑定自有邮箱的全流程规则。
@@ -13,9 +13,9 @@
 ```yaml
 repo: tony-apan/laifaxin-agent
 file: laifaxin/scripts/laifaxin.py
-version: v6.1.51
-sha256: f86ccc016fc0983f5bf7a07053f102b7031a25af231a9ae3984809e1e918c6ad
-bytes: 63547
+version: v6.1.52
+sha256: 95e1c625836722484ad259e93b376da36f8fcfa252b88b034a18e3baf10c3b4c
+bytes: 64850
 ```
 
 ---

@@ -1,6 +1,17 @@
 {
-  "latest": "2.0.4",
+  "latest": "2.0.5",
   "releases": [
+    {
+      "version": "2.0.5",
+      "date": "2026-12-11",
+      "skills": {
+        "laifaxin-leadgen": "1.7.5",
+        "laicms-site-builder": "3.3.1",
+        "b2b-platforms": "1.3.0"
+      },
+      "summary": "来发信 1.7.5＋laifaxin-agent v6.1.52 闭环收口 Muse 1.7.4 全量复测 3 待核项与客群隔离：z7pvkp 实测锁定 /clues/rating-task-stop（返回 success:true 且切为 paused，删除需先 abort）使台账增至 97 项 verified+frozen；v6.1.52 客户端硬拦 /contacts/black/domain-save 缺失 _id 与 /mails/mails-address-black 非 MailScope 键（单测 12/12 过）；明确写入 domains-list 传 keyword 精确反查 customerBlackDomain 及推演客群（SEGMENT_LIMIT=100）须建独立推演产品并测后 delete 清理",
+      "renames": []
+    },
     {
       "version": "2.0.4",
       "date": "2026-12-11",

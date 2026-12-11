@@ -18,9 +18,9 @@
   {
    "name": "laifaxin-leadgen",
    "description": "用于协助外贸用户通过来发信完成目标买家推演找客、保存建档、AI 评分、写信、系统通道一对一精发与群发跟进及询盘监测回流；优先使用官方来发信 Agent 客户端通道，网页端用于授权及账号设置。",
-   "digest": "sha256:b4f23190585cc7d8f116d8dcc152801dfffd21a5b5d2e08673e6dc67d51dae41",
+   "digest": "sha256:ba5788a3cec30b25774f647aa79d94f1797bd1536dc94a5f6d37922180314d56",
    "type": "archive",
-   "url": "https://skill.maozhishi.com/.well-known/agent-skills/laifaxin-leadgen-v1.7.4.zip"
+   "url": "https://skill.maozhishi.com/.well-known/agent-skills/laifaxin-leadgen-v1.7.5.zip"
   }
  ]
 }
