@@ -1,4 +1,4 @@
-<!-- 包内文件版本标识：laifaxin-leadgen v1.7.2 -->
+<!-- 包内文件版本标识：laifaxin-leadgen v1.7.3 -->
 # 开工卡 · 来发信外贸获客
 
 本卡为每次唤醒与开工的自检入口；详细引导、授权与装包流程见 `references/onboarding.md`。
@@ -22,11 +22,11 @@
 
 | 检查项目 | 查验内容与接口真源 | 非正常时去向 |
 |---|---|---|
-| ① 连接与凭据 | 查当前环境配置目录（`~/.config/laifaxin-skill/` 或 `LAIFAXIN_CONFIG_DIR`）是否有有效凭据并调 `POST /account/current` 回读账号、工作空间与有效期 | 无有效连接 → 先核当前云端浏览器能力，按 `references/onboarding.md` 第 3 节云端直达 `api.laifaxin.com` 授权 |
+| ① 连接与凭据 | 查当前环境配置目录（`~/.config/laifaxin-skill/` 或 `LAIFAXIN_CONFIG_DIR`）是否有有效凭据：从 `laifaxin.py status` 读回 `authorized_workspace` 与 OAuth 凭据到期 `expires_at`（**不拿 `vipTime` 当凭据到期**），并从 `POST /account/current` 读回账号、`vipTime`（会员到期）与 `creditCount`（通用点数总余额） | 无有效连接或 `expires_at` 已过期 → 先核当前云端浏览器能力，按 `references/onboarding.md` 第 3 节云端直达 `api.laifaxin.com` 授权 |
 | ② 身份与自动扣点 | `POST /benefits/refine-data` 回读 `vip`、`isOrg`、今日/本月已用与 `monthlyAutoCharge` 开关，并核对工作流程文件授权清单 | SVIP 开关未开且需续看 → 按 `references/leadgen.md` 查看额度闭环先征求点选确认 |
-| ③ 点数余额与发件身份 | `POST /expenses/give-status`＋`POST /tasks/mass-count`＋`POST /mailbox/sender-list`（仅触发自有邮箱路线时查 `/mails/accounts-list`） | 余额不足 → 核算 `点数预算卡` 提示补购 |
+| ③ 点数余额与发件身份 | 拆分核对三项真源：① 通用总余额 `/account/current.creditCount`；② 月赠桶 `/expenses/give-status`（`creditCount`/`verifyCount` 为 `null` 或 `0` 仅代表本期赠送桶状态，不代表总余额为零）；③ 发信预算 `POST /tasks/mass-count`（`mode` 为字符串）＋ 发件身份 `POST /mailbox/sender-list`（`{"current":1,"pageSize":20,"filter":{},"sort":{}}`；仅触发自有邮箱路线时查 `/mails/accounts-list`） | 总余额不足目标量 → 核算 `点数预算卡` 提示补购 |
 
 ## 4. 一行开工结论
 
 在对话桌面用一行明确说明当前状态（细节记录至本地日志，用户需要时展开）：
-- `✅ 开工校验通过，账号与额度状态正常。`（或分别标注：`🔐 模式已选、待授权` / `⚠️ 授权已核实，模式未生效，待补〈具体项目〉` / `⚠️ 开工提醒：<事项>` / `🚨 开工异常：<异常点与下一步>`）
+- `✅ 开工校验通过，账号与额度状态正常。`（统一三态登记：`模式已选、待授权` / `授权已核实、模式未生效` / `已生效`；异常时另标注 `⚠️ 开工提醒：<事项>` / `🚨 开工异常：<异常点与下一步>`）

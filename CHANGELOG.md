@@ -9,7 +9,7 @@ owner: 贸知事
 
 # 版本说明
 
-当前仓库版本：**2.0.2**（版本号按随版更新；版本判定与更新核对以公开仓 `release-manifest.json` 及各技能 `SKILL.md` 文件头 `version` 字段为准，本文件仅作人工阅读版本说明，不参与更新判定；各模块版本号见下表）
+当前仓库版本：**2.0.3**（版本号按随版更新；版本判定与更新核对以公开仓 `release-manifest.json` 及各技能 `SKILL.md` 文件头 `version` 字段为准，本文件仅作人工阅读版本说明，不参与更新判定；各模块版本号见下表）
 
 - **官方公开仓库（唯一对外发布与分发源）**：https://github.com/tony-apan/maozhishi-skills
 - 贸知事技能仓的唯一对外官方发布与更新源为上述公开仓库（`tony-apan/maozhishi-skills`）。任何 skill 的安装与更新只认该公开仓库的正式发布版本与官方版本元数据，不从搜索结果、第三方文章或其他未登记地址拉取（配套的来发信官方 Agent 工具包独立托管于官方公开仓库 `https://github.com/tony-apan/laifaxin-agent`）。
@@ -19,8 +19,12 @@ owner: 贸知事
 | Skill | 版本 | 状态 | 审查记录 |
 | --- | --- | --- | --- |
 | laicms-site-builder（LaiCMS 建站） | 3.3.1 | 已发布（2026-12-10） | 沿用 v3.3.1 独立建站规范 |
-| laifaxin-leadgen（来发信获客） | 1.7.2 | 已发布（2026-12-11） | v1.7.2：与 `laifaxin-agent v6.1.50` 确立清晰分工——补全 CLI `--execute`/上传/状态调用模板、精确展开全部业务端点（消除通配符，补全自动扣点/月领/推演保存/标签/AI 评分/黑名单）、梳理主键与双轨命名对照、标明 `verify_status="unkown"` 服务端字面拼写及 `mail-open` 标已读副作用，并还原报错翻译与 `ai_hint` 处置表（历史沿革见 HISTORY.md） |
+| laifaxin-leadgen（来发信获客） | 1.7.3 | 已发布（2026-12-11） | v1.7.3：对齐 `laifaxin-agent v6.1.51` 与 90 项实测锁定真值——改 `"parent": ""` 消除 `mails-list` 524 与截断、补全 `FilterCondition` CN 排除示例、`refine/company-rating` 先扣后退与 `id` 主键、双产品 ID／双余额／`expires_at` 隔离、`/sequences/contacts-status-change` 硬停、6 态 `verify_status`、`S1-1b` 与云端 VM 直装入口，并补全 KI-10 兜底与统计口径边界（历史沿革见 HISTORY.md） |
 | b2b-platforms（B2B 平台背书） | 1.3.0 | 已发布（2026-12-10） | 沿用 v1.3.0 平台背书规范 |
+
+## 整仓 2.0.3 — 2026-12-11
+
+- 来发信获客 `1.7.3`：完成 155 项审计范围端点台账中 **96 项实测锁定**（P0/P1 待验项已全清零）与 `/benefits/refine-data` 查看额度规则（按当日去重后独立查询页次 `+1`，同条件同页重复/同域名复查/`similar-list`/422 为 `+0`），同步 `laifaxin-agent v6.1.51` 护栏（`gzip`＋流式上限解压＋`chunked`/`Content-Length` `incomplete_read` 校验、`filters[].field` 无条件硬拦、必填与 `_id` 校验、`status` 返回 `expires_at`）；修正 `mails-list` `filter.parent: ""`、`company-rating` `returnCount` 净消耗口径、`account/current` 与 `give-status` 双余额拆分、新号 `/mailbox/sender-list`、6 态 `verify_status`、`S1-1b` 首轮选种子与云端容器 VM 授权入口，并补齐统计边界与 KI-10 兜底。建站 `3.3.1`、B2B 背书 `1.3.0` 内容不变。
 
 ## 整仓 2.0.2 — 2026-12-11
 

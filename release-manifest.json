@@ -1,6 +1,17 @@
 {
-  "latest": "2.0.2",
+  "latest": "2.0.3",
   "releases": [
+    {
+      "version": "2.0.3",
+      "date": "2026-12-11",
+      "skills": {
+        "laifaxin-leadgen": "1.7.3",
+        "laicms-site-builder": "3.3.1",
+        "b2b-platforms": "1.3.0"
+      },
+      "summary": "来发信 1.7.3＋laifaxin-agent v6.1.51 审计核验范围真值入库与故障修复：基于测试工作区 z7pvkp 对 155 项审计范围端点中 96 项实测锁定（P0/P1 待验全清零，母仓台账机检护航），并实测厘清 /benefits/refine-data 按当日去重独立查询页次 +1、同条件重复/similar-list/422 为 +0；修复 /mails/mails-list 传 \"parent\":\"/\" 触发 524 与响应流中途截断（gzip＋流式上限解压＋chunked/Content-Length incomplete_read 校验）、/refine/company-list filters[].field 全拦截（含混传）与 FilterCondition 模板、/refine/company-rating 先扣后退净消耗口径与 id 主键、双产品 ID（product_id vs id）、双余额（account/current vs give-status）与 expires_at/vipTime 严格拆分、/sequences/contacts-status-change 硬停、6 态 verify_status、.cn 拒收样本与 S1-1b，并同步收口 P-009/P-011/P-030 补记一/P-032/P-036–P-041",
+      "renames": []
+    },
     {
       "version": "2.0.2",
       "date": "2026-12-11",
