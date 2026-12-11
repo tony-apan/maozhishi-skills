@@ -1,4 +1,4 @@
-<!-- 包内文件版本标识：laifaxin-leadgen v1.7.5 -->
+<!-- 包内文件版本标识：laifaxin-leadgen v1.7.6 -->
 # 官方 Agent 接口映射、调用法与排障速查（api-guide）
 
 本文件给出来发信官方 Agent 客户端的 CLI 调用模板、按获客业务链路整理的精确端点映射、主键与字段防混用表、常见报错翻译及 R29 禁重提边界。全量 417 接口完整参数与契约转换统一以独立官方包 `tony-apan/laifaxin-agent` 随包的 `SKILL.md`、`references/workflows.md`、`laifaxin/references/api-params.md`、`laifaxin/references/api-catalog.json`、`laifaxin/references/contracts/` 与 `laifaxin.py describe` 为基准真源。
