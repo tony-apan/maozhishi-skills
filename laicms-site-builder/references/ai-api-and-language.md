@@ -80,5 +80,5 @@ owner: 贸知事
 
 ## 五、依据
 
-- 官方教程：《绑定 AI API》https://www.allincms.com/docs/launch/ai-api-configuration ；《开启网站多语言》https://www.allincms.com/docs/launch/site-languages（要点摘要见 `references/allincms-docs-index.md`）。
+- 官方教程：《绑定 AI API》https://www.allincms.com/docs/launch/ai-api-configuration ；《开启网站多语言》https://www.allincms.com/docs/launch/site-languages（要点摘要见 `allincms-docs-index.md`）。
 - 第三节的站群策略是本技能的定版立场（Tony 2026-11-17 定），官方文档只中立介绍多语言功能，两者不冲突：功能怎么用照官方流程；用不用、什么时候用，先按本技能的策略建议。

@@ -1,11 +1,11 @@
 ---
 name: laicms_site_builder
-version: 3.3.1
+version: 3.3.2
 status: active
 description: 用于协助外贸企业或个人使用 LaiCMS（AllinCMS）搭建和维护独立站、上架产品、撰写 SEO/GEO 文章、美化页面、绑定域名、接入 GA4/GSC 数据及每日运营更新。
 doc_id: laicms-skill
 title: LaiCMS 建站技能
-updated: 2026-12-10
+updated: 2026-12-11
 owner: 贸知事
 ---
 
@@ -17,7 +17,8 @@ owner: 贸知事
 
 - **开工卡**：`start-card.md` 为每次开工入口（先核对工作流程文件、按需更新版本、汇报当前状态）。
 - **装后引导与三方向选择**：首次使用或重新确认工作范围见 `references/onboarding-flow.md`，新手图解见 `references/beginner-guide.md`。
-- **建站施工与内容规范**：12 步建站全流程、产品事实底稿、文章写作、美化验收与测试交付见 `references/site-build.md`。
+- **建站施工与页面验收**：12 步建站全流程、产品规格、B2B 合格站与 11 模块结构、平台 18 条实测避坑及 6 套记录模板见 `references/site-build.md`。
+- **文章写作与质量审计**：痛点六格与 10 项元数据、篇幅地板、五段结构、五阶段 CTA/内链、配图做图、四维质检与两轮自审及接口上传边界见 `references/article-writing.md`。
 - **域名绑定与数据接入**：全服务商 DNS 解析规则、GA4 衡量 ID、GSC 验证及每日指标统计见 `references/domain-analytics.md`。
 - **日常运营与迁移维护**：工作区 7 层结构、每日文章爬坡、社媒分发、日报与异常报警、换号迁移及版本检查见 `references/daily-ops.md`。
 - **专项标准参考**：

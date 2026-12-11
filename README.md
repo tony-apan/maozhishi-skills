@@ -5,7 +5,7 @@
 **一个人，也能顶一个外贸团队。**<br>
 开源免费的外贸 AI 技能集——把建独立站、找海外客户、写开发信、铺 B2B 平台背书写成纯 Markdown 说明书，交给 AI 照着跑。
 
-[![技能仓 v2.0.5](https://img.shields.io/badge/%E6%8A%80%E8%83%BD%E4%BB%93-v2.0.5-1770cb?style=flat-square)](VERSION) [![建站技能 v3.3.1](https://img.shields.io/badge/%E5%BB%BA%E7%AB%99%E6%8A%80%E8%83%BD-v3.3.1-177a4c?style=flat-square)](laicms-site-builder/SKILL.md) [![来发信 v1.7.5](https://img.shields.io/badge/%E6%9D%A5%E5%8F%91%E4%BF%A1-v1.7.5-0ea5e9?style=flat-square)](laifaxin-leadgen/SKILL.md) [![B2B 背书 v1.3.0](https://img.shields.io/badge/B2B%20%E8%83%8C%E4%B9%A6-v1.3.0-64748b?style=flat-square)](b2b-platforms/SKILL.md)
+[![技能仓 v2.0.6](https://img.shields.io/badge/%E6%8A%80%E8%83%BD%E4%BB%93-v2.0.6-1770cb?style=flat-square)](VERSION) [![建站技能 v3.3.2](https://img.shields.io/badge/%E5%BB%BA%E7%AB%99%E6%8A%80%E8%83%BD-v3.3.2-177a4c?style=flat-square)](laicms-site-builder/SKILL.md) [![来发信 v1.7.5](https://img.shields.io/badge/%E6%9D%A5%E5%8F%91%E4%BF%A1-v1.7.5-0ea5e9?style=flat-square)](laifaxin-leadgen/SKILL.md) [![B2B 背书 v1.3.0](https://img.shields.io/badge/B2B%20%E8%83%8C%E4%B9%A6-v1.3.0-64748b?style=flat-square)](b2b-platforms/SKILL.md)
 
 [官网首页](https://skill.maozhishi.com/) · [📖 分步安装指南](https://skill.maozhishi.com/setup/index.html) · [🚀 新手入门](https://skill.maozhishi.com/start/index.html) · [🛡️ 被拦截排查](https://skill.maozhishi.com/help/safety-block/index.html)
 

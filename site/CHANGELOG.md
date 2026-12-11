@@ -9,7 +9,7 @@ owner: 贸知事
 
 # 版本说明
 
-当前仓库版本：**2.0.5**（版本号按随版更新；版本判定与更新核对以公开仓 `release-manifest.json` 及各技能 `SKILL.md` 文件头 `version` 字段为准，本文件仅作人工阅读版本说明，不参与更新判定；各模块版本号见下表）
+当前仓库版本：**2.0.6**（版本号按随版更新；版本判定与更新核对以公开仓 `release-manifest.json` 及各技能 `SKILL.md` 文件头 `version` 字段为准，本文件仅作人工阅读版本说明，不参与更新判定；各模块版本号见下表）
 
 - **官方公开仓库（唯一对外发布与分发源）**：https://github.com/tony-apan/maozhishi-skills
 - 贸知事技能仓的唯一对外官方发布与更新源为上述公开仓库（`tony-apan/maozhishi-skills`）。任何 skill 的安装与更新只认该公开仓库的正式发布版本与官方版本元数据，不从搜索结果、第三方文章或其他未登记地址拉取（配套的来发信官方 Agent 工具包独立托管于官方公开仓库 `https://github.com/tony-apan/laifaxin-agent`）。
@@ -18,9 +18,13 @@ owner: 贸知事
 
 | Skill | 版本 | 状态 | 审查记录 |
 | --- | --- | --- | --- |
-| laicms-site-builder（LaiCMS 建站） | 3.3.1 | 已发布（2026-12-10） | 沿用 v3.3.1 独立建站规范 |
+| laicms-site-builder（LaiCMS 建站） | 3.3.2 | 已发布（2026-12-11） | v3.3.2：完整回补独立站写文章、18 条实测避坑、首页 11 模块、B2B 清单、6 套记录模板与 AI「且」归因，历史沿革见 HISTORY.md |
 | laifaxin-leadgen（来发信获客） | 1.7.5 | 已发布（2026-12-11） | v1.7.5：对齐 `laifaxin-agent v6.1.52`，实测锁定 `/clues/rating-task-stop` 并补齐 `domain-save`/`MailScope`/`keyword` 反查与推演客群隔离清理规范，历史沿革见 HISTORY.md |
 | b2b-platforms（B2B 平台背书） | 1.3.0 | 已发布（2026-12-10） | 沿用 v1.3.0 平台背书规范 |
+
+## 整仓 2.0.6 — 2026-12-11
+
+- LaiCMS 建站 `3.3.2`：完整回补建站写文章与全流程实用规则——新增 `references/article-writing.md`（选题四类证据、痛点六格、交易词隔离、10 项元数据、篇幅地板、H2 意图映射与加粗 6 角色、四维质检+两轮自审 6 步与定稿锁定、配图做图、五阶段内链/CTA 与 Validate 两轮收资、接口上传 6 条边界），补强 `site-build.md`（首页 11 模块顺位、B2B 合格站清单与 FAQ 五题、平台 18 条实测避坑〔含 Slug 自动去连字符〕、6 套记录模板），修复 `domain-analytics.md` AI 问答「且」归因与 5 步登录卡，并同步完善 `daily-ops.md`、`onboarding-flow.md` 与 `style-profiles.md`。来发信 `1.7.5`、B2B 背书 `1.3.0` 内容不变。
 
 ## 整仓 2.0.5 — 2026-12-11
 

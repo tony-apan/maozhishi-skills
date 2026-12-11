@@ -22,10 +22,11 @@ owner: 贸知事
 | [release-manifest.json](release-manifest.json) | 版本清单（机器读：最新版本号、每版摘要、改名映射） |
 | [VERSION](VERSION) | 仓库现在的版本号 |
 | [feedback.md](.github/ISSUE_TEMPLATE/feedback.md) | 用技能遇到问题时的提单模板（在仓库 Issues 里新建问题时自动带出） |
-| [SKILL.md](laicms-site-builder/SKILL.md)（建站） | 建站说明书主文件与分册导航，现行 **v3.3.1** |
+| [SKILL.md](laicms-site-builder/SKILL.md)（建站） | 建站说明书主文件与分册导航，现行 **v3.3.2** |
 | [start-card.md](laicms-site-builder/start-card.md) | 建站开工卡：开工先读这一页短卡（工作流程文件、三读版本、工作区与备份登记、开工简报） |
 | [onboarding-flow.md](laicms-site-builder/references/onboarding-flow.md)（建站） | 装后引导流程：三方向选择、工作模式确认与建站开工推进顺序 |
-| [site-build.md](laicms-site-builder/references/site-build.md)（建站） | 建站施工与内容规范：12 步建站全流程、产品事实底稿、文章写作、美化验收与交付清单 |
+| [site-build.md](laicms-site-builder/references/site-build.md)（建站） | 建站施工与页面验收：12 步建站全流程、产品规格、首页 11 模块与 B2B 清单、平台 18 条实测避坑及 6 套记录模板 |
+| [article-writing.md](laicms-site-builder/references/article-writing.md)（建站） | 文章写作与质量审计：痛点六格与四类证据、10 项元数据、篇幅地板、五段与五阶段 CTA/内链、配图做图、四维+两轮自审及接口上传边界 |
 | [domain-analytics.md](laicms-site-builder/references/domain-analytics.md)（建站） | 域名绑定与数据接入：全服务商 DNS 解析规则、GA4、GSC、双轨分析与周度词库 |
 | [daily-ops.md](laicms-site-builder/references/daily-ops.md)（建站） | 日常运营与迁移维护：工作区 7 层结构、每日文章爬坡、社媒分发状态机、日报异常报警、换号迁移与自更新 |
 | [beginner-guide.md](laicms-site-builder/references/beginner-guide.md)（建站） | 新手使用说明：带 11 张截图的建站全流程分步图解 |

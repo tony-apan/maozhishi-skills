@@ -11,9 +11,9 @@
   {
    "name": "laicms-site-builder",
    "description": "用于协助外贸企业或个人使用 LaiCMS（AllinCMS）搭建和维护独立站、上架产品、撰写 SEO/GEO 文章、美化页面、绑定域名、接入 GA4/GSC 数据及每日运营更新。",
-   "digest": "sha256:11cf1261f80f05cd0e652ea4b9fc8320550943ca3829a03cf7c4b2e5a5e5c86d",
+   "digest": "sha256:016bd0c50a09f78fa15423a49c9a3990db9f9a2732ae1fc42656171a5b69db0e",
    "type": "archive",
-   "url": "https://skill.maozhishi.com/.well-known/agent-skills/laicms-site-builder-v3.3.1.zip"
+   "url": "https://skill.maozhishi.com/.well-known/agent-skills/laicms-site-builder-v3.3.2.zip"
   },
   {
    "name": "laifaxin-leadgen",
