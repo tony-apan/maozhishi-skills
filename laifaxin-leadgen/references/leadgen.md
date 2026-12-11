@@ -1,4 +1,4 @@
-<!-- 包内文件版本标识：laifaxin-leadgen v1.7.3 -->
+<!-- 包内文件版本标识：laifaxin-leadgen v1.7.4 -->
 # 找客、背调、评分、写信与额度规则（leadgen）
 
 本文件合并规范：查看额度闭环与点数预算卡（原 account）、AI 推演与种子扩池找客、保存验证闸与三圈层（原 leadgen）、背调/AI 评分与双轨写信（原 content）。
@@ -50,7 +50,7 @@ flowchart TD
 ### 2.2 S1–S7 主流水线（严守先推演、后种子相似扩池）
 1. **产品建档与推演对象（一次性前置，区分两套 ID）**：平台产品档案（`/profile/product-list`，行主键 **`id`** 用于 AI 评分）与推演产品方案（`/profile/inference-product-list`，主键 **`product_id`** 用于客群推演；修改排除项前先用 `inference-product-details` 取回非空 `product_zh` 与 `product_desc_zh`），建后各轮通用。
 2. **S1-1 AI 推演客群与 S1-1b 首次召回 `TOP10`（破除循环前置）**：先调 `/profile/inference-segment-generate` / `inference-segment-list`（传推演 `product_id`）获取客群，返回的是 `SegmentItem`（含 `segment_name`、`query_en` 等），**尚未包含 10 家具体公司**。**S1-1b**：授权启动搜客后，先用目标客群的 `query_en` 调一次 `/refine/company-list`（带 `"property":"country_code","operator":"exclude","values":["CN","TW","HK","MO"]`），从返回的前 10 家公司落盘 `TOP10` 清单后再入 S1-2（不可拿 10 个客群当成 10 家公司；若用户明确书面批准跳过推演且原因非省点，需留存 `INFERENCE-SKIP` 记录）。
-3. **S1-2 种子相似扩池（主量通道）**：从 S1-1b 落盘的 `TOP10` 中挑最精准若干家组成种子集（必要时用返回行 **`id`** 调 `/domain/base-info` 补全官网域名），以其域名或公司名作为 `keyword` 批调 `/refine/company-list` 找相似客户并去重（不拿平台单家口 `/domain/similar-list` 替代批量扩池，也不递归无限展开相似结果，也不跳过推演做原始库国家+关键词直拉）。
+3. **S1-2 种子相似扩池（主量通道）**：从 S1-1b 落盘的 `TOP10` 中挑最精准若干家组成种子集（必要时把返回行 `id` 填入 `{"domain":"<id>"}` 调 `/domain/base-info` 或用 `{"id":"..."}` 调 `/domain/resolve-domain-name` 补全官网域名），以其域名或公司名作为 `keyword` 批调 `/refine/company-list` 找相似客户并去重（不拿平台单家口 `/domain/similar-list` 替代批量扩池，也不递归无限展开相似结果，也不跳过推演做原始库国家+关键词直拉）。
 4. **S1-3 关键词补充与结果少时放宽**：全部种子相似流跑干后仍低于本轮目标 $T$，再用推演关键词调 `/refine/company-list` 补充；若仍偏少才按顺序渐进放宽（去附加筛选条件 → 换同义/下位产品词 → 跨市场/相邻圈 → 调 AI 新推演新角度），核心判据聚焦「从对方主营判断有无购买可能」。
 5. **S2–S7 质量过滤、保存入库（A1–A3/A5、B1–B8）与验证分流**：
    - **地理与过滤**：`filters` 条件元素键名为 **`property`**（非 `field`），默认排除 `CN`、`TW`、`HK`、`MO` 及国内个人邮箱（示例见 `api-guide.md` 第 3.2 节；用户明确要求内贸再按规则处理）。

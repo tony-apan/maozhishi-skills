@@ -40,7 +40,7 @@ owner: 贸知事
 | [social-sharing.md](laicms-site-builder/references/social-sharing.md)（建站） | 文章发布后四平台社媒分享文案生成规则与领英人工发布规范 |
 | [ai-api-and-language.md](laicms-site-builder/references/ai-api-and-language.md)（建站） | 站点 AI API Key 配置引导与分站群语言策略 |
 | [seo-geo-optimization.md](laicms-site-builder/references/seo-geo-optimization.md)（建站） | SEO/GEO 双轨优化实操规范 |
-| [SKILL.md](laifaxin-leadgen/SKILL.md)（获客） | 获客说明书主文件与分册导航，现行 **v1.7.3** |
+| [SKILL.md](laifaxin-leadgen/SKILL.md)（获客） | 获客说明书主文件与分册导航，现行 **v1.7.4** |
 | [start-card.md](laifaxin-leadgen/start-card.md) | 来发信开工卡：核对工作流程文件、三读版本比对、当前环境授权与额度三查 |
 | [onboarding.md](laifaxin-leadgen/references/onboarding.md)（获客） | 装后三方向引导、自动装 `laifaxin-agent`、云端直达授权域、4A 启动链、绑箱与安装问题分诊 |
 | [leadgen.md](laifaxin-leadgen/references/leadgen.md)（获客） | 找客与写信全规：查看额度闭环、点数预算卡、AI 推演与种子扩池、三圈层、70% 审计、背调评分与 R1/R30 |

@@ -9,7 +9,7 @@ owner: 贸知事
 
 # 版本说明
 
-当前仓库版本：**2.0.3**（版本号按随版更新；版本判定与更新核对以公开仓 `release-manifest.json` 及各技能 `SKILL.md` 文件头 `version` 字段为准，本文件仅作人工阅读版本说明，不参与更新判定；各模块版本号见下表）
+当前仓库版本：**2.0.4**（版本号按随版更新；版本判定与更新核对以公开仓 `release-manifest.json` 及各技能 `SKILL.md` 文件头 `version` 字段为准，本文件仅作人工阅读版本说明，不参与更新判定；各模块版本号见下表）
 
 - **官方公开仓库（唯一对外发布与分发源）**：https://github.com/tony-apan/maozhishi-skills
 - 贸知事技能仓的唯一对外官方发布与更新源为上述公开仓库（`tony-apan/maozhishi-skills`）。任何 skill 的安装与更新只认该公开仓库的正式发布版本与官方版本元数据，不从搜索结果、第三方文章或其他未登记地址拉取（配套的来发信官方 Agent 工具包独立托管于官方公开仓库 `https://github.com/tony-apan/laifaxin-agent`）。
@@ -19,8 +19,12 @@ owner: 贸知事
 | Skill | 版本 | 状态 | 审查记录 |
 | --- | --- | --- | --- |
 | laicms-site-builder（LaiCMS 建站） | 3.3.1 | 已发布（2026-12-10） | 沿用 v3.3.1 独立建站规范 |
-| laifaxin-leadgen（来发信获客） | 1.7.3 | 已发布（2026-12-11） | v1.7.3：对齐 `laifaxin-agent v6.1.51` 与 90 项实测锁定真值——改 `"parent": ""` 消除 `mails-list` 524 与截断、补全 `FilterCondition` CN 排除示例、`refine/company-rating` 先扣后退与 `id` 主键、双产品 ID／双余额／`expires_at` 隔离、`/sequences/contacts-status-change` 硬停、6 态 `verify_status`、`S1-1b` 与云端 VM 直装入口，并补全 KI-10 兜底与统计口径边界（历史沿革见 HISTORY.md） |
+| laifaxin-leadgen（来发信获客） | 1.7.4 | 已发布（2026-12-11） | v1.7.4：根据与 `laifaxin-agent v6.1.51` 的全链复测全通反馈热修 `/domain/base-info` 请求键（`{"domain":"<域名或公司id>"}`，纠正路由表误写 `{"id":"..."}` 触发 422 的问题），历史沿革见 HISTORY.md |
 | b2b-platforms（B2B 平台背书） | 1.3.0 | 已发布（2026-12-10） | 沿用 v1.3.0 平台背书规范 |
+
+## 整仓 2.0.4 — 2026-12-11
+
+- 来发信获客 `1.7.4`：热修 `/domain/base-info` 请求参数键为 `"domain"`（同时接受域名与公司 `id`，误传 `"id"` 报 422 `"domain" is required`），同步修正 `api-guide.md` 与 `leadgen.md`（与 `laifaxin-agent v6.1.51` 全链复测确认客群列表、CN 排除、查看额度 7 项对照与样信全通）。建站 `3.3.1`、B2B 背书 `1.3.0` 内容不变。
 
 ## 整仓 2.0.3 — 2026-12-11
 

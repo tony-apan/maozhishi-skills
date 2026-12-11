@@ -1,6 +1,6 @@
 ---
 name: laifaxin_leadgen
-version: 1.7.3
+version: 1.7.4
 status: active
 description: 用于协助外贸用户通过来发信完成目标买家推演找客、保存建档、AI 评分、写信、系统通道一对一精发与群发跟进及询盘监测回流；优先使用官方来发信 Agent 客户端通道，网页端用于授权及账号设置。
 doc_id: laifaxin-skill

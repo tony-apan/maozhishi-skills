@@ -1,5 +1,5 @@
 {
- "bundle_version": "2.0.3",
+ "bundle_version": "2.0.4",
  "skills": {
   "b2b-platforms": {
    "version": "1.3.0",
@@ -16,9 +16,9 @@
    "file_list_sha256": "5537f6d050cd808ba898477b47f8fac00e56a5c3bbcb2c374e5417484f529ca6"
   },
   "laifaxin-leadgen": {
-   "version": "1.7.3",
-   "package": "laifaxin-leadgen-v1.7.3.zip",
-   "sha256": "b8ab1475558776c153c67a884aec893848f89e59e9766dbaed1105ebab3dfaf3",
+   "version": "1.7.4",
+   "package": "laifaxin-leadgen-v1.7.4.zip",
+   "sha256": "b4f23190585cc7d8f116d8dcc152801dfffd21a5b5d2e08673e6dc67d51dae41",
    "files": 8,
    "file_list_sha256": "32829b68dc03019f7fcb915334bfbb29745a2177455e006416d410f1eceb4630"
   }

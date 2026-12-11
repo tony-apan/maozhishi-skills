@@ -1,6 +1,17 @@
 {
-  "latest": "2.0.3",
+  "latest": "2.0.4",
   "releases": [
+    {
+      "version": "2.0.4",
+      "date": "2026-12-11",
+      "skills": {
+        "laifaxin-leadgen": "1.7.4",
+        "laicms-site-builder": "3.3.1",
+        "b2b-platforms": "1.3.0"
+      },
+      "summary": "来发信 1.7.4 热修：根据 Muse v1.7.3＋v6.1.51 全链复测全通反馈及本机实测，修正 api-guide/leadgen 与实测台账中 /domain/base-info 的请求体键名为 {\"domain\":\"<域名或公司id>\"}（传 {\"id\":\"...\"} 回 422 \"domain\" is required），并新增机检防回归断言",
+      "renames": []
+    },
     {
       "version": "2.0.3",
       "date": "2026-12-11",
