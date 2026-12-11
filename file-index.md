@@ -40,13 +40,13 @@ owner: 贸知事
 | [social-sharing.md](laicms-site-builder/references/social-sharing.md)（建站） | 文章发布后四平台社媒分享文案生成规则与领英人工发布规范 |
 | [ai-api-and-language.md](laicms-site-builder/references/ai-api-and-language.md)（建站） | 站点 AI API Key 配置引导与分站群语言策略 |
 | [seo-geo-optimization.md](laicms-site-builder/references/seo-geo-optimization.md)（建站） | SEO/GEO 双轨优化实操规范 |
-| [SKILL.md](laifaxin-leadgen/SKILL.md)（获客） | 获客说明书主文件与分册导航，现行 **v1.7.1** |
+| [SKILL.md](laifaxin-leadgen/SKILL.md)（获客） | 获客说明书主文件与分册导航，现行 **v1.7.2** |
 | [start-card.md](laifaxin-leadgen/start-card.md) | 来发信开工卡：核对工作流程文件、三读版本比对、当前环境授权与额度三查 |
 | [onboarding.md](laifaxin-leadgen/references/onboarding.md)（获客） | 装后三方向引导、自动装 `laifaxin-agent`、云端直达授权域、4A 启动链、绑箱与安装问题分诊 |
 | [leadgen.md](laifaxin-leadgen/references/leadgen.md)（获客） | 找客与写信全规：查看额度闭环、点数预算卡、AI 推演与种子扩池、三圈层、70% 审计、背调评分与 R1/R30 |
 | [sending.md](laifaxin-leadgen/references/sending.md)（获客） | 发送通道与风控闸：Agent 首选、千封地板、市场时间窗、群发/精发节奏、询盘切自有邮箱、R10/R27/R32/R33 |
 | [operations.md](laifaxin-leadgen/references/operations.md)（获客） | 运转与台账全规：目标对账、6 段精发日报、P-012/R31、12 页签台账、系统标签字典、收信处置、F1/D1/D2 |
-| [api-guide.md](laifaxin-leadgen/references/api-guide.md)（获客） | `laifaxin-agent v6.1.49` 接口映射、参数过滤契约（`country_code`）、单发/群发配方、500 预检与常见故障索引 |
+| [api-guide.md](laifaxin-leadgen/references/api-guide.md)（获客） | `laifaxin-agent v6.1.50` CLI 调用模板、精确端点路由（0 通配符）、主键/算子防混用与报错翻译 |
 | [skill.yaml](laifaxin-leadgen/skill.yaml)（获客） | 获客模块的登记信息 |
 | [SKILL.md](b2b-platforms/SKILL.md)（背书） | B2B 平台背书说明书主文件，现行 **v1.3.0** |
 | [start-card.md](b2b-platforms/start-card.md) | B2B 平台背书开工卡 |

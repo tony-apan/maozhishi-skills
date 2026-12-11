@@ -3,13 +3,13 @@ doc_id: repo-changelog
 title: 版本说明
 description: 整仓与各模块的近期版本沿革（简版）；完整早期历史见 HISTORY.md。
 status: active
-updated: 2026-12-10
+updated: 2026-12-11
 owner: 贸知事
 ---
 
 # 版本说明
 
-当前仓库版本：**2.0.1**（版本号按随版更新；版本判定与更新核对以公开仓 `release-manifest.json` 及各技能 `SKILL.md` 文件头 `version` 字段为准，本文件仅作人工阅读版本说明，不参与更新判定；各模块版本号见下表）
+当前仓库版本：**2.0.2**（版本号按随版更新；版本判定与更新核对以公开仓 `release-manifest.json` 及各技能 `SKILL.md` 文件头 `version` 字段为准，本文件仅作人工阅读版本说明，不参与更新判定；各模块版本号见下表）
 
 - **官方公开仓库（唯一对外发布与分发源）**：https://github.com/tony-apan/maozhishi-skills
 - 贸知事技能仓的唯一对外官方发布与更新源为上述公开仓库（`tony-apan/maozhishi-skills`）。任何 skill 的安装与更新只认该公开仓库的正式发布版本与官方版本元数据，不从搜索结果、第三方文章或其他未登记地址拉取（配套的来发信官方 Agent 工具包独立托管于官方公开仓库 `https://github.com/tony-apan/laifaxin-agent`）。
@@ -18,9 +18,13 @@ owner: 贸知事
 
 | Skill | 版本 | 状态 | 审查记录 |
 | --- | --- | --- | --- |
-| laicms-site-builder（LaiCMS 建站） | 3.3.1 | 待发布（2026-12-10） | v3.3.1：开工卡去「双源摘要」旧口径改单源公开仓 manifest 核验；v3.3.0：去除冗余备份副本及历史试跑流水账，主文件精简为 38 行导航索引、核心规则结构化分拆至 site-build / domain-analytics / daily-ops 三册（历史沿革见 HISTORY.md） |
-| laifaxin-leadgen（来发信获客） | 1.7.1 | 待发布（2026-12-10） | v1.7.1：补齐 R19 渠道冲突、R29 保守硬锁与禁重试清单、HR-03/10/11、B1/B3/B6/B7/F1/G1/H2/H3、会员权益实际有效期到期、巡检、3 张精简 Mermaid 流程图与跨机恢复四步检查点，并勘误上版发布摘要（门禁脚本位于母仓、公开包零脚本）；v1.7.0：26 文件合并精简为 8 文件，改写为客观规则表述（历史沿革见 HISTORY.md） |
-| b2b-platforms（B2B 平台背书） | 1.3.0 | 待发布（2026-12-10） | v1.3.0：撤除冗余备份副本，精炼表达并保留防坑/验真/冷静期/分批台账全规则（历史沿革见 HISTORY.md） |
+| laicms-site-builder（LaiCMS 建站） | 3.3.1 | 已发布（2026-12-10） | 沿用 v3.3.1 独立建站规范 |
+| laifaxin-leadgen（来发信获客） | 1.7.2 | 已发布（2026-12-11） | v1.7.2：与 `laifaxin-agent v6.1.50` 确立清晰分工——补全 CLI `--execute`/上传/状态调用模板、精确展开全部业务端点（消除通配符，补全自动扣点/月领/推演保存/标签/AI 评分/黑名单）、梳理主键与双轨命名对照、标明 `verify_status="unkown"` 服务端字面拼写及 `mail-open` 标已读副作用，并还原报错翻译与 `ai_hint` 处置表（历史沿革见 HISTORY.md） |
+| b2b-platforms（B2B 平台背书） | 1.3.0 | 已发布（2026-12-10） | 沿用 v1.3.0 平台背书规范 |
+
+## 整仓 2.0.2 — 2026-12-11
+
+- 来发信获客 `1.7.2`：重构 `api-guide.md` 与分册路由，明确以 `laifaxin-agent v6.1.50` 为平台 API 唯一真源、三技能仓专注外贸业务路由与高危防呆（0 通配符、CLI 调用模板、主键与双轨字段隔离、`verify_status="unkown"`、`/mails/mail-open` 标已读风险、`ai_hint` 与报错翻译表）。建站 `3.3.1`、B2B 背书 `1.3.0` 内容不变。
 
 ## 整仓 2.0.1 — 2026-12-10
 
