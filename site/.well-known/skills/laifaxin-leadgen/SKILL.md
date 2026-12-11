@@ -1,6 +1,6 @@
 ---
 name: laifaxin_leadgen
-version: 1.7.7
+version: 1.7.8
 status: active
 description: 用于协助外贸用户通过来发信完成目标买家推演找客、保存建档、AI 评分、写信、系统通道一对一精发与群发跟进及询盘监测回流；优先使用官方来发信 Agent 客户端通道，网页端用于授权及账号设置。
 doc_id: laifaxin-skill
@@ -31,7 +31,7 @@ owner: 贸知事
 | [references/leadgen.md](references/leadgen.md) | AI 推演前置、前十种子扩池、三圈层、70% 审计、A1–A5/B1–B8、六看背调、AI 评分、双轨写信、R1/R30 与查看额度闭环 |
 | [references/sending.md](references/sending.md) | Agent 通道优先、系统通道千封地板与阶梯、市场时间窗、群发与精发排期、询盘切自有邮箱、R10/R27/R32/R33 安全闸 |
 | [references/operations.md](references/operations.md) | 日常目标对账、6 段精发日报、P-012 汇报纪律、R31 对照结论、12 页签台账与系统标签、收信询盘处置链、F1/G1/D1/D2 |
-| [references/api-guide.md](references/api-guide.md) | `laifaxin-agent v6.1.52` CLI 调用法、精确端点路由、主键防混用与报错翻译 |
+| [references/api-guide.md](references/api-guide.md) | `laifaxin-agent v6.1.53` CLI 调用法、精确端点路由、主键防混用与报错翻译 |
 
 ## 核心作业规则
 

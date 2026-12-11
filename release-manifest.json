@@ -1,6 +1,17 @@
 {
-  "latest": "2.0.8",
+  "latest": "2.0.9",
   "releases": [
+    {
+      "version": "2.0.9",
+      "date": "2026-12-11",
+      "skills": {
+        "laifaxin-leadgen": "1.7.8",
+        "laicms-site-builder": "3.3.4",
+        "b2b-platforms": "1.3.2"
+      },
+      "summary": "收口 Muse 1.7.5 全量接口复测新发现 4 项契约边界：laifaxin-agent v6.1.53 对 /profile/inference-product-save 强制校验非空 product_zh/product_en/product_desc_zh，来发信 1.7.8 明确 /clues/rating-result-list 必传 taskId 而 filter.scoreLevels 可选，明确 /mails/mails-address-black 仅对含真实 From/Return-Path 的 INBOX 收件生效，并将 /clues/rating-task-abort 补入冻结台账（98/156）；站点提示同步钉针 056e2d93",
+      "renames": []
+    },
     {
       "version": "2.0.8",
       "date": "2026-12-11",

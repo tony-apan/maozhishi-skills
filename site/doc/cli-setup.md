@@ -4,7 +4,7 @@
 
 ## 安全与权限事实
 
-以下五项安全事实按「默认值、条件、实际边界与尚未验证项」陈述，已对照官方 Agent 包 `tony-apan/laifaxin-agent@a8270e81` 核对：
+以下五项安全事实按「默认值、条件、实际边界与尚未验证项」陈述，已对照官方 Agent 包 `tony-apan/laifaxin-agent@056e2d93` 核对：
 
 - **代码与可执行文件边界**：贸知事技能仓（`tony-apan/maozhishi-skills`）中的三个技能包均不含可执行脚本或二进制程序；文件类型为明文 Markdown 文档、YAML 元数据以及建站包 `laicms-site-builder/references/guide-images/` 内的 11 张静态配图（PNG）。与之配套的来发信官方 Agent 技能包（`tony-apan/laifaxin-agent`）独立提供单文件 Python 客户端 `scripts/laifaxin.py`（仅使用 Python 标准库，无第三方依赖）。
 - **网络通信目标与两域分工（默认端点、可配置条件与边界）**：技能内容与登记核对可访问 `https://github.com/tony-apan/maozhishi-skills`、`https://github.com/tony-apan/laifaxin-agent`、`https://skill.maozhishi.com` 与 `https://agent.laifa.xin`（`/client-registry.html`）；仅拉取 GitHub 公开仓时无需依赖第三方说明站即可完成三个纯文档技能的文件获取。来发信两域分工为：**正常网页端统一走 `https://web.laifaxin.com`**（含注册页 `https://web.laifaxin.com/regist`）；**授权与业务接口专用 `https://api.laifaxin.com`**（接口 `https://api.laifaxin.com/api`、授权页 `https://api.laifaxin.com/authorize`、已授权应用管理与撤销页 `https://api.laifaxin.com/account/authorized-apps`），文件上传走服务端返回的阿里云 OSS 上传目标（历史 `app` 域名与 `web.laifaxin.com` 对应同一套网页）。官方客户端允许配置其他 API 或网页来源，授权与管理 URL 随所配来源变化；上述默认端点已核源码，全部线上站点与自定义来源实时行为尚未逐一实测。

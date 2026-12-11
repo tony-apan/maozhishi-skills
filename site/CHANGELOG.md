@@ -9,7 +9,7 @@ owner: 贸知事
 
 # 版本说明
 
-当前仓库版本：**2.0.8**（版本号按随版更新；版本判定与更新核对以公开仓 `release-manifest.json` 及各技能 `SKILL.md` 文件头 `version` 字段为准，本文件仅作人工阅读版本说明，不参与更新判定；各模块版本号见下表）
+当前仓库版本：**2.0.9**（版本号按随版更新；版本判定与更新核对以公开仓 `release-manifest.json` 及各技能 `SKILL.md` 文件头 `version` 字段为准，本文件仅作人工阅读版本说明，不参与更新判定；各模块版本号见下表）
 
 - **官方公开仓库（唯一对外发布与分发源）**：https://github.com/tony-apan/maozhishi-skills
 - 贸知事技能仓的唯一对外官方发布与更新源为上述公开仓库（`tony-apan/maozhishi-skills`）。任何 skill 的安装与更新只认该公开仓库的正式发布版本与官方版本元数据，不从搜索结果、第三方文章或其他未登记地址拉取（配套的来发信官方 Agent 工具包独立托管于官方公开仓库 `https://github.com/tony-apan/laifaxin-agent`）。
@@ -19,8 +19,17 @@ owner: 贸知事
 | Skill | 版本 | 状态 | 审查记录 |
 | --- | --- | --- | --- |
 | laicms-site-builder（LaiCMS 建站） | 3.3.4 | 已发布（2026-12-11） | v3.3.4：补齐同版受管文件清单核对、半成品停用与 5 类敏感变更模式二先批后换（详见下方历史条目），历史沿革见 HISTORY.md |
-| laifaxin-leadgen（来发信获客） | 1.7.7 | 已发布（2026-12-11） | v1.7.7：分离真人回复不入禁发、建联送达与 7 天确认、离职仅标本人＋`postmaster` 退信归属、续跑原授权与失权隔离及每档明示备份（详见下方），历史沿革见 HISTORY.md |
+| laifaxin-leadgen（来发信获客） | 1.7.8 | 已发布（2026-12-11） | v1.7.8：收口 `product_en` 必填、`scoreLevels` 可选、`INBOX` 拉黑条件与 `rating-task-abort` 入库并对齐 `laifaxin-agent v6.1.53`（详见下方），历史沿革见 HISTORY.md |
 | b2b-platforms（B2B 平台背书） | 1.3.2 | 已发布（2026-12-11） | v1.3.2：统一默认只用免费档与单技能共享规范取用/停步说明，历史沿革见 HISTORY.md |
+
+## 整仓 2.0.9 — 2026-12-11
+
+- **Muse 全量接口复测 4 项契约边界收口**：
+  - `laifaxin-leadgen` **1.7.8** 对齐 `laifaxin-agent v6.1.53`：
+    - `/profile/inference-product-save`：补齐 `product_en` 非空必填契约（5 键完整示例：`product_id` / `product_zh` / `product_en` / `product_desc_zh` / `product_exclusions`），`laifaxin.py` 客户端 `validate_sensitive_body()` 同步硬拦缺失或空 `product_en`（`test-guardrails.py` 12/12 通过）。
+    - `/clues/rating-result-list`：明确仅 **`taskId`** 必填，`filter.scoreLevels` 为可选过滤条件。
+    - `/mails/mails-address-black`：明确仅对含真实 `From`/`Return-Path` 的 `INBOX` 收件生效（`OUTBOX` 自发信无该发件字段时写 0 行）。
+    - `/clues/rating-task-abort`：依据实测（`paused` 任务先调 `abort` 再 `rating-task-delete` 方可删除）与源码契约补入冻结台账（`98/156`）；站内 `cli-setup.md` / `skill-setup.md` 客户端钉针更新至 `056e2d93`。
 
 ## 整仓 2.0.8 — 2026-12-11
 

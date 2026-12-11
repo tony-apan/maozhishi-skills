@@ -1,4 +1,4 @@
-<!-- 包内文件版本标识：laifaxin-leadgen v1.7.7 -->
+<!-- 包内文件版本标识：laifaxin-leadgen v1.7.8 -->
 # 找客、背调、评分、写信与额度规则（leadgen）
 
 本文件合并规范：查看额度闭环与点数预算卡（原 account）、AI 推演与种子扩池找客、保存验证闸与三圈层（原 leadgen）、背调/AI 评分与双轨写信（原 content）。
@@ -48,7 +48,7 @@ flowchart TD
 - **批量线（用户需要群发/跟进序列时选用）**：沿结果流抽样审计，累计核对满 30 家后判定 **70% 质量临界点（R8，仅作本流样本质量闸、不是数量目标）**（仅存临界点之前命中家；注意精准种子扩池前 30 家若跌破 70%，先停存查种子精度并向用户推荐切一对一线），整批进平台群发或 12 步×30 天计划。
 
 ### 2.2 S1–S7 主流水线（严守先推演、后种子相似扩池）
-1. **产品建档与推演对象（一次性前置，区分两套 ID）**：平台产品档案（`/profile/product-list`，行主键 **`id`** 用于 AI 评分）与推演产品方案（`/profile/inference-product-list`，主键 **`product_id`** 用于客群推演；修改排除项前先用 `inference-product-details` 取回非空 `product_zh` 与 `product_desc_zh`），建后各轮通用。
+1. **产品建档与推演对象（一次性前置，区分两套 ID）**：平台产品档案（`/profile/product-list`，行主键 **`id`** 用于 AI 评分）与推演产品方案（`/profile/inference-product-list`，主键 **`product_id`** 用于客群推演；修改排除项前先用 `inference-product-details` 取回非空 `product_zh`、`product_en` 与 `product_desc_zh`），建后各轮通用。
 2. **S1-1 AI 推演客群与 S1-1b 首次召回 `TOP10`（破除循环前置）**：先调 `/profile/inference-segment-generate` / `inference-segment-list`（传推演 `product_id`）获取客群，返回的是 `SegmentItem`（含 `segment_name`、`query_en` 等），**尚未包含 10 家具体公司**。**单推演产品下生成的客群不可单独删除（契约 `SEGMENT_LIMIT = 100`，无 `segment-delete` 接口）**：临时探查或测试请先 `/profile/inference-product-add` 新建隔离推演产品，测完调 `/profile/inference-product-delete`（`{"product_id":"..."}`）整包清理，避免污染共用推演产品的客群列表。**S1-1b**：授权启动搜客后，先用目标客群的 `query_en` 调一次 `/refine/company-list`（带 `"property":"country_code","operator":"exclude","values":["CN","TW","HK","MO"]`），从返回的前 10 家公司落盘 `TOP10` 清单后再入 S1-2（不可拿 10 个客群当成 10 家公司；若用户明确书面批准跳过推演且原因非省点，需留存 `INFERENCE-SKIP` 记录）。
    - **正式进入筛选前每轮四问自查（可核验状态答 + 同轮事实更新）**：冷启动仅允许执行上述 `S1-1b` 拿到首轮 `TOP10` 样本；正式进入种子扩池（S1-2）与筛选（S2）前，须在当轮搜索日志头区补齐四问状态答（`Q1` 推演客群 `product_id`/ID/`TOP10` 已落盘且词源自推演清单——`INFERENCE-SKIP` 仅记录用户书面批准跳过推演本身，不替代 `INFERENCE`＋`TOP10` 扩池依据；`Q2` 种子集已定及 `/refine/company-list` 种子相似扩池进度；`Q3` 判掉公司逐家读描述结合产品档案判断、不按未中词粗筛；`Q4` 存量口径标明三圈合计或仅核心圈），同轮发生变更后补记事实更新，并在汇报找不到客户前作收口复核。
 3. **S1-2 种子相似扩池（主量通道）**：从 S1-1b 落盘的 `TOP10` 中挑最精准若干家组成种子集（必要时把返回行 `id` 填入 `{"domain":"<id>"}` 调 `/domain/base-info` 或用 `{"id":"..."}` 调 `/domain/resolve-domain-name` 补全官网域名），以其域名或公司名作为 `keyword` 批调 `/refine/company-list` 找相似客户并去重（不拿平台单家口 `/domain/similar-list` 替代批量扩池，也不递归无限展开相似结果，也不跳过推演做原始库国家+关键词直拉）。
