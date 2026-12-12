@@ -341,18 +341,26 @@
       .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   }
 
+  function normalizeSkillName(val) {
+    var s = String(val || '').trim().toLowerCase().replace(/_/g, '-');
+    if (s === 'leadgen' || s === 'laifaxin') return 'laifaxin-leadgen';
+    if (s === 'agent') return 'laifaxin-agent';
+    if (s === 'laicms' || s === 'site-builder') return 'laicms-site-builder';
+    if (s === 'b2b') return 'b2b-platforms';
+    if (s === 'laifaxin-leadgen' || s === 'laifaxin-agent' || s === 'laicms-site-builder' || s === 'b2b-platforms' || s === 'docs-site' || s === 'other') return s;
+    return 'other';
+  }
+
   function setSkillChip(val) {
     var group = document.getElementById('skillChips');
     var hidden = document.getElementById('skill');
     if (!group || !hidden) return;
-    var mapped = (val === 'b2b-platforms' || val === 'docs-site') ? 'other' : val;
-    var matched = false;
+    var norm = normalizeSkillName(val);
+    var mapped = (norm === 'b2b-platforms' || norm === 'docs-site') ? 'other' : norm;
     group.querySelectorAll('.chip-btn').forEach(function(b) {
-      var hit = b.getAttribute('data-value') === mapped;
-      if (hit) matched = true;
-      b.setAttribute('aria-pressed', hit ? 'true' : 'false');
+      b.setAttribute('aria-pressed', b.getAttribute('data-value') === mapped ? 'true' : 'false');
     });
-    if (matched) hidden.value = val;
+    hidden.value = norm;
   }
 
   document.getElementById('skillChips').addEventListener('click', function(e) {
@@ -401,7 +409,7 @@
           ctxMeta.agent_version = ctxMeta.agent_version || v;
           if (!qs.get('skill') && k === 'laifaxin-agent') setSkillChip('laifaxin-agent');
         } else {
-          if (!qs.get('skill')) setSkillChip(k === 'leadgen' ? 'laifaxin-leadgen' : k);
+          if (!qs.get('skill')) setSkillChip(k);
           ctxMeta.skill_version = ctxMeta.skill_version || v;
         }
       } else if (ctxMeta.host_client === 'manual-web') {
@@ -487,6 +495,13 @@
       msg += '<div style="margin-top:10px;"><a class="btn-ghost" href="' + statusLink + '">查看处理进度 →</a></div>';
       showBanner(resultBanner, 'ok', msg);
       form.reset();
+      setSkillChip('laifaxin-leadgen');
+      ctxMeta = {
+        skill_version: '', agent_version: '', host_client: 'manual-web',
+        category: 'other', severity: 'normal', error_code: '', title: '', repro_steps: ''
+      };
+      var db = document.getElementById('diagBar');
+      if (db) { db.classList.remove('show'); db.removeAttribute('open'); }
       countEl.textContent = '0 / 4000';
       if (window.turnstile) window.turnstile.reset();
       tsToken = '';
