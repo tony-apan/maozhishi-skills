@@ -1,11 +1,11 @@
 ---
 name: laicms_site_builder
-version: 3.3.4
+version: 3.3.5
 status: active
 description: 用于协助外贸企业或个人使用 LaiCMS（AllinCMS）搭建和维护独立站、上架产品、撰写 SEO/GEO 文章、美化页面、绑定域名、接入 GA4/GSC 数据及每日运营更新。
 doc_id: laicms-skill
 title: LaiCMS 建站技能
-updated: 2026-12-11
+updated: 2026-12-12
 owner: 贸知事
 ---
 

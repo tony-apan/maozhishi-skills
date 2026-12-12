@@ -3,7 +3,7 @@ doc_id: laicms-docs-index
 title: AllinCMS 官方教程索引
 description: 官方教程 41 页的标题、链接与用途索引。
 status: active
-updated: 2026-12-07
+updated: 2026-12-12
 owner: 贸知事
 ---
 
@@ -92,7 +92,7 @@ owner: 贸知事
 - 官网地址：https://www.allincms.com/docs/content/product-categories
 - 要点：
   - 先做 3–4 个主要类别，不要分太细。
-  - 建好类别即有分类页，不要在 Routes 里重建同名页；Slug 用清晰英文。
+  - 建好类别即有分类页，不要在 Routes 里重建同名页；Slug 用清晰英文。（**2026-12-12 实测纠偏**：分类页实走 `/products?category=<slug>` 过滤而非独立 `/categories/<slug>` 路径，`/categories/*` 与 `/products/<分类>` 均返回 404，Slug 自动去空格与连字符；见 `module-standards.md` §七 C6）
   - 后台改分类名后，顶部菜单需在设计器手动同步。
 - 抓取日期：2026-11-14
 
@@ -190,7 +190,7 @@ owner: 贸知事
 
 - 官网地址：https://www.allincms.com/docs/pages/form-editor
 - 要点：
-  - 后台「表单」改名称/按钮/成功提示/字段；第一版只留 Name/Email/Topic/Message 四字段必填。
+  - 后台「表单」改名称/按钮/成功提示/字段；第一版只留 Name/Email/Topic/Message 四字段必填。（**2026-12-12 实测纠偏**：改成功提示在 `/forms/.../update` 可持久化保存但独立改表单不触发设计器 `Publish`，即便随主题强推 `Save + Publish` 后即刻带 `?cb=` 刷新线上页仍读出已发布快照旧文案，见 `module-standards.md` §七 C11；另连续提交同表单会触发服务端频控）
   - 下拉的 Label 是客户看到的文字，Value 用英文小写加短横线。
   - 改完在前台提交测试，确认能收信。
 - 抓取日期：2026-11-14
@@ -201,7 +201,7 @@ owner: 贸知事
 - 要点：
   - 联系页/页脚/公司介绍可加地图：AI 指令或手动 Forms→Location Map。
   - 从 Google 地图分享复制准确位置链接，不要只复制搜索结果链接。
-  - 粘贴到模块 Google Maps URL 后在前台核对位置。
+  - 粘贴到模块 Google Maps URL 后在前台核对位置。（**2026-12-12 实测纠偏**：粘贴 URL 仅自动解析并回写 `Latitude`/`Longitude`，前台实际按经纬度、`Zoom` 与 `Map Type` 拼接嵌入 `iframe`，见 `module-standards.md` §七 C9）
 - 抓取日期：2026-11-14
 
 ### WhatsApp 悬浮按钮
@@ -227,7 +227,7 @@ owner: 贸知事
 - 官网地址：https://www.allincms.com/docs/pages/media-sections
 - 要点：
   - 视频只支持 YouTube 链接，不要上传本地视频。
-  - Media→Video Section 选 Split 分栏；画廊 Media→Image Gallery 先放 6–12 张、比例一致。
+  - Media→Video Section 选 Split 分栏；画廊 Media→Image Gallery 先放 6–12 张、比例一致。（**2026-12-12 实测补充**：设计器 Blocks 卡片须通过鼠标拖拽到画布插入，直接点击卡片不会插入；两模块实测字段详见 `module-standards.md` #20–#21）
   - 没有素材就不要放空模块。
 - 抓取日期：2026-11-14
 
@@ -377,7 +377,7 @@ owner: 贸知事
 - 官网地址：https://www.allincms.com/docs/launch/ai-api-configuration
 - 要点：
   - AI API 是连接站点与大模型服务商的钥匙，绑后才能用 AI 写产品、写文章、做翻译、做多语言；费用由模型服务商按 Token 收，不经平台。
-  - 流程：选模型→服务商官网注册（可能要实名）加小额充值→创建 Key→后台设置→AI API 配置填 Base URL、API 格式、API Key、模型 ID→测试连接成功后保存；换绑直接改四项重测，不影响已生成内容。
+  - 流程：选模型→服务商官网注册（可能要实名）加小额充值→创建 Key→后台设置→AI API 配置填 Base URL、API 格式、API Key、模型 ID→测试连接成功后保存；换绑直接改四项重测，不影响已生成内容。（**2026-12-12 实测纠偏**：当前工作台入口在工作空间级「其他 → 设置 → AI 配置」`/settings/ai`〔不在站点级设置〕，真实控件为 `供应商`、`API Key`、`模型`＋`刷新模型列表`、`推理强度`、`保存配置`、`测试连接`，无 `Base URL`/`API 格式` 输入项；已同步写入 `ai-api-and-language.md`）
   - 模型速查：DeepSeek（deepseek-chat 做日常与翻译，新手优先）、Kimi（长文档与 PDF）、GLM（批量快）、OpenAI、Claude、Gemini；ChatGPT Plus 是订阅不是 API，不能绑。
   - Key 只显示一次，创建后立即保存；只填自己后台；截图时别把 Key 拍进去，拍到了不要外发、删掉重截。
   - 本技能的引导口径见 `ai-api-and-language.md` 第二节。

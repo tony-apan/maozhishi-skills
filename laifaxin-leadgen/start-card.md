@@ -1,4 +1,4 @@
-<!-- 包内文件版本标识：laifaxin-leadgen v1.7.8 -->
+<!-- 包内文件版本标识：laifaxin-leadgen v1.7.9 -->
 # 开工卡 · 来发信外贸获客
 
 本卡为每次唤醒与开工的自检入口；详细引导、授权与装包流程见 `references/onboarding.md`。

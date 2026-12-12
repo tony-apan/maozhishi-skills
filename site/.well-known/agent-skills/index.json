@@ -4,23 +4,23 @@
   {
    "name": "b2b-platforms",
    "description": "当用户需要把公司信息注册到免费 B2B 平台、铺设公司档案与主打产品用于客户背调背书时使用。密码、手机验证码和证件上传始终由用户本人在页面完成。",
-   "digest": "sha256:de788e952696e757769328860fd8031e6c4ce9ff1790022cd6ebba308ac3f507",
+   "digest": "sha256:da99f87b3dc616b65e09260835857e742481b27cbe83914f487189456f4ab2e9",
    "type": "archive",
    "url": "https://skill.maozhishi.com/.well-known/agent-skills/b2b-platforms-v1.3.2.zip"
   },
   {
    "name": "laicms-site-builder",
    "description": "用于协助外贸企业或个人使用 LaiCMS（AllinCMS）搭建和维护独立站、上架产品、撰写 SEO/GEO 文章、美化页面、绑定域名、接入 GA4/GSC 数据及每日运营更新。",
-   "digest": "sha256:c0dc0e2ae47f1701e6861f94e84c2fd10ed78c2379c5f121f9bfe1d99d844610",
+   "digest": "sha256:9416368753eb0fa6f4136d05c8c91328c450a1934a064fd1747438f3d4f87aea",
    "type": "archive",
-   "url": "https://skill.maozhishi.com/.well-known/agent-skills/laicms-site-builder-v3.3.4.zip"
+   "url": "https://skill.maozhishi.com/.well-known/agent-skills/laicms-site-builder-v3.3.5.zip"
   },
   {
    "name": "laifaxin-leadgen",
    "description": "用于协助外贸用户通过来发信完成目标买家推演找客、保存建档、AI 评分、写信、系统通道一对一精发与群发跟进及询盘监测回流；优先使用官方来发信 Agent 客户端通道，网页端用于授权及账号设置。",
-   "digest": "sha256:2bdb864429625e6af480295ab85806d51916b9c7bfae23da0608385d2d9e8447",
+   "digest": "sha256:29b6e9efb0a2900d0e3eb6c7e692e0ce73755dfa9b13e3c6ade366cfb2f46696",
    "type": "archive",
-   "url": "https://skill.maozhishi.com/.well-known/agent-skills/laifaxin-leadgen-v1.7.8.zip"
+   "url": "https://skill.maozhishi.com/.well-known/agent-skills/laifaxin-leadgen-v1.7.9.zip"
   }
  ]
 }

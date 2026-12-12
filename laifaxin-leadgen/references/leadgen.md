@@ -1,4 +1,4 @@
-<!-- 包内文件版本标识：laifaxin-leadgen v1.7.8 -->
+<!-- 包内文件版本标识：laifaxin-leadgen v1.7.9 -->
 # 找客、背调、评分、写信与额度规则（leadgen）
 
 本文件合并规范：查看额度闭环与点数预算卡（原 account）、AI 推演与种子扩池找客、保存验证闸与三圈层（原 leadgen）、背调/AI 评分与双轨写信（原 content）。
