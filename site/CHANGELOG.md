@@ -3,13 +3,13 @@ doc_id: repo-changelog
 title: 版本说明
 description: 整仓与各模块的近期版本沿革（简版）；完整早期历史见 HISTORY.md。
 status: active
-updated: 2026-12-12
+updated: 2026-12-13
 owner: 贸知事
 ---
 
 # 版本说明
 
-当前仓库版本：**2.0.10**（版本号按随版更新；版本判定与更新核对以公开仓 `release-manifest.json` 及各技能 `SKILL.md` 文件头 `version` 字段为准，本文件仅作人工阅读版本说明，不参与更新判定；各模块版本号见下表）
+当前仓库版本：**2.0.11**（版本号按随版更新；版本判定与更新核对以公开仓 `release-manifest.json` 及各技能 `SKILL.md` 文件头 `version` 字段为准，本文件仅作人工阅读版本说明，不参与更新判定；各模块版本号见下表）
 
 - **官方公开仓库（唯一对外发布与分发源）**：https://github.com/tony-apan/maozhishi-skills
 - 贸知事技能仓的唯一对外官方发布与更新源为上述公开仓库（`tony-apan/maozhishi-skills`）。任何 skill 的安装与更新只认该公开仓库的正式发布版本与官方版本元数据，不从搜索结果、第三方文章或其他未登记地址拉取（配套的来发信官方 Agent 工具包独立托管于官方公开仓库 `https://github.com/tony-apan/laifaxin-agent`）。
@@ -18,9 +18,15 @@ owner: 贸知事
 
 | Skill | 版本 | 状态 | 审查记录 |
 | --- | --- | --- | --- |
-| laicms-site-builder（LaiCMS 建站） | 3.3.5 | 已发布（2026-12-12） | v3.3.5：基于 `3gypsebmrt`/`ebnwzfdnxr` 真实后台实测闭合 `U1–U5`、`C1/C4/C6/C9/C11`、补测 4 个未测模块并核齐 Blocks 10 类 37 项清单（详见下方历史条目），历史沿革见 HISTORY.md |
-| laifaxin-leadgen（来发信获客） | 1.7.9 | 已发布（2026-12-12） | v1.7.9：收口 #10 / `P-048` 422 缺参中文化注记与 `domain-email-list`/`selectSort:{}` 边界并对齐 `laifaxin-agent v6.1.54`（`5aa6041d`），历史沿革见 HISTORY.md |
-| b2b-platforms（B2B 平台背书） | 1.3.2 | 已发布（2026-12-11） | v1.3.2：统一默认只用免费档与单技能共享规范取用/停步说明，历史沿革见 HISTORY.md |
+| laicms-site-builder（LaiCMS 建站） | 3.3.6 | 已发布（2026-12-13） | v3.3.6：升级问题反馈至在线自动化门户（`skill.maozhishi.com/feedback/`）与 AI 协议（`feedback.laifa.xin/llms.txt`），保留前版全量真实后台实测规则，历史沿革见 HISTORY.md |
+| laifaxin-leadgen（来发信获客） | 1.7.10 | 已发布（2026-12-13） | v1.7.10：升级 D1/D2 反馈至在线门户与 `llms.txt` 协议并对齐 `laifaxin-agent v6.1.55`（`b70cb0c4`），历史沿革见 HISTORY.md |
+| b2b-platforms（B2B 平台背书） | 1.3.3 | 已发布（2026-12-13） | v1.3.3：接入在线反馈门户与 `llms.txt` 协议，保留免费档/冷静期/询盘验真与自动补发细则，历史沿革见 HISTORY.md |
+
+## 整仓 2.0.11 — 2026-12-13
+
+- **三大技能统一接入自动化反馈闭环（`skill.maozhishi.com/feedback/` + `feedback.laifa.xin/llms.txt`）**：
+  - `laifaxin-leadgen`（**1.7.10**）、`laicms-site-builder`（**3.3.6**）、`b2b-platforms`（**1.3.3**）全面接入在线自动化反馈门户与 AI 自发现直提协议：展示脱敏摘要并经用户确认后，支持生成一键预填 URL（`?msg=...&meta=...`）供用户复核并选填常用邮箱提交，或在联网且获同意的宿主按 `https://feedback.laifa.xin/llms.txt`（18-bit SHA-256 PoW + `POST /api/v1/feedback/agent`）直提；邮箱仅留存服务端用于受理/确认/修复发版 3 阶段自动邮件通知，不公开也不入 GitHub Issues；保留 `help@zhijixinxi.com`、GitHub Issues 与官方客服兜底。
+  - `laifaxin-leadgen` **1.7.10** 同步对齐 `laifaxin-agent v6.1.55`（`b70cb0c4`），`cli-setup.md` / `skill-setup.md` 安装钉针更新至 `b70cb0c4` 并补充 `feedback.laifa.xin` 通信目标。
 
 ## 整仓 2.0.10 — 2026-12-12
 

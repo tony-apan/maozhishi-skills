@@ -1,6 +1,17 @@
 {
-  "latest": "2.0.10",
+  "latest": "2.0.11",
   "releases": [
+    {
+      "version": "2.0.11",
+      "date": "2026-12-13",
+      "skills": {
+        "laifaxin-leadgen": "1.7.10",
+        "laicms-site-builder": "3.3.6",
+        "b2b-platforms": "1.3.3"
+      },
+      "summary": "三大技能（来发信获客 1.7.10、独立站建站 3.3.6、B2B 平台背书 1.3.3）统一接入自动化反馈门户（skill.maozhishi.com/feedback/ 一键预填）与 AI 自发现直提协议（feedback.laifa.xin/llms.txt，18-bit PoW + 受理/确认/修复 3 阶段邮件通知）；来发信获客 1.7.10 对齐 laifaxin-agent v6.1.55（b70cb0c4），站点安装钉针同步更新至 b70cb0c4",
+      "renames": []
+    },
     {
       "version": "2.0.10",
       "date": "2026-12-12",

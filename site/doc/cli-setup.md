@@ -4,10 +4,10 @@
 
 ## 安全与权限事实
 
-以下五项安全事实按「默认值、条件、实际边界与尚未验证项」陈述，已对照官方 Agent 包 `tony-apan/laifaxin-agent@5aa6041d` 核对：
+以下五项安全事实按「默认值、条件、实际边界与尚未验证项」陈述，已对照官方 Agent 包 `tony-apan/laifaxin-agent@b70cb0c4` 核对：
 
 - **代码与可执行文件边界**：贸知事技能仓（`tony-apan/maozhishi-skills`）中的三个技能包均不含可执行脚本或二进制程序；文件类型为明文 Markdown 文档、YAML 元数据以及建站包 `laicms-site-builder/references/guide-images/` 内的 11 张静态配图（PNG）。与之配套的来发信官方 Agent 技能包（`tony-apan/laifaxin-agent`）独立提供单文件 Python 客户端 `scripts/laifaxin.py`（仅使用 Python 标准库，无第三方依赖）。
-- **网络通信目标与两域分工（默认端点、可配置条件与边界）**：技能内容与登记核对可访问 `https://github.com/tony-apan/maozhishi-skills`、`https://github.com/tony-apan/laifaxin-agent`、`https://skill.maozhishi.com` 与 `https://agent.laifa.xin`（`/client-registry.html`）；仅拉取 GitHub 公开仓时无需依赖第三方说明站即可完成三个纯文档技能的文件获取。来发信两域分工为：**正常网页端统一走 `https://web.laifaxin.com`**（含注册页 `https://web.laifaxin.com/regist`）；**授权与业务接口专用 `https://api.laifaxin.com`**（接口 `https://api.laifaxin.com/api`、授权页 `https://api.laifaxin.com/authorize`、已授权应用管理与撤销页 `https://api.laifaxin.com/account/authorized-apps`），文件上传走服务端返回的阿里云 OSS 上传目标（历史 `app` 域名与 `web.laifaxin.com` 对应同一套网页）。官方客户端允许配置其他 API 或网页来源，授权与管理 URL 随所配来源变化；上述默认端点已核源码，全部线上站点与自定义来源实时行为尚未逐一实测。
+- **网络通信目标与两域分工（默认端点、可配置条件与边界）**：技能内容与登记核对可访问 `https://github.com/tony-apan/maozhishi-skills`、`https://github.com/tony-apan/laifaxin-agent`、`https://skill.maozhishi.com` 与 `https://agent.laifa.xin`（`/client-registry.html`）；仅拉取 GitHub 公开仓时无需依赖第三方说明站即可完成三个纯文档技能的文件获取；经用户明确同意提交脱敏问题反馈时可访问 `https://feedback.laifa.xin`（协议说明位于 `https://feedback.laifa.xin/llms.txt`）。来发信两域分工为：**正常网页端统一走 `https://web.laifaxin.com`**（含注册页 `https://web.laifaxin.com/regist`）；**授权与业务接口专用 `https://api.laifaxin.com`**（接口 `https://api.laifaxin.com/api`、授权页 `https://api.laifaxin.com/authorize`、已授权应用管理与撤销页 `https://api.laifaxin.com/account/authorized-apps`），文件上传走服务端返回的阿里云 OSS 上传目标（历史 `app` 域名与 `web.laifaxin.com` 对应同一套网页）。官方客户端允许配置其他 API 或网页来源，授权与管理 URL 随所配来源变化；上述默认端点已核源码，全部线上站点与自定义来源实时行为尚未逐一实测。
 - **Device Flow 与凭据存储权限边界**：来发信官方通道采用 OAuth 2.0 Device Flow（RFC 8628）——由客户端发起设备授权，用户本人在可信网页核码确认后，客户端轮询领取独立可撤销 Bearer 凭据（打开网页不代表授权完成；不保存用户登录密码；有效期按服务端返回校验为大于 0 且不超过 30 天）。默认写入当前运行环境的 `~/.config/laifaxin-skill/`（可用 `LAIFAXIN_CONFIG_DIR` 覆盖）；新建目录时程序请求 `0700` 权限、凭据以私有临时文件原子替换落盘（POSIX 目标 `0600`），既有目录不会因 `mkdir(exist_ok=True)` 自动收紧权限且非 POSIX 平台存在差异；工作区台账、对话记忆与任何备份仓库均不存凭据明文。
 - **文件读写边界**：规则包侧读取当前宿主技能目录内的文档，并按任务读写用户指定的工作区与台账文件；官方客户端侧另读写上述配置目录、读取随包接口契约及用户明确指定的输入/上传文件；不修改系统目录与其他无关程序。
 - **撤销授权与卸载路径**：远端撤销可在授权确认页底部「管理已授权应用」（默认 `https://api.laifaxin.com/account/authorized-apps`，随所配网页来源变化）执行；删除本机文件不等同于服务端撤销，也不能保证其他持有方令牌失效。彻底清理本机文件需分别删除规则包目录（含宿主目录或软链接）、独立官方客户端目录（若已装 `laifaxin-agent`）及实际配置目录（默认 `~/.config/laifaxin-skill/` 或 `LAIFAXIN_CONFIG_DIR` 自定义目录）。消费者真实宿主冷装与线上端到端撤销尚未实测。
@@ -36,4 +36,4 @@
 ## 安全拦截与支持说明
 
 - **拦截处置**：若宿主在抓取、读取或写入任一阶段依据平台规则拦截，按回收到的拦截原文停止受阻动作，不通过换壳、改写或跨源泛化绕过安全检查；作用于特定来源或历史版本的拦截，不影响用户在明确授权范围下对已合法获取文件做纯文档检查，同时已有老账号业务数据与备份目录严禁被误删或重置。
-- **旧版包与支持邮箱**：未版本化或历史旧版压缩包已退役；`.well-known/agent-skills/` 仅留存当前版本带 SHA-256 校验的技能归档；独立官方 Agent 客户端入口为 `https://github.com/tony-apan/laifaxin-agent`（接入说明站 `https://agent.laifa.xin`）。技术支持邮箱为 `help@zhijixinxi.com`。
+- **旧版包与支持渠道**：未版本化或历史旧版压缩包已退役；`.well-known/agent-skills/` 仅留存当前版本带 SHA-256 校验的技能归档；独立官方 Agent 客户端入口为 `https://github.com/tony-apan/laifaxin-agent`（接入说明站 `https://agent.laifa.xin`）。在线反馈入口为 `https://skill.maozhishi.com/feedback/`（可留常用邮箱接收已受理、已确认与已解决自动通知；AI 直提协议见 `https://feedback.laifa.xin/llms.txt`），技术支持邮箱为 `help@zhijixinxi.com`。
