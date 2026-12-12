@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>在线问题反馈与进度追踪 · 贸知事</title>
-<meta name="description" content="提交贸知事技能仓使用中遇到的报错、安装异常或改进建议。支持 AI 助手一键预填参数，留下邮箱即可在已受理、已确认、已解决三个节点自动收到邮件通知。">
+<title>问题反馈 · 贸知事</title>
+<meta name="description" content="提交贸知事技能仓使用中遇到的问题。直接写清现象、留个邮箱，受理、确认、修好发版会自动发邮件通知你。">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 <style>
@@ -13,21 +13,18 @@
     --blue:#1770cb; --blue-d:#125db0; --sky:#e8f3fd; --sky2:#f4f9fe;
     --line:#d9e9f7; --line2:#e7f1fa; --surface:#f9fcff;
     --green:#15803d; --green-bg:#ecfdf3; --green-line:#bbf7d0;
-    --amber:#9a5b06; --amber-bg:#fff8e6; --amber-line:#f5dca3;
     --red:#b91c1c; --red-bg:#fef2f2; --red-line:#fecaca;
     --r:20px;
     --sh:0 2px 6px rgba(23,50,79,.04), 0 20px 44px -20px rgba(23,112,203,.20);
-    --sh-sm:0 2px 6px rgba(23,50,79,.03), 0 10px 26px -14px rgba(23,112,203,.14);
   }
   * { margin:0; padding:0; box-sizing:border-box; }
   html { scroll-padding-top:96px; overflow-x:clip; }
   body {
     font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
     color:var(--ink);
-    background:radial-gradient(960px 440px at 84% -120px, #e6f2fe 0%, rgba(230,242,254,0) 70%), #f8fbff;
+    background:radial-gradient(880px 400px at 80% -100px, #e6f2fe 0%, rgba(230,242,254,0) 70%), #f8fbff;
     line-height:1.7; -webkit-font-smoothing:antialiased; overflow-x:clip;
   }
-  .wrap { max-width:1120px; margin:0 auto; padding:0 28px; }
   a { color:var(--blue); }
 
   /* Sticky translucent topbar aligned with homepage */
@@ -73,7 +70,6 @@
   .nav-cta:hover { background:var(--blue-d); color:#fff !important; }
   @media (max-width:820px){
     .topbar-in { flex-wrap:wrap; row-gap:10px; padding:14px 18px; }
-    .wrap { padding:0 18px; }
     .brand .svc, .brand .sep, .brand small { display:none; }
     .nav { flex:none; width:100%; margin-left:0; flex-wrap:wrap; row-gap:8px; gap:16px; }
     .nav-cta { margin-left:0; }
@@ -82,134 +78,84 @@
     .drop { left:16px; right:16px; width:auto; }
   }
 
-  /* Compact Hero */
-  .hero { padding:34px 0 22px; }
-  .eyebrow {
-    display:inline-flex; align-items:center; gap:8px;
-    font-size:12.5px; font-weight:700; letter-spacing:.06em;
-    color:var(--blue-d); background:var(--sky); border:1px solid #cfe3fa;
-    padding:4px 12px; border-radius:999px; margin-bottom:12px;
-  }
-  .eyebrow::before { content:""; width:7px; height:7px; border-radius:50%; background:var(--blue); }
-  h1 { font-size:clamp(26px, 3.8vw, 38px); font-weight:800; line-height:1.22; letter-spacing:-.015em; }
-  h1 .mark { color:var(--blue); }
-  .lead { margin-top:8px; font-size:15px; color:var(--ink2); max-width:46em; }
+  /* Calm single-column container */
+  .container { max-width:640px; margin:0 auto; padding:42px 20px 64px; }
+  @media (max-width:600px){ .container { padding:26px 16px 48px; } }
 
-  /* Sleek single-bar 3-step strip */
-  .loop-strip {
-    margin-top:18px; display:flex; align-items:center; flex-wrap:wrap; gap:10px 18px;
-    background:#fff; border:1px solid var(--line); border-radius:14px;
-    padding:12px 18px; box-shadow:var(--sh-sm); font-size:13.5px; color:var(--ink2);
-  }
-  .ls-item { display:inline-flex; align-items:center; gap:8px; }
-  .ls-num {
-    width:22px; height:22px; border-radius:50%; background:var(--sky); color:var(--blue-d);
-    font-size:12px; font-weight:800; display:inline-flex; align-items:center; justify-content:center; flex:none;
-  }
-  .ls-item strong { color:var(--ink); font-weight:700; }
-  .ls-sep { color:#b8d0e8; font-weight:700; user-select:none; }
-  @media (max-width:760px){ .ls-sep { display:none; } .loop-strip { flex-direction:column; align-items:flex-start; gap:8px; } }
+  .head { margin-bottom:24px; }
+  h1 { font-size:clamp(26px, 5vw, 34px); font-weight:800; line-height:1.25; letter-spacing:-.015em; }
+  h1 .mark { color:var(--blue); }
+  .sub { margin-top:8px; font-size:14.5px; color:var(--ink2); }
 
   /* Banners */
   .banner { margin:0 0 18px; padding:13px 16px; border-radius:14px; font-size:14px; display:none; }
   .banner.show { display:block; }
-  .banner.info { background:var(--sky2); border:1px solid #c5dff8; color:var(--ink); }
   .banner.ok { background:var(--green-bg); border:1px solid var(--green-line); color:#14532d; }
   .banner.err { background:var(--red-bg); border:1px solid var(--red-line); color:var(--red); }
 
-  /* Main layout */
-  .main-grid { display:grid; grid-template-columns:1.62fr .96fr; gap:24px; align-items:start; }
-  .main-grid > * { min-width:0; }
-  @media (max-width:920px){ .main-grid { grid-template-columns:minmax(0, 1fr); } }
+  /* Optional AI diagnostic pill (hidden unless prefilled via URL) */
+  .diag-bar {
+    display:none; margin:0 0 16px; background:var(--sky2); border:1px solid #cfe3fa;
+    border-radius:12px; font-size:13px; color:var(--ink2); overflow:hidden;
+  }
+  .diag-bar.show { display:block; }
+  .diag-bar summary {
+    list-style:none; cursor:pointer; padding:10px 14px;
+    display:flex; align-items:center; justify-content:space-between; gap:8px; font-weight:600; color:var(--blue-d);
+  }
+  .diag-bar summary::-webkit-details-marker { display:none; }
+  .diag-meta {
+    padding:10px 14px 12px; border-top:1px solid #d9e9f7; background:#fff;
+    display:flex; flex-wrap:wrap; gap:6px 12px; font-size:12.5px; color:var(--ink2);
+  }
+  .diag-meta code { background:var(--sky2); padding:1px 6px; border-radius:5px; font-size:12px; color:var(--ink); }
 
   .card {
     background:#fff; border:1px solid var(--line); border-radius:var(--r);
-    padding:26px 28px 28px; box-shadow:var(--sh); min-width:0; max-width:100%;
+    padding:26px 28px 28px; box-shadow:var(--sh);
   }
-  @media (max-width:600px){
-    .card { padding:18px 16px 20px; }
-    .hero { padding:24px 0 18px; }
-    .adv-box summary { flex-wrap:wrap; row-gap:4px; }
-  }
+  @media (max-width:600px){ .card { padding:20px 18px 22px; } }
 
-  .sec-lbl {
-    display:flex; align-items:center; justify-content:space-between; gap:8px;
-    font-size:13.5px; font-weight:700; color:var(--ink); margin-bottom:8px;
-  }
-  .sec-lbl .req { color:#d9531e; margin-left:3px; }
-  .sec-lbl .hint { font-weight:500; color:var(--mut); font-size:12px; }
-
-  /* Tactile pill selectors */
-  .chip-group { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:18px; }
+  /* Compact 1-row module pills */
+  .chip-group { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:20px; }
   .chip-btn {
     appearance:none; font-family:inherit; font-size:13.5px; font-weight:600;
     color:var(--ink2); background:var(--surface); border:1px solid var(--line);
-    border-radius:999px; padding:7px 14px; cursor:pointer;
-    transition:all .15s ease; line-height:1.35;
+    border-radius:999px; padding:6px 14px; cursor:pointer; transition:all .15s ease;
   }
   .chip-btn:hover { border-color:#8cbef2; background:var(--sky2); color:var(--ink); }
   .chip-btn[aria-pressed="true"] {
     background:var(--sky); border-color:var(--blue); color:var(--blue-d); font-weight:700;
-    box-shadow:0 0 0 1px rgba(23,112,203,.15);
   }
 
-  .fg { margin-bottom:16px; }
-  .frow { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-bottom:14px; }
-  @media (max-width:600px){ .frow { grid-template-columns:1fr; } }
-  .frow .fg { margin-bottom:0; }
+  .fg { margin-bottom:18px; }
+  .lbl {
+    display:flex; align-items:center; justify-content:space-between; gap:8px;
+    font-size:14.5px; font-weight:700; color:var(--ink); margin-bottom:8px;
+  }
+  .lbl .hint { font-size:12.5px; font-weight:500; color:var(--mut); }
 
-  input[type="text"], input[type="email"], select, textarea {
+  input[type="email"], textarea {
     width:100%; font-family:inherit; font-size:14.5px; color:var(--ink);
-    background:#fff; border:1px solid #cbdcf0; border-radius:11px;
-    padding:10px 13px; transition:border-color .15s, box-shadow .15s;
+    background:#fff; border:1px solid #cbdcf0; border-radius:12px;
+    padding:11px 14px; transition:border-color .15s, box-shadow .15s;
   }
-  select {
-    appearance:none;
-    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23527494' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
-    background-repeat:no-repeat; background-position:right 12px center; padding-right:34px; cursor:pointer;
-  }
-  input:focus, select:focus, textarea:focus {
+  input:focus, textarea:focus {
     outline:none; border-color:var(--blue); box-shadow:0 0 0 3px rgba(23,112,203,.13);
   }
   input::placeholder, textarea::placeholder { color:#8ca3ba; }
-  textarea { min-height:112px; resize:vertical; line-height:1.62; }
-  .field-foot { display:flex; justify-content:space-between; align-items:center; gap:8px; margin-top:5px; font-size:12px; color:var(--mut); }
-
-  /* Highlighted Email Card */
-  .mail-box {
-    background:linear-gradient(180deg, #f2f8fe 0%, #f9fcff 100%);
-    border:1px solid #cfe3fa; border-radius:14px; padding:15px 17px; margin:16px 0;
-  }
-  .mail-head { display:flex; align-items:center; gap:8px; margin-bottom:8px; font-size:13.5px; font-weight:700; color:var(--ink); }
-  .mail-head svg { color:var(--blue); flex:none; }
-  .rec-pill { font-size:11px; font-weight:700; background:var(--blue); color:#fff; border-radius:999px; padding:1px 8px; }
-  .mail-note { margin-top:6px; font-size:12.5px; color:var(--mut); }
-
-  /* Collapsible advanced fields */
-  .adv-box {
-    border:1px dashed #c8dcf1; border-radius:14px; background:#fbfdff;
-    margin:14px 0 18px; overflow:hidden;
-  }
-  .adv-box summary {
-    list-style:none; cursor:pointer; padding:11px 15px;
-    display:flex; align-items:center; justify-content:space-between; gap:10px;
-    font-size:13.5px; font-weight:700; color:var(--ink2); user-select:none;
-  }
-  .adv-box summary::-webkit-details-marker { display:none; }
-  .adv-box summary:hover { background:var(--sky2); color:var(--blue-d); }
-  .adv-tags { font-size:12px; font-weight:500; color:var(--mut); }
-  .adv-inner { padding:14px 15px 16px; border-top:1px solid var(--line2); background:#fff; }
+  textarea { min-height:142px; resize:vertical; line-height:1.65; }
+  .note { margin-top:6px; font-size:12.5px; color:var(--mut); }
 
   .hp-wrap { position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden; opacity:0; }
 
-  .submit-bar {
-    padding-top:16px; border-top:1px solid var(--line2);
-    display:flex; flex-direction:column; align-items:flex-start; gap:14px;
+  .submit-row {
+    margin-top:20px; display:flex; flex-direction:column; align-items:flex-start; gap:14px;
   }
-  .ts-wrap { min-height:66px; }
+  .ts-wrap { min-height:65px; }
   .btn-primary {
     appearance:none; border:0; border-radius:999px; background:var(--blue); color:#fff;
-    font-family:inherit; font-size:15px; font-weight:700; padding:12px 28px; min-height:46px;
+    font-family:inherit; font-size:15px; font-weight:700; padding:12px 30px; min-height:46px;
     cursor:pointer; box-shadow:0 10px 22px -10px rgba(23,112,203,.6);
     transition:background .15s, transform .15s;
   }
@@ -218,48 +164,21 @@
   .btn-ghost {
     appearance:none; border:1px solid var(--line); border-radius:999px; background:#fff; color:var(--blue-d);
     font-family:inherit; font-size:13.5px; font-weight:700; padding:8px 16px; cursor:pointer;
-    text-decoration:none; display:inline-flex; align-items:center; gap:6px;
+    text-decoration:none; display:inline-flex; align-items:center;
   }
   .btn-ghost:hover { background:var(--sky2); border-color:#9dc6f5; }
 
-  /* Sidebar */
-  .sidebar { position:sticky; top:86px; display:flex; flex-direction:column; gap:16px; }
-  @media (max-width:920px){ .sidebar { position:static; } }
-  .side-card {
-    background:#fff; border:1px solid var(--line); border-radius:18px;
-    padding:18px 20px; box-shadow:var(--sh-sm);
+  .quiet-foot {
+    margin-top:18px; text-align:center; font-size:13px; color:var(--mut); line-height:1.8;
   }
-  .side-card h3 { font-size:15px; font-weight:800; color:var(--ink); margin-bottom:10px; }
-  .side-card p { font-size:13.5px; color:var(--ink2); line-height:1.68; }
+  .quiet-foot a { color:var(--ink2); text-decoration:none; font-weight:600; }
+  .quiet-foot a:hover { color:var(--blue); text-decoration:underline; }
 
-  .node-list { list-style:none; display:flex; flex-direction:column; gap:10px; }
-  .node-list li { display:flex; align-items:flex-start; gap:10px; font-size:13px; color:var(--ink2); line-height:1.55; }
-  .n-dot { width:8px; height:8px; border-radius:50%; margin-top:6px; flex:none; background:var(--blue); }
-  .n-dot.ok { background:var(--green); }
-  .n-dot.amber { background:#d97706; }
-
-  .trust-pills { display:flex; flex-wrap:wrap; gap:6px; margin-top:12px; padding-top:12px; border-top:1px solid var(--line2); }
-  .t-pill { font-size:12px; font-weight:600; color:var(--ink2); background:var(--sky2); border:1px solid var(--line2); border-radius:999px; padding:3px 10px; }
-
-  .prompt-copy-box {
-    background:var(--sky2); border:1px solid #d5e6fa; border-radius:12px;
-    padding:11px 13px; font-size:13px; color:var(--ink); line-height:1.6; margin:10px 0;
-  }
-  .copy-mini {
-    appearance:none; border:1px solid #bfd8f5; background:#fff; color:var(--blue-d);
-    border-radius:999px; font-family:inherit; font-size:12.5px; font-weight:700;
-    padding:5px 14px; cursor:pointer; transition:background .15s;
-  }
-  .copy-mini:hover { background:var(--sky); }
-  .param-ref { margin-top:10px; font-size:12.5px; color:var(--mut); }
-  .param-ref summary { cursor:pointer; font-weight:600; color:var(--blue-d); }
-  .param-ref code { background:var(--sky2); padding:1px 5px; border-radius:4px; font-size:11.5px; color:var(--ink); }
-
-  /* Status Tracker View */
+  /* Status view */
   .stages { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin:18px 0; }
-  @media (max-width:640px){ .stages { grid-template-columns:1fr; } }
-  .stg { border:1px solid var(--line); border-radius:12px; padding:12px 14px; background:var(--surface); font-size:13px; color:var(--mut); }
-  .stg strong { display:block; font-size:14px; color:var(--ink2); margin-bottom:2px; }
+  @media (max-width:560px){ .stages { grid-template-columns:1fr; } }
+  .stg { border:1px solid var(--line); border-radius:12px; padding:11px 13px; background:var(--surface); font-size:13px; color:var(--mut); }
+  .stg strong { display:block; font-size:13.5px; color:var(--ink2); }
   .stg.active { background:var(--sky); border-color:var(--blue); color:var(--ink); }
   .stg.active strong { color:var(--blue-d); }
   .stg.done { background:var(--green-bg); border-color:var(--green-line); color:#14532d; }
@@ -268,13 +187,6 @@
   .timeline li { position:relative; font-size:14px; color:var(--ink2); }
   .timeline li::before { content:""; position:absolute; left:-21px; top:7px; width:8px; height:8px; border-radius:50%; background:var(--blue); }
   .timeline .tm { font-size:12px; color:var(--mut); display:block; }
-
-  footer {
-    margin-top:54px; padding:24px 0 40px; border-top:1px solid var(--line2);
-    font-size:13px; color:var(--mut); display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px;
-  }
-  footer a { color:var(--ink2); text-decoration:none; font-weight:600; }
-  footer a:hover { color:var(--blue); }
 </style>
 </head>
 <body>
@@ -306,166 +218,87 @@
   </div>
 </header>
 
-<div class="wrap">
-  <section class="hero">
-    <div class="eyebrow">问题反馈 · 事事有反馈</div>
-    <h1>遇到卡点？<span class="mark">1 分钟提交，进度发邮件通知</span></h1>
-    <p class="lead">无需注册 GitHub，也不用整理长邮件。选一下模块、写清现象，留个常用邮箱就能全程收到进展提醒。</p>
-    <div class="loop-strip" aria-label="处理闭环说明">
-      <span class="ls-item"><span class="ls-num">1</span><span><strong>提交即受理</strong> · 立即发回执并去重归并</span></span>
-      <span class="ls-sep" aria-hidden="true">→</span>
-      <span class="ls-item"><span class="ls-num">2</span><span><strong>核验立项</strong> · 确认复现或需补充时发邮件</span></span>
-      <span class="ls-sep" aria-hidden="true">→</span>
-      <span class="ls-item"><span class="ls-num">3</span><span><strong>修复发布</strong> · 上线新版直达升级命令</span></span>
-    </div>
-  </section>
+<main class="container">
+  <div class="head">
+    <h1>遇到问题？<span class="mark">直接说就行</span></h1>
+    <p class="sub">提交后自动建单排查；受理、确认、修好发版都会发邮件通知你。</p>
+  </div>
 
-  <div id="prefillBanner" class="banner info"></div>
   <div id="resultBanner" class="banner"></div>
 
-  <!-- Ticket status view (?ticket=...&token=...) -->
+  <!-- Ticket status tracker (?ticket=...&token=...) -->
   <div id="statusView" style="display:none;">
     <div class="card">
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
         <div>
           <span style="font-size:12.5px;font-weight:700;color:var(--mut);">工单编号：<span id="stId">-</span></span>
-          <h2 id="stTitle" style="font-size:22px;margin-top:4px;">正在读取工单状态...</h2>
+          <h2 id="stTitle" style="font-size:20px;margin-top:4px;">正在读取工单状态...</h2>
         </div>
-        <a href="/feedback/index.html" class="btn-ghost">提交新反馈</a>
+        <a href="/feedback/index.html" class="btn-ghost">再提一条</a>
       </div>
-
       <div class="stages">
-        <div class="stg" id="stg1"><strong>1. 已受理</strong>已建单并进入排查队列</div>
-        <div class="stg" id="stg2"><strong>2. 已确认 / 排查中</strong>维护团队已确认或待补充信息</div>
-        <div class="stg" id="stg3"><strong>3. 已解决并发布</strong>已修复发布，可更新后复测</div>
+        <div class="stg" id="stg1"><strong>1. 已受理</strong>排队排查</div>
+        <div class="stg" id="stg2"><strong>2. 已确认</strong>正在处理</div>
+        <div class="stg" id="stg3"><strong>3. 已解决</strong>可更新复测</div>
       </div>
-
       <div id="stMeta" style="font-size:13.5px;color:var(--ink2);margin-bottom:10px;"></div>
-      <div id="stNote" class="banner info" style="margin:12px 0;"></div>
-      <h3 style="font-size:15px;margin-top:18px;">处理时间线</h3>
+      <div id="stNote" class="banner" style="margin:12px 0;background:var(--sky2);border:1px solid #c5dff8;color:var(--ink);"></div>
+      <h3 style="font-size:15px;margin-top:16px;">处理记录</h3>
       <ul id="stTimeline" class="timeline"></ul>
 
-      <div id="reopenBox" style="display:none;margin-top:22px;padding-top:18px;border-top:1px solid var(--line2);">
-        <h3 style="font-size:15.5px;margin-bottom:8px;">更新后问题仍存在？一键重开工单</h3>
+      <div id="reopenBox" style="display:none;margin-top:20px;padding-top:18px;border-top:1px solid var(--line2);">
         <div class="fg">
-          <textarea id="reopenReason" placeholder="请简述更新后的复现情况（至少 4 个字）..."></textarea>
+          <label class="lbl" for="reopenReason">更新后问题还在？简述一下情况即可重开</label>
+          <textarea id="reopenReason" style="min-height:84px;" placeholder="例如：已更新到最新版，哪一步依然报错..."></textarea>
         </div>
         <div class="ts-wrap"><div id="reopenTurnstile"></div></div>
-        <button id="reopenBtn" type="button" class="btn-primary">提交重开工单</button>
+        <button id="reopenBtn" type="button" class="btn-primary">重开工单</button>
       </div>
     </div>
   </div>
 
-  <!-- Clean Submission Form + Sticky Sidebar -->
-  <div id="submitView" class="main-grid">
+  <!-- Ultra-simple 2-box submission form -->
+  <div id="submitView">
+    <details id="diagBar" class="diag-bar">
+      <summary>
+        <span>✨ 已附带 AI 诊断信息，请核对内容后提交</span>
+        <span style="font-size:12px;font-weight:500;">点击展开 ▾</span>
+      </summary>
+      <div class="diag-meta" id="diagMeta"></div>
+    </details>
+
     <form id="fbForm" class="card" novalidate>
       <input type="hidden" id="skill" name="skill" value="laifaxin-leadgen">
-      <div class="sec-lbl"><span>1. 涉及哪个技能或站点<span class="req">*</span></span></div>
-      <div class="chip-group" id="skillChips" role="group" aria-label="涉及技能">
-        <button type="button" class="chip-btn" data-value="laifaxin-leadgen" aria-pressed="true">找客户发开发信</button>
-        <button type="button" class="chip-btn" data-value="laifaxin-agent" aria-pressed="false">来发信 Agent 客户端</button>
-        <button type="button" class="chip-btn" data-value="laicms-site-builder" aria-pressed="false">独立站建站与 SEO</button>
-        <button type="button" class="chip-btn" data-value="b2b-platforms" aria-pressed="false">B2B 平台背书</button>
-        <button type="button" class="chip-btn" data-value="docs-site" aria-pressed="false">官网教程与页面</button>
-        <button type="button" class="chip-btn" data-value="other" aria-pressed="false">其他问题</button>
-      </div>
-
-      <input type="hidden" id="category" name="category" value="api-error">
-      <div class="sec-lbl"><span>2. 属于哪类情况<span class="req">*</span></span></div>
-      <div class="chip-group" id="categoryChips" role="group" aria-label="问题类型">
-        <button type="button" class="chip-btn" data-value="api-error" aria-pressed="true">接口报错 / 截断</button>
-        <button type="button" class="chip-btn" data-value="install-error" aria-pressed="false">安装 / 安全拦截</button>
-        <button type="button" class="chip-btn" data-value="auth-error" aria-pressed="false">登录 / 授权异常</button>
-        <button type="button" class="chip-btn" data-value="workflow-bug" aria-pressed="false">执行卡死 / 计数异常</button>
-        <button type="button" class="chip-btn" data-value="docs-error" aria-pressed="false">教程不清楚</button>
-        <button type="button" class="chip-btn" data-value="feature-request" aria-pressed="false">功能建议</button>
-        <button type="button" class="chip-btn" data-value="other" aria-pressed="false">其他</button>
+      <div class="chip-group" id="skillChips" role="group" aria-label="涉及模块">
+        <button type="button" class="chip-btn" data-value="laifaxin-leadgen" aria-pressed="true">来发信获客</button>
+        <button type="button" class="chip-btn" data-value="laifaxin-agent" aria-pressed="false">Agent 客户端</button>
+        <button type="button" class="chip-btn" data-value="laicms-site-builder" aria-pressed="false">独立站建站</button>
+        <button type="button" class="chip-btn" data-value="other" aria-pressed="false">B2B / 其他</button>
       </div>
 
       <div class="fg">
-        <label class="sec-lbl" for="title"><span>3. 一句话概括问题<span class="req">*</span></span></label>
-        <input id="title" name="title" type="text" maxlength="120" required placeholder="例如：公司列表查询返回较大时提示 JSON 截断">
-      </div>
-
-      <div class="fg">
-        <label class="sec-lbl" for="summary">
-          <span>4. 详细现象或报错原文<span class="req">*</span></span>
+        <label class="lbl" for="summary">
+          <span>发生了什么？</span>
           <span class="hint" id="summaryCount">0 / 4000</span>
         </label>
-        <textarea id="summary" name="summary" maxlength="4000" required placeholder="贴出报错提示，或简述你做到哪一步卡住了。后台会自动过滤 token 和密码，但请不要粘贴真实客户名单或隐私。"></textarea>
+        <textarea id="summary" name="summary" maxlength="4000" required placeholder="直接粘贴报错，或说说你卡在哪一步就行。密码和密钥会自动脱敏。"></textarea>
       </div>
 
-      <div class="mail-box">
-        <div class="mail-head">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-          <span>接收进度的常用邮箱</span>
-          <span class="rec-pill">推荐</span>
-        </div>
-        <input id="notify_email" name="notify_email" type="email" maxlength="254" placeholder="name@company.com（可选，留空仅生成进度查询链接）">
-        <p class="mail-note">仅在【已受理】【已确认】【已解决发布】时发信通知，邮箱仅存加密工单库，永不公开，随时可一键退订。</p>
+      <div class="fg" style="margin-bottom:0;">
+        <label class="lbl" for="notify_email">
+          <span>修好了通知哪个邮箱？</span>
+          <span class="hint">可选，推荐填写</span>
+        </label>
+        <input id="notify_email" name="notify_email" type="email" maxlength="254" placeholder="name@company.com">
+        <p class="note">仅发受理 / 确认 / 修复进度邮件，绝不公开，随时可退订。</p>
       </div>
-
-      <details id="advDetails" class="adv-box">
-        <summary>
-          <span>补充环境版本与复现线索（可选）</span>
-          <span class="adv-tags">AI 助手 / 版本号 / 报错码 / 复现步骤 ▾</span>
-        </summary>
-        <div class="adv-inner">
-          <div class="frow">
-            <div class="fg">
-              <label class="sec-lbl" for="host_client"><span>使用的 AI 助手</span></label>
-              <select id="host_client" name="host_client">
-                <option value="muse">Muse（云端助手）</option>
-                <option value="claude-code">Claude Code</option>
-                <option value="codex">Codex CLI</option>
-                <option value="cursor">Cursor</option>
-                <option value="antigravity">Antigravity</option>
-                <option value="windsurf">Windsurf</option>
-                <option value="openclaw">OpenClaw / WorkBuddy</option>
-                <option value="manual-web">仅使用官网页面</option>
-                <option value="other">其他助手</option>
-              </select>
-            </div>
-            <div class="fg">
-              <label class="sec-lbl" for="severity"><span>紧急程度</span></label>
-              <select id="severity" name="severity">
-                <option value="normal">普通（影响部分步骤）</option>
-                <option value="high">较紧急（主要流程受阻）</option>
-                <option value="blocker">完全阻塞（无法安装或开工）</option>
-                <option value="low">轻微建议 / 文档笔误</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="frow">
-            <div class="fg">
-              <label class="sec-lbl" for="skill_version"><span>技能版本</span><span class="hint">如 1.7.9</span></label>
-              <input id="skill_version" name="skill_version" type="text" maxlength="40" placeholder="可留空">
-            </div>
-            <div class="fg">
-              <label class="sec-lbl" for="agent_version"><span>Agent 客户端版本</span><span class="hint">如 6.1.54</span></label>
-              <input id="agent_version" name="agent_version" type="text" maxlength="40" placeholder="可留空">
-            </div>
-          </div>
-
-          <div class="fg">
-            <label class="sec-lbl" for="error_code"><span>报错码 / 出错接口</span><span class="hint">用于自动去重归并</span></label>
-            <input id="error_code" name="error_code" type="text" maxlength="200" placeholder="例如：POST /refine/company-list + rc=2">
-          </div>
-
-          <div class="fg" style="margin-bottom:0;">
-            <label class="sec-lbl" for="repro_steps"><span>复现步骤或已做排查</span></label>
-            <textarea id="repro_steps" name="repro_steps" maxlength="2000" style="min-height:76px;" placeholder="例如：1. 执行哪个步骤 2. 重试 2 次后仍报错"></textarea>
-          </div>
-        </div>
-      </details>
 
       <div class="hp-wrap" aria-hidden="true">
         <label for="website">Website</label>
         <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
       </div>
 
-      <div class="submit-bar">
+      <div class="submit-row">
         <div class="ts-wrap">
           <div id="tsWidget" class="cf-turnstile"
             data-sitekey="0x4AAAAAAGsT112AWzyr0Hpp"
@@ -474,48 +307,17 @@
             data-expired-callback="onTsExpired"
             data-error-callback="onTsError"></div>
         </div>
-        <button id="submitBtn" type="submit" class="btn-primary">提交反馈并开启邮件通知</button>
+        <button id="submitBtn" type="submit" class="btn-primary">提交反馈</button>
       </div>
     </form>
 
-    <aside class="sidebar">
-      <div class="side-card">
-        <h3>事事有反馈：你会收到哪几次通知？</h3>
-        <ul class="node-list">
-          <li><span class="n-dot"></span><span><strong>已受理回执：</strong>提交后立刻发给你工单号与进度查看链接。</span></li>
-          <li><span class="n-dot amber"></span><span><strong>已确认 / 追问：</strong>维护团队核验复现或需补充排查线索时发信同步。</span></li>
-          <li><span class="n-dot ok"></span><span><strong>已解决并发布：</strong>新版本上线后发升级指令；若仍未解决可一键重开。</span></li>
-        </ul>
-        <div class="trust-pills">
-          <span class="t-pill">自动脱敏 Token / 密钥</span>
-          <span class="t-pill">24 小时同类去重</span>
-          <span class="t-pill">邮箱永不公开</span>
-        </div>
-      </div>
-
-      <div class="side-card">
-        <h3>让 AI 助手帮你一键预填</h3>
-        <p>遇到报错懒得手动填，可以把下面这句话直接发给你的 AI 助手，让它拼好脱敏链接再给你点开核对：</p>
-        <div class="prompt-copy-box" id="aiPromptBox">把这次报错按 skill.maozhishi.com/feedback 的 URL 参数预填成一条不含账号密码、密钥与客户隐私的反馈链接发我。</div>
-        <button type="button" class="copy-mini" id="copyAiPrompt">复制这句话发给 AI</button>
-        <details class="param-ref">
-          <summary>查看支持的 URL 预填参数</summary>
-          <p style="margin-top:6px;">可带入：<code>skill</code>、<code>ver</code>、<code>agent</code>、<code>host</code>、<code>cat</code>、<code>sev</code>、<code>err</code>、<code>title</code>、<code>summary</code>、<code>repro</code>。</p>
-        </details>
-      </div>
-
-      <div class="side-card">
-        <h3>其他沟通渠道</h3>
-        <p>如有商务对接或紧急故障补充材料，可直接发邮件至 <a href="mailto:help@zhijixinxi.com">help@zhijixinxi.com</a>，或在 <a href="/contact/index.html">联系客服</a> 扫码加入交流群。</p>
-      </div>
-    </aside>
+    <p class="quiet-foot">
+      需要发截图或紧急联系：<a href="mailto:help@zhijixinxi.com">help@zhijixinxi.com</a>
+      &nbsp;·&nbsp;
+      <a href="https://feedback.laifa.xin/llms.txt" target="_blank" rel="noopener">AI 助手直连文档 (llms.txt)</a>
+    </p>
   </div>
-
-  <footer>
-    <span>贸知事 AI 工作技能仓 · 问题反馈中心</span>
-    <span><a href="/">技能站首页</a> · <a href="/contact/index.html">联系客服</a> · <a href="mailto:help@zhijixinxi.com">help@zhijixinxi.com</a></span>
-  </footer>
-</div>
+</main>
 
 <script>
 (function(){
@@ -539,70 +341,37 @@
       .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   }
 
-  function bindChipGroup(groupId, inputId) {
-    var group = document.getElementById(groupId);
-    var hidden = document.getElementById(inputId);
+  function setSkillChip(val) {
+    var group = document.getElementById('skillChips');
+    var hidden = document.getElementById('skill');
     if (!group || !hidden) return;
-    group.addEventListener('click', function(e) {
-      var btn = e.target.closest('.chip-btn');
-      if (!btn) return;
-      var val = btn.getAttribute('data-value') || '';
-      hidden.value = val;
-      group.querySelectorAll('.chip-btn').forEach(function(b) {
-        b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
-      });
-    });
-  }
-
-  function setChipValue(groupId, inputId, val) {
-    var group = document.getElementById(groupId);
-    var hidden = document.getElementById(inputId);
-    if (!group || !hidden) return false;
+    var mapped = (val === 'b2b-platforms' || val === 'docs-site') ? 'other' : val;
     var matched = false;
     group.querySelectorAll('.chip-btn').forEach(function(b) {
-      var hit = b.getAttribute('data-value') === val;
+      var hit = b.getAttribute('data-value') === mapped;
       if (hit) matched = true;
       b.setAttribute('aria-pressed', hit ? 'true' : 'false');
     });
-    if (matched) { hidden.value = val; }
-    else {
-      // Restore previously selected
-      group.querySelectorAll('.chip-btn').forEach(function(b) {
-        b.setAttribute('aria-pressed', b.getAttribute('data-value') === hidden.value ? 'true' : 'false');
-      });
-    }
-    return matched;
+    if (matched) hidden.value = val;
   }
 
-  bindChipGroup('skillChips', 'skill');
-  bindChipGroup('categoryChips', 'category');
+  document.getElementById('skillChips').addEventListener('click', function(e) {
+    var btn = e.target.closest('.chip-btn');
+    if (!btn) return;
+    var val = btn.getAttribute('data-value') || 'other';
+    document.getElementById('skill').value = val;
+    this.querySelectorAll('.chip-btn').forEach(function(b) {
+      b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+    });
+  });
 
   var summaryEl = document.getElementById('summary');
   var countEl = document.getElementById('summaryCount');
-  if (summaryEl && countEl) {
-    var syncCount = function(){ countEl.textContent = summaryEl.value.length + ' / 4000'; };
-    summaryEl.addEventListener('input', syncCount);
-  }
-
-  var copyAiBtn = document.getElementById('copyAiPrompt');
-  if (copyAiBtn) {
-    copyAiBtn.addEventListener('click', function(){
-      var txt = document.getElementById('aiPromptBox').innerText.trim();
-      var done = function(){
-        var old = copyAiBtn.textContent;
-        copyAiBtn.textContent = '已复制，去发给 AI';
-        setTimeout(function(){ copyAiBtn.textContent = old; }, 2200);
-      };
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(txt).then(done).catch(function(){});
-      }
-    });
-  }
+  summaryEl.addEventListener('input', function(){ countEl.textContent = summaryEl.value.length + ' / 4000'; });
 
   var qs = new URLSearchParams(window.location.search);
   var qTicket = qs.get('ticket');
   var qToken = qs.get('token');
-
   if (qTicket && qToken) {
     document.getElementById('submitView').style.display = 'none';
     document.getElementById('statusView').style.display = 'block';
@@ -610,50 +379,54 @@
     return;
   }
 
-  var prefilledCount = 0;
-  var advPrefilled = false;
-  if (qs.get('skill') && setChipValue('skillChips', 'skill', qs.get('skill'))) prefilledCount++;
-  var qCat = qs.get('cat') || qs.get('category');
-  if (qCat && setChipValue('categoryChips', 'category', qCat)) prefilledCount++;
+  // Hidden prefill context from AI links (?msg=&meta=... or ?skill=&ver=&agent=&host=&cat=&err=&title=&summary=)
+  var ctxMeta = {
+    skill_version: qs.get('ver') || qs.get('skill_version') || '',
+    agent_version: qs.get('agent') || qs.get('agent_version') || '',
+    host_client: qs.get('host') || qs.get('host_client') || 'manual-web',
+    category: qs.get('cat') || qs.get('category') || 'other',
+    severity: qs.get('sev') || qs.get('severity') || 'normal',
+    error_code: qs.get('err') || qs.get('error_code') || '',
+    title: qs.get('title') || '',
+    repro_steps: qs.get('repro') || qs.get('repro_steps') || ''
+  };
 
-  var advFields = [
-    ['ver', 'skill_version'], ['skill_version', 'skill_version'],
-    ['agent', 'agent_version'], ['agent_version', 'agent_version'],
-    ['host', 'host_client'], ['host_client', 'host_client'],
-    ['sev', 'severity'], ['severity', 'severity'],
-    ['err', 'error_code'], ['error_code', 'error_code'],
-    ['repro', 'repro_steps'], ['repro_steps', 'repro_steps']
-  ];
-  advFields.forEach(function(pair){
-    var val = qs.get(pair[0]);
-    if (!val) return;
-    var el = document.getElementById(pair[1]);
-    if (!el) return;
-    if (el.tagName === 'SELECT') {
-      for (var i = 0; i < el.options.length; i++) {
-        if (el.options[i].value === val) { el.value = val; prefilledCount++; advPrefilled = true; break; }
+  if (qs.get('skill')) setSkillChip(qs.get('skill'));
+  if (qs.get('meta')) {
+    qs.get('meta').split(',').map(function(s){ return s.trim(); }).filter(Boolean).forEach(function(part) {
+      if (part.indexOf('@') > 0) {
+        var kv = part.split('@');
+        var k = kv[0], v = kv[1] || '';
+        if (k === 'agent' || k === 'laifaxin-agent') {
+          ctxMeta.agent_version = ctxMeta.agent_version || v;
+          if (!qs.get('skill') && k === 'laifaxin-agent') setSkillChip('laifaxin-agent');
+        } else {
+          if (!qs.get('skill')) setSkillChip(k === 'leadgen' ? 'laifaxin-leadgen' : k);
+          ctxMeta.skill_version = ctxMeta.skill_version || v;
+        }
+      } else if (ctxMeta.host_client === 'manual-web') {
+        ctxMeta.host_client = part;
       }
-    } else {
-      el.value = val; prefilledCount++; advPrefilled = true;
-    }
-  });
-  ['title', 'summary'].forEach(function(k){
-    var val = qs.get(k);
-    if (val) {
-      document.getElementById(k).value = val;
-      prefilledCount++;
-    }
-  });
-  if (summaryEl && countEl) countEl.textContent = summaryEl.value.length + ' / 4000';
-  if (advPrefilled) {
-    document.getElementById('advDetails').open = true;
+    });
   }
-  if (prefilledCount > 0) {
-    showBanner(
-      document.getElementById('prefillBanner'),
-      'info',
-      '<strong>已载入预填上下文：</strong>请核对已填内容，补上接收进度的邮箱并完成人机验证后即可提交。'
-    );
+
+  var msgParam = qs.get('msg') || qs.get('summary') || '';
+  if (msgParam) summaryEl.value = msgParam;
+  else if (ctxMeta.title) summaryEl.value = ctxMeta.title;
+  countEl.textContent = summaryEl.value.length + ' / 4000';
+
+  var diagItems = [];
+  if (ctxMeta.skill_version) diagItems.push('<span>技能版本 <code>' + esc(ctxMeta.skill_version) + '</code></span>');
+  if (ctxMeta.agent_version) diagItems.push('<span>客户端 <code>' + esc(ctxMeta.agent_version) + '</code></span>');
+  if (ctxMeta.host_client && ctxMeta.host_client !== 'manual-web') diagItems.push('<span>助手 <code>' + esc(ctxMeta.host_client) + '</code></span>');
+  if (ctxMeta.error_code) diagItems.push('<span>报错锚点 <code>' + esc(ctxMeta.error_code) + '</code></span>');
+  if (ctxMeta.repro_steps) diagItems.push('<span>复现线索已附带</span>');
+
+  if (diagItems.length > 0 || msgParam) {
+    var diagBar = document.getElementById('diagBar');
+    diagBar.classList.add('show');
+    document.getElementById('diagMeta').innerHTML =
+      diagItems.length ? diagItems.join('') : '<span>已为你预填脱敏描述</span>';
   }
 
   var form = document.getElementById('fbForm');
@@ -662,36 +435,35 @@
 
   form.addEventListener('submit', async function(e) {
     e.preventDefault();
+    var summary = summaryEl.value.trim();
+    if (summary.length < 6) {
+      showBanner(resultBanner, 'err', '请简单写几句遇到的问题（至少 6 个字）。');
+      summaryEl.focus();
+      return;
+    }
     if (!tsToken) {
       showBanner(resultBanner, 'err', '请先完成下方人机验证后再提交。');
-      resultBanner.scrollIntoView({ behavior: 'smooth', block: 'center' });
       return;
     }
 
     var payload = {
       skill: document.getElementById('skill').value,
-      skill_version: document.getElementById('skill_version').value.trim(),
-      agent_version: document.getElementById('agent_version').value.trim(),
-      host_client: document.getElementById('host_client').value,
-      category: document.getElementById('category').value,
-      severity: document.getElementById('severity').value,
-      error_code: document.getElementById('error_code').value.trim(),
-      title: document.getElementById('title').value.trim(),
-      summary: document.getElementById('summary').value.trim(),
-      repro_steps: document.getElementById('repro_steps').value.trim(),
+      skill_version: ctxMeta.skill_version,
+      agent_version: ctxMeta.agent_version,
+      host_client: ctxMeta.host_client,
+      category: ctxMeta.category,
+      severity: ctxMeta.severity,
+      error_code: ctxMeta.error_code,
+      title: ctxMeta.title,
+      summary: summary,
+      repro_steps: ctxMeta.repro_steps,
       notify_email: document.getElementById('notify_email').value.trim(),
       website: document.getElementById('website').value.trim(),
       turnstile_token: tsToken
     };
 
-    if (payload.title.length < 4 || payload.summary.length < 8) {
-      showBanner(resultBanner, 'err', '请填写不少于 4 个字的标题和不少于 8 个字的详细描述。');
-      resultBanner.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      return;
-    }
-
     submitBtn.disabled = true;
-    submitBtn.textContent = '正在提交...';
+    submitBtn.textContent = '提交中...';
     try {
       var resp = await fetch(API_BASE + '/api/v1/feedback/web', {
         method: 'POST',
@@ -700,46 +472,36 @@
       });
       var data = await resp.json();
       if (!resp.ok || !data.ok) {
-        showBanner(resultBanner, 'err', esc(data.error || '提交失败，请检查内容并重试。'));
-        if (window.turnstile) { window.turnstile.reset(); }
+        showBanner(resultBanner, 'err', esc(data.error || '提交失败，请重试。'));
+        if (window.turnstile) window.turnstile.reset();
         tsToken = '';
         return;
       }
 
       var statusLink = '?ticket=' + encodeURIComponent(data.ticket_id) + '&token=' + encodeURIComponent(data.status_token);
-      var msg = '<strong>反馈已受理！工单号：' + esc(data.ticket_id) + '</strong><br>';
-      if (data.merged) {
-        msg += '检测到与过去 24 小时内同类问题相同，已自动合并归档并提升优先级。<br>';
-      }
-      if (data.email_queued) {
-        msg += '受理回执邮件已发出（注意检查收件箱或垃圾箱），后续确认与发布修复时会自动通知。<br>';
-      } else if (data.email_throttled) {
-        msg += '同一邮箱 6 小时内已发过受理回执，本次为您跳过重复回执（工单仍正常追踪，确认/解决时照常发信）。<br>';
-      } else {
-        msg += '您未填写通知邮箱，可收藏下方进度页随时查看进展。<br>';
-      }
-      msg += '<div style="margin-top:10px;"><a class="btn-ghost" href="' + statusLink + '">查看工单实时进度 →</a></div>';
+      var msg = '<strong>已收到你的反馈！工单号：' + esc(data.ticket_id) + '</strong><br>';
+      if (data.merged) msg += '检测到过去 24 小时内已有同源反馈，已为你合并追踪。<br>';
+      if (data.email_queued) msg += '受理回执邮件已发出，后续确认与修好发版会自动发信通知。';
+      else if (data.email_throttled) msg += '同一邮箱 6 小时内已发过回执，工单照常追踪，修好时会发信通知。';
+      else msg += '未填邮箱也没关系，收藏下方链接即可随时看进度。';
+      msg += '<div style="margin-top:10px;"><a class="btn-ghost" href="' + statusLink + '">查看处理进度 →</a></div>';
       showBanner(resultBanner, 'ok', msg);
       form.reset();
-      setChipValue('skillChips', 'skill', 'laifaxin-leadgen');
-      setChipValue('categoryChips', 'category', 'api-error');
-      if (summaryEl && countEl) countEl.textContent = '0 / 4000';
-      if (window.turnstile) { window.turnstile.reset(); }
+      countEl.textContent = '0 / 4000';
+      if (window.turnstile) window.turnstile.reset();
       tsToken = '';
       window.scrollTo({ top: 0, behavior: 'smooth' });
     } catch (err) {
       showBanner(resultBanner, 'err', '网络请求失败，请稍后重试。');
     } finally {
       submitBtn.disabled = false;
-      submitBtn.textContent = '提交反馈并开启邮件通知';
+      submitBtn.textContent = '提交反馈';
     }
   });
 
   async function loadTicketStatus(ticketId, token) {
     try {
-      var resp = await fetch(
-        API_BASE + '/api/v1/feedback/status?id=' + encodeURIComponent(ticketId) + '&token=' + encodeURIComponent(token)
-      );
+      var resp = await fetch(API_BASE + '/api/v1/feedback/status?id=' + encodeURIComponent(ticketId) + '&token=' + encodeURIComponent(token));
       var data = await resp.json();
       if (!resp.ok || !data.ok) {
         document.getElementById('stTitle').textContent = data.error || '无法读取工单';
@@ -748,83 +510,53 @@
       var t = data.ticket;
       document.getElementById('stId').textContent = t.id;
       document.getElementById('stTitle').textContent = t.title;
-
-      var s1 = document.getElementById('stg1');
-      var s2 = document.getElementById('stg2');
-      var s3 = document.getElementById('stg3');
-      s1.className = 'stg done';
+      document.getElementById('stg1').className = 'stg done';
       if (t.status === 'confirmed' || t.status === 'need_info' || t.status === 'reopened') {
-        s2.className = 'stg active';
+        document.getElementById('stg2').className = 'stg active';
       } else if (t.status === 'resolved' || t.status === 'already_fixed') {
-        s2.className = 'stg done';
-        s3.className = 'stg done';
+        document.getElementById('stg2').className = 'stg done';
+        document.getElementById('stg3').className = 'stg done';
       }
-
       document.getElementById('stMeta').innerHTML =
-        '模块：<strong>' + esc(t.skill) + '</strong>' +
-        (t.skill_version ? ' (' + esc(t.skill_version) + ')' : '') +
-        ' · 当前状态：<strong>' + esc(t.status) + '</strong>' +
-        (t.resolved_version ? ' · 修复版本：<strong>' + esc(t.resolved_version) + '</strong>' : '') +
-        ' · 同源报告人数：' + esc(t.report_count);
-
+        '模块：<strong>' + esc(t.skill) + '</strong> · 状态：<strong>' + esc(t.status) + '</strong>' +
+        (t.resolved_version ? ' · 修复版本：<strong>' + esc(t.resolved_version) + '</strong>' : '');
       if (t.public_note) {
-        showBanner(document.getElementById('stNote'), 'info', '<strong>处理说明：</strong>' + esc(t.public_note));
+        var noteEl = document.getElementById('stNote');
+        noteEl.className = 'banner show';
+        noteEl.innerHTML = '<strong>处理说明：</strong>' + esc(t.public_note);
       }
-
       var tl = document.getElementById('stTimeline');
       tl.innerHTML = '';
       (data.events || []).forEach(function(ev){
         var li = document.createElement('li');
-        var dt = new Date(ev.created_at * 1000).toLocaleString('zh-CN');
-        li.innerHTML = '<span class="tm">' + esc(dt) + '</span>' + esc(ev.message);
+        li.innerHTML = '<span class="tm">' + esc(new Date(ev.created_at * 1000).toLocaleString('zh-CN')) + '</span>' + esc(ev.message);
         tl.appendChild(li);
       });
 
       var qReopen = qs.get('reopen');
       var qEh = qs.get('eh');
       if (qReopen && qEh && (t.status === 'resolved' || t.status === 'already_fixed')) {
-        var rBox = document.getElementById('reopenBox');
-        rBox.style.display = 'block';
+        document.getElementById('reopenBox').style.display = 'block';
         var renderReopenTs = function() {
           if (window.turnstile) {
             window.turnstile.render('#reopenTurnstile', {
-              sitekey: TURNSTILE_SITEKEY,
-              action: 'feedback_submit',
+              sitekey: TURNSTILE_SITEKEY, action: 'feedback_submit',
               callback: function(tok) { reopenTsToken = tok || ''; }
             });
-          } else {
-            setTimeout(renderReopenTs, 300);
-          }
+          } else { setTimeout(renderReopenTs, 300); }
         };
         renderReopenTs();
-
         document.getElementById('reopenBtn').addEventListener('click', async function() {
           var reason = document.getElementById('reopenReason').value.trim();
-          if (reason.length < 4) {
-            showBanner(resultBanner, 'err', '请填写至少 4 个字符的未解决说明。');
-            return;
-          }
-          if (!reopenTsToken) {
-            showBanner(resultBanner, 'err', '请先完成重开工单的人机验证。');
-            return;
-          }
+          if (reason.length < 4) { showBanner(resultBanner, 'err', '请填写至少 4 个字符的未解决说明。'); return; }
+          if (!reopenTsToken) { showBanner(resultBanner, 'err', '请先完成人机验证。'); return; }
           var respR = await fetch(API_BASE + '/api/v1/feedback/reopen', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              ticket_id: t.id,
-              eh: qEh,
-              reopen_token: qReopen,
-              turnstile_token: reopenTsToken,
-              reason: reason
-            })
+            method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ ticket_id: t.id, eh: qEh, reopen_token: qReopen, turnstile_token: reopenTsToken, reason: reason })
           });
           var dataR = await respR.json();
-          if (!respR.ok || !dataR.ok) {
-            showBanner(resultBanner, 'err', esc(dataR.error || '重开失败'));
-            return;
-          }
-          showBanner(resultBanner, 'ok', '工单已重新打开，维护团队已收到通知！');
+          if (!respR.ok || !dataR.ok) { showBanner(resultBanner, 'err', esc(dataR.error || '重开失败')); return; }
+          showBanner(resultBanner, 'ok', '工单已重新打开！');
           loadTicketStatus(ticketId, token);
         });
       }
