@@ -1,4 +1,4 @@
-<!-- 包内文件版本标识：laifaxin-leadgen v1.7.10 -->
+<!-- 包内文件版本标识：laifaxin-leadgen v1.7.11 -->
 # 发送通道、节奏调度、安全闸与风控规则（sending）
 
 本文件合并规范：发送通道与降级边界、市场时间窗、群发与精发执行节奏、询盘切自有邮箱、R10/R27/R32/R33 安全熔断及合规隐私（原 sending + governance 合规段）。
@@ -40,7 +40,7 @@ flowchart LR
     - **退订或拒收成立后（R11 / R21 四步硬停与回执）**：① 入本地永久禁发名单 `⑪`、打 `状态-退订禁发` 并调 `/contacts/black/domains-save`（邮件源可补调 `/mails/mails-address-black` `MailScope`）同步全局/业务面拉黑；② 处于跟进序列的，调 `/sequences/contacts-status-change`（带 `current`/`pageSize`，`status: "delete"` 或 `"finished"`）将该联系人及同公司关联人移出或结束跟进；③ 存在未发定时单发草稿（`status: 9`）的，调 `/mails/cancel-timer` 并以 `/mails/mails-list`（`parent: ""`, `Drafts`）回读确认 `timeStart` 归 `null`；④ **逐项汇报「已撤 / 未撤 / 不能确认」**（已提交的整批 `/tasks/mass/add` 任务无法撤回单个已入列收件人，如实报「已提交群发待核或不能单人撤回」）。
   - **一对一线千封地板与阶梯**：正式运行适用日默认 **≥1,000 封/天起步**（周末非发送日、降级日与 R10 恢复期除外）；若发量低于目标，按五项自查定位短板（通道 / 库存 / 并行批处理效率 / 点数预算 / 平台真实返回）。相邻两个适用自然日完成率均严格 `<70%` 时触发专项复盘。用户设定的每日目标高于或低于地板时按用户确认值执行并记入日报对比。
   - **4 步紧凑跟进**：D0 首封 → **+3 / +7 / +14 工作日**三封跟进；30 天一轮未复可换角度重开下一轮（**跨线 30 天互斥**：群发 30 天内不进精发、精发一轮 30 天内不进群发）。最大单封顺延 7 工作日，超期作废。
-  - **定时提交铁规**：平台定时单发**只能走 `POST /mails/sendmail-add`**（`sendAtOnce: false` + 未来 90 天内有效毫秒 `timeStart`，落 `status=9`）；禁止用 `/mails/mail-save` 带 `timeStart` 充当定时草稿（已知到点不发且改期失败），查见历史无效定时草稿应删后重建。
+  - **定时提交铁规**：平台定时单发优先走 **`POST /mails-v2/send`**（`scheduledAt` 限未来 1 分钟–30 天，取消走 `/mails-v2/send-job-cancel`）；旧版回退**只能走 `POST /mails/sendmail-add`**（`sendAtOnce: false` + 未来 90 天内有效毫秒 `timeStart`，落 `status=9`）；禁止用 `/mails/mail-save` 带 `timeStart` 充当定时草稿（已知到点不发且改期失败），查见历史无效定时草稿应删后重建。
 
 ---
 

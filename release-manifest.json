@@ -1,6 +1,17 @@
 {
-  "latest": "2.0.11",
+  "latest": "2.0.12",
   "releases": [
+    {
+      "version": "2.0.12",
+      "date": "2026-12-27",
+      "skills": {
+        "laifaxin-leadgen": "1.7.11",
+        "laicms-site-builder": "3.3.6",
+        "b2b-platforms": "1.3.3"
+      },
+      "summary": "来发信获客 1.7.11 同步对齐 laifaxin-agent v6.1.56（d7b9feb0）：新增新邮件系统 /mails-v2/* 45 个接口路由（总接口 417 → 462）并优先使用 /mails-v2/* 收发、全文检索、异步队列轮询（send-job-status）、批量动作与追踪统计（旧版 /mails/* 保留作 403/404 或系统邮箱附件兼容回退）；同步更新单文件客户端登记基线 SHA-256（91043ded...）与 74141 字节，R29 与定时单发规则补齐 /mails-v2/* 约束；建站 3.3.6 与 B2B 1.3.3 不变",
+      "renames": []
+    },
     {
       "version": "2.0.11",
       "date": "2026-12-13",

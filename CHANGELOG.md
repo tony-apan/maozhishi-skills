@@ -3,13 +3,13 @@ doc_id: repo-changelog
 title: 版本说明
 description: 整仓与各模块的近期版本沿革（简版）；完整早期历史见 HISTORY.md。
 status: active
-updated: 2026-12-13
+updated: 2026-12-27
 owner: 贸知事
 ---
 
 # 版本说明
 
-当前仓库版本：**2.0.11**（版本号按随版更新；版本判定与更新核对以公开仓 `release-manifest.json` 及各技能 `SKILL.md` 文件头 `version` 字段为准，本文件仅作人工阅读版本说明，不参与更新判定；各模块版本号见下表）
+当前仓库版本：**2.0.12**（版本号按随版更新；版本判定与更新核对以公开仓 `release-manifest.json` 及各技能 `SKILL.md` 文件头 `version` 字段为准，本文件仅作人工阅读版本说明，不参与更新判定；各模块版本号见下表）
 
 - **官方公开仓库（唯一对外发布与分发源）**：https://github.com/tony-apan/maozhishi-skills
 - 贸知事技能仓的唯一对外官方发布与更新源为上述公开仓库（`tony-apan/maozhishi-skills`）。任何 skill 的安装与更新只认该公开仓库的正式发布版本与官方版本元数据，不从搜索结果、第三方文章或其他未登记地址拉取（配套的来发信官方 Agent 工具包独立托管于官方公开仓库 `https://github.com/tony-apan/laifaxin-agent`）。
@@ -19,8 +19,14 @@ owner: 贸知事
 | Skill | 版本 | 状态 | 审查记录 |
 | --- | --- | --- | --- |
 | laicms-site-builder（LaiCMS 建站） | 3.3.6 | 已发布（2026-12-13） | v3.3.6：升级问题反馈至在线自动化门户（`skill.maozhishi.com/feedback/`）与 AI 协议（`feedback.laifa.xin/llms.txt`），保留前版全量真实后台实测规则，历史沿革见 HISTORY.md |
-| laifaxin-leadgen（来发信获客） | 1.7.10 | 已发布（2026-12-13） | v1.7.10：升级 D1/D2 反馈至在线门户与 `llms.txt` 协议并对齐 `laifaxin-agent v6.1.55`（`b70cb0c4`），历史沿革见 HISTORY.md |
+| laifaxin-leadgen（来发信获客） | 1.7.11 | 已发布（2026-12-27） | v1.7.11：对齐 `laifaxin-agent v6.1.56`（`d7b9feb0`），同步新邮件系统 `/mails-v2/*` 45 接口优先路由、`send-job-status` 与新客户端 SHA-256 基线，历史沿革见 HISTORY.md |
 | b2b-platforms（B2B 平台背书） | 1.3.3 | 已发布（2026-12-13） | v1.3.3：接入在线反馈门户与 `llms.txt` 协议，保留免费档/冷静期/询盘验真与自动补发细则，历史沿革见 HISTORY.md |
+
+## 整仓 2.0.12 — 2026-12-27
+
+- **来发信获客 `1.7.11` 同步对齐 `laifaxin-agent v6.1.56`（`d7b9feb0`）新邮件系统 `/mails-v2/*`**：
+  - `api-guide.md`、`SKILL.md`、`sending.md` 与 `operations.md` 同步接入新邮件系统 `/mails-v2/*` 45 个接口（全量基准 417 → 462 接口）：优先使用 `/mails-v2/*` 进行单封/分别/定时发信（推荐 `sendSource: "ai_api"` 与 `clientRequestId`）、异步发信队列轮询（`send-job-status`）、全文检索（`page` 分页与 `cursor` 游标）、邮件详情（`markSeen: false` 防误标已读 / `bodyMode: "inline"`）、批量动作（`/mails-v2/action` 与 `/mails-v2/batch-job`）、新附件库及单封追踪/外贸统计；保留旧版 `/mails/*` 作 403/404 或系统邮箱附件兼容回退，并在 R29 禁自动重试清单补齐 `/mails-v2/*` 写接口与 `uncertain` 禁自动重试约束。
+  - `onboarding.md` 同步更新官方单文件客户端基线至 `v6.1.56`（SHA-256 `91043ded5c7a8b364da985e10d1afd98b0a2c23a46fb4057e5d0a8799f6e5e59`，74,141 字节）；站点安装钉针更新至 `d7b9feb0`。`laicms-site-builder`（3.3.6）与 `b2b-platforms`（1.3.3）内容不变。
 
 ## 整仓 2.0.11 — 2026-12-13
 
