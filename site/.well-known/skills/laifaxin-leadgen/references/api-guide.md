@@ -1,4 +1,4 @@
-<!-- 包内文件版本标识：laifaxin-leadgen v1.7.11 -->
+<!-- 包内文件版本标识：laifaxin-leadgen v1.7.12 -->
 # 官方 Agent 接口映射、调用法与排障速查（api-guide）
 
 本文件给出来发信官方 Agent 客户端的 CLI 调用模板、按获客业务链路整理的精确端点映射、主键与字段防混用表、常见报错翻译及 R29 禁重提边界。全量 462 接口（含新邮件系统 `/mails-v2/*` 45 接口）完整参数与契约转换统一以独立官方包 `tony-apan/laifaxin-agent` 随包的 `SKILL.md`、`references/workflows.md`、`laifaxin/references/api-params.md`、`laifaxin/references/api-catalog.json`、`laifaxin/references/contracts/` 与 `laifaxin.py describe` 为基准真源。
@@ -118,7 +118,8 @@
 | 买点数包 `/expenses/pay/order-create` 回 HTTP 500 | 下单接口服务端异常（可能未建单，亦可能响应丢失） | **不重复下单**；先只读查订单与余额确认后再按结论引导，未核清前不重复购买 |
 | `success: true` 但回读无记录（假成功） | 上传附件误用 `store` 类别，或改公司误传 `{ids}` 致 `matchedCount=0` | 写操作以回读为准：附件重用 `--kind att` 并等 `/file/save-log`；改公司改用 `BaseParams` + `selectTotal` |
 | 建自定义字段 `/fields/field/create` 回 500（`11000`） | 重复键类错误或间歇故障 | 先回读字段列表确认是否已建成；未建成仅换名重试一次，仍败即停 |
-| 「该邮箱无法发送，请联系客服解锁发送」或 `RECIPIENT_REGION_BLOCKED` | 显式 `RECIPIENT_REGION_BLOCKED` 为国内反诈禁发；通用中文提示也可能源于 `sender` 缺数字前缀或发件身份停用 | 显式码即记拦截并停对该收件人发送（内贸白名单找 `bd@zhijixinxi.com`）；通用提示先核国内域、完整 `sender` 与账号身份状态 |
+| 「该邮箱无法发送，请联系客服解锁发送」或 `RECIPIENT_REGION_BLOCKED` / `DOMESTIC_RECIPIENT_BLOCKED` | 显式 `RECIPIENT_REGION_BLOCKED`（旧版）或 `DOMESTIC_RECIPIENT_BLOCKED`（新邮件 V2）均为国内反诈禁发；通用中文提示也可能源于 `sender` 缺数字前缀或发件身份停用 | 显式码即记拦截并停对该收件人发送（内贸白名单找 `bd@zhijixinxi.com`）；通用提示先核国内域、完整 `sender` 与账号身份状态 |
+| `SYSTEM_MAILBOX_ATTACHMENT_UNSUPPORTED`（新邮件 V2） | 系统邮箱（`maid: "system"`）在 `/mails-v2/send` 下暂不支持附带附件 | 带附件发送请切换已绑定的自有邮箱（经 `/mails-v2/attachments/upload` 取 `userAttId`），或按业务需要回退旧版流程 |
 | 「发送对象地址格式错误」/「需要明确 sendAtOnce」 | `to` 未用 `<邮箱>` 尖括号，或漏传 `sendAtOnce` | 补全 `<邮箱>` 格式与显式布尔 `sendAtOnce` 并重过 8 项自检 |
 
 ### 5.2 接口引导信息 `ai_hint` 与 `code` 处置
@@ -130,7 +131,7 @@
 - **KI-03 搜不到客或扩池命中率低（含原 KI-07 单家相似口误用）**：核对是否误用 `/domain/similar-list` 或写错 `company_code`（应为 `country_code`）；替换推演前十家其余精准种子调 `/refine/company-list`，跑干后再放宽筛选（`references/leadgen.md` 第 2.2 节）。
 - **KI-04 返回「该邮箱无法发送」或 `RECIPIENT_REGION_BLOCKED`**：见上表与 `references/sending.md` 第四节三步排查。
 - **KI-05/06 退信与域名拒收**：灰名单（4xx/`greylist`）当轮停该收件域；发件域拦截（554）延后 24h 重试一次，日报不露平台 IP/域名/名单名（`references/sending.md` 第四节）。
-- **KI-08 超时/结果不明与下单 500**：写操作结果不明或买点数包 `order-create` 报 500 时不盲目重提交，先只读核对状态/列表与订单记录（有 `sendId` 查 `send-status` + `mails-list`；无 `sendId` 仅查 `mails-list` 且空列表不作未发出证明）。
+- **KI-08 超时/结果不明与下单 500**：写操作结果不明或买点数包 `order-create` 报 500 时不盲目重提交，先只读核对状态/列表与订单记录（新邮件有 `jobId` 查 `send-job-status` + `/mails-v2/list`，`uncertain` 态禁擅自 `confirmUncertain: true`；旧版有 `sendId` 查 `send-status` + `mails-list`；无 ID 仅查列表且空列表不作未发出证明）。
 - **KI-09 网页敲模板误认产能上限**：群发与批量操作走 `laifaxin-agent` API，不在网页逐字敲或用浏览器代替授权。
 - **KI-10 `/refine/company-list` HTTP 200 非 JSON**：全词同败且账号接口正常属网关瞬时波动，退避重试（1–2m 最多 2 次 + 10m 1 次），不改关键词、不重授权。
 - **KI-11/12 业务反模式规避**：不跳过 AI 推演做原始库直拉；存在当日适用目标且尚有差额时，日报先报实发数而非用储备池或查看额度耗尽作头条。

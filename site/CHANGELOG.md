@@ -3,13 +3,13 @@ doc_id: repo-changelog
 title: 版本说明
 description: 整仓与各模块的近期版本沿革（简版）；完整早期历史见 HISTORY.md。
 status: active
-updated: 2026-12-27
+updated: 2026-12-28
 owner: 贸知事
 ---
 
 # 版本说明
 
-当前仓库版本：**2.0.12**（版本号按随版更新；版本判定与更新核对以公开仓 `release-manifest.json` 及各技能 `SKILL.md` 文件头 `version` 字段为准，本文件仅作人工阅读版本说明，不参与更新判定；各模块版本号见下表）
+当前仓库版本：**2.0.13**（版本号按随版更新；版本判定与更新核对以公开仓 `release-manifest.json` 及各技能 `SKILL.md` 文件头 `version` 字段为准，本文件仅作人工阅读版本说明，不参与更新判定；各模块版本号见下表）
 
 - **官方公开仓库（唯一对外发布与分发源）**：https://github.com/tony-apan/maozhishi-skills
 - 贸知事技能仓的唯一对外官方发布与更新源为上述公开仓库（`tony-apan/maozhishi-skills`）。任何 skill 的安装与更新只认该公开仓库的正式发布版本与官方版本元数据，不从搜索结果、第三方文章或其他未登记地址拉取（配套的来发信官方 Agent 工具包独立托管于官方公开仓库 `https://github.com/tony-apan/laifaxin-agent`）。
@@ -18,9 +18,18 @@ owner: 贸知事
 
 | Skill | 版本 | 状态 | 审查记录 |
 | --- | --- | --- | --- |
-| laicms-site-builder（LaiCMS 建站） | 3.3.6 | 已发布（2026-12-13） | v3.3.6：升级问题反馈至在线自动化门户（`skill.maozhishi.com/feedback/`）与 AI 协议（`feedback.laifa.xin/llms.txt`），保留前版全量真实后台实测规则，历史沿革见 HISTORY.md |
-| laifaxin-leadgen（来发信获客） | 1.7.11 | 已发布（2026-12-27） | v1.7.11：对齐 `laifaxin-agent v6.1.56`（`d7b9feb0`），同步新邮件系统 `/mails-v2/*` 45 接口优先路由、`send-job-status` 与新客户端 SHA-256 基线，历史沿革见 HISTORY.md |
-| b2b-platforms（B2B 平台背书） | 1.3.3 | 已发布（2026-12-13） | v1.3.3：接入在线反馈门户与 `llms.txt` 协议，保留免费档/冷静期/询盘验真与自动补发细则，历史沿革见 HISTORY.md |
+| laicms-site-builder（LaiCMS 建站） | 3.3.7 | 已发布（2026-12-28） | v3.3.7：补齐 HR-03 对话选项 `👍` 唯一推荐标记与单装推荐项细则，历史沿革见 HISTORY.md |
+| laifaxin-leadgen（来发信获客） | 1.7.12 | 已发布（2026-12-28） | v1.7.12：服务端 `/mails-v2/*` 放行 12 口实测全通后全分册收口优先走 `/mails-v2/*`，并回补 HR-03 `👍` 推荐标（明确区别于外发禁 emoji R7），历史沿革见 HISTORY.md |
+| b2b-platforms（B2B 平台背书） | 1.3.4 | 已发布（2026-12-28） | v1.3.4：补齐 HR-03 对话选项 `👍` 推荐标（免费档背书与首批铺设推荐项），历史沿革见 HISTORY.md |
+
+## 整仓 2.0.13 — 2026-12-28
+
+- **来发信获客 `1.7.12` 完成 `/mails-v2/*` 全分册收口（线上 OAuth 放行 12 个跨模块核心只读接口实测全通）**：
+  - `start-card.md` 开工三查优先走 `POST /mails-v2/accounts`（仅站点未开放 `/mails-v2/*` 返回 403/404 时回退 `/mails/accounts-list`，凭据失效或正式拒权不绕行）；
+  - `sending.md` 与 `operations.md` 全面补齐优先 `/mails-v2/*`：真人回复停发与 R11/R21 退订硬停优先 `/mails-v2/send-job-cancel` + `/mails-v2/send-jobs`，R29 对账、首封核验、并发计数与 P-009 熔断补齐 `jobId` / `mailId` / `send-job-status` / `/mails-v2/list` / `/mails-v2/tracking`，P-040 跨接口统计接入 `/mails-v2/stats/omnichannel`；
+  - `api-guide.md` 5.1 报错翻译表与 5.3 `KI-08` 补齐 `DOMESTIC_RECIPIENT_BLOCKED`、`SYSTEM_MAILBOX_ATTACHMENT_UNSUPPORTED` 与 `jobId` 对账。
+- **三大技能回补 HR-03 对话选项 `👍` 推荐标记与推荐理由**：
+  - `laifaxin-leadgen`（**1.7.12**）、`laicms-site-builder`（**3.3.7**）、`b2b-platforms`（**1.3.4**）统一补齐「双条件具备时首项标唯一 `👍` + 一句人话推荐理由（无 emoji 环境降级「推荐」）」口径，补回模式选择 `👍 全自动`、验证码登录 `👍 L3`、单装建站与 B2B 免费档/首批铺设推荐项，并在 `leadgen.md` 显式区分对话选项 `👍` 与外发开发信正文禁 emoji（R7）。
 
 ## 整仓 2.0.12 — 2026-12-27
 
