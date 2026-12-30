@@ -3,24 +3,24 @@
  "skills": [
   {
    "name": "b2b-platforms",
-   "description": "当用户需要把公司信息注册到免费 B2B 平台、铺设公司档案与主打产品用于客户背调背书时使用。密码、手机验证码和证件上传始终由用户本人在页面完成。",
-   "digest": "sha256:c482920a6f241c81c1353c98eeea0723070f4d42d810538b87e4360473762ea1",
+   "description": "当用户需要把公司信息注册到免费 B2B 平台、铺设公司档案与主打产品用于客户背调背书时使用；密码、手机验证码和证件上传始终由用户本人在页面完成。技能刚安装完成，或用户询问「接下来呢、怎么开始、先做什么」进行装后开工引导时同样适用。",
+   "digest": "sha256:f3af2cb923bb45dab41d4e91ccd25a71686c57ee796c8740bd481973202e6243",
    "type": "archive",
-   "url": "https://skill.maozhishi.com/.well-known/agent-skills/b2b-platforms-v1.3.4.zip"
+   "url": "https://skill.maozhishi.com/.well-known/agent-skills/b2b-platforms-v1.3.5.zip"
   },
   {
    "name": "laicms-site-builder",
-   "description": "用于协助外贸企业或个人使用 LaiCMS（AllinCMS）搭建和维护独立站、上架产品、撰写 SEO/GEO 文章、美化页面、绑定域名、接入 GA4/GSC 数据及每日运营更新。",
-   "digest": "sha256:6da9880cd1320777d76fb3e2a7827b50d38aaaa37d4c93fe5cc5944ea3b8bb27",
+   "description": "用于协助外贸企业或个人使用 LaiCMS（AllinCMS）搭建和维护独立站、上架产品、撰写 SEO/GEO 文章、美化页面、绑定域名、接入 GA4/GSC 数据及每日运营更新。技能刚安装完成，或用户询问「接下来呢、怎么开始、先做什么」进行装后开工引导时同样适用。",
+   "digest": "sha256:280a68cc66c7d1915bfb52aab93e45c77f2b87ec48aa605e051fccd0baefe4e4",
    "type": "archive",
-   "url": "https://skill.maozhishi.com/.well-known/agent-skills/laicms-site-builder-v3.3.7.zip"
+   "url": "https://skill.maozhishi.com/.well-known/agent-skills/laicms-site-builder-v3.3.8.zip"
   },
   {
    "name": "laifaxin-leadgen",
-   "description": "用于协助外贸用户通过来发信完成目标买家推演找客、保存建档、AI 评分、写信、系统通道一对一精发与群发跟进及询盘监测回流；优先使用官方来发信 Agent 客户端通道，网页端用于授权及账号设置。",
-   "digest": "sha256:df169177c873c4af5c1d940c5244817145655925194e14edd37f9d2839c70c3a",
+   "description": "用于协助外贸用户通过来发信完成目标买家推演找客、保存建档、AI 评分、写信、系统通道一对一精发与群发跟进及询盘监测回流；优先使用官方来发信 Agent 客户端通道，网页端用于授权及账号设置。技能刚安装完成，或用户询问「接下来呢、怎么开始、先做什么」进行装后开工引导时同样适用。",
+   "digest": "sha256:196fea2d8e907cc2c5ad9d004f4ac44f732c6cc54413df5a31078c64499c9c5f",
    "type": "archive",
-   "url": "https://skill.maozhishi.com/.well-known/agent-skills/laifaxin-leadgen-v1.7.12.zip"
+   "url": "https://skill.maozhishi.com/.well-known/agent-skills/laifaxin-leadgen-v1.7.13.zip"
   }
  ]
 }

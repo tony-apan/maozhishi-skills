@@ -18,9 +18,9 @@
 
 | 技能用途 | 仓库目录 | 技能标识（slug） |
 |---|---|---|
-| B2B 平台背书 | `b2b-platforms/` | `b2b_platforms` |
-| 独立站建站 | `laicms-site-builder/` | `laicms_site_builder` |
-| 来发信获客 | `laifaxin-leadgen/` | `laifaxin_leadgen` |
+| B2B 平台背书 | `b2b-platforms/` | `b2b-platforms` |
+| 独立站建站 | `laicms-site-builder/` | `laicms-site-builder` |
+| 来发信获客 | `laifaxin-leadgen/` | `laifaxin-leadgen` |
 
 - **两包双仓关系**：`laifaxin-leadgen` 仅含获客规则与流程文档、不含可执行工具。配套的**来发信官方 Agent 技能包**（含单文件 Python 客户端 `scripts/laifaxin.py` 与接口契约）独立托管在 `https://github.com/tony-apan/laifaxin-agent`（单文件校验登记见该仓 `docs/client-registry.md` 及 `https://agent.laifa.xin/client-registry.html`）。两仓分别维护各自版本号，互不替代；安装 `laifaxin-agent` 不作为来发信授权的前置门槛。
 - **版本判定口径**：公开仓库 `tony-apan/maozhishi-skills` 本身即权威真源（`VERSION`、`release-manifest.json` 及各技能 `SKILL.md` 文件头 `version` 字段）；当仅从 GitHub 获取或用户直接上传官方公开仓源码包时，无需额外强制校验官网副本才算成立（既有双源强制校验旧口径已废止）。本地已安装版本以实际目录内 `SKILL.md` 文件头 `version` 读回值为准。

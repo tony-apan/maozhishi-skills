@@ -3,13 +3,13 @@ doc_id: repo-changelog
 title: 版本说明
 description: 整仓与各模块的近期版本沿革（简版）；完整早期历史见 HISTORY.md。
 status: active
-updated: 2026-12-28
+updated: 2026-12-30
 owner: 贸知事
 ---
 
 # 版本说明
 
-当前仓库版本：**2.0.13**（版本号按随版更新；版本判定与更新核对以公开仓 `release-manifest.json` 及各技能 `SKILL.md` 文件头 `version` 字段为准，本文件仅作人工阅读版本说明，不参与更新判定；各模块版本号见下表）
+当前仓库版本：**2.0.14**（版本号按随版更新；版本判定与更新核对以公开仓 `release-manifest.json` 及各技能 `SKILL.md` 文件头 `version` 字段为准，本文件仅作人工阅读版本说明，不参与更新判定；各模块版本号见下表）
 
 - **官方公开仓库（唯一对外发布与分发源）**：https://github.com/tony-apan/maozhishi-skills
 - 贸知事技能仓的唯一对外官方发布与更新源为上述公开仓库（`tony-apan/maozhishi-skills`）。任何 skill 的安装与更新只认该公开仓库的正式发布版本与官方版本元数据，不从搜索结果、第三方文章或其他未登记地址拉取（配套的来发信官方 Agent 工具包独立托管于官方公开仓库 `https://github.com/tony-apan/laifaxin-agent`）。
@@ -18,9 +18,17 @@ owner: 贸知事
 
 | Skill | 版本 | 状态 | 审查记录 |
 | --- | --- | --- | --- |
-| laicms-site-builder（LaiCMS 建站） | 3.3.7 | 已发布（2026-12-28） | v3.3.7：补齐 HR-03 对话选项 `👍` 唯一推荐标记与单装推荐项细则，历史沿革见 HISTORY.md |
-| laifaxin-leadgen（来发信获客） | 1.7.12 | 已发布（2026-12-28） | v1.7.12：服务端 `/mails-v2/*` 放行 12 口实测全通后全分册收口优先走 `/mails-v2/*`，并回补 HR-03 `👍` 推荐标（明确区别于外发禁 emoji R7），历史沿革见 HISTORY.md |
-| b2b-platforms（B2B 平台背书） | 1.3.4 | 已发布（2026-12-28） | v1.3.4：补齐 HR-03 对话选项 `👍` 推荐标（免费档背书与首批铺设推荐项），历史沿革见 HISTORY.md |
+| laicms-site-builder（LaiCMS 建站） | 3.3.8 | 已发布（2026-12-30） | v3.3.8：SKILL.md 顶层内联声明式首次启动分流与装后触发词，name 统一为 kebab-case（`laicms-site-builder`），历史沿革见 HISTORY.md |
+| laifaxin-leadgen（来发信获客） | 1.7.13 | 已发布（2026-12-30） | v1.7.13：SKILL.md 顶层内联声明式首次启动分流与装后触发词，name 统一为 kebab-case（`laifaxin-leadgen`），历史沿革见 HISTORY.md |
+| b2b-platforms（B2B 平台背书） | 1.3.5 | 已发布（2026-12-30） | v1.3.5：SKILL.md 顶层内联声明式首次启动分流与装后触发词，name 统一为 kebab-case（`b2b-platforms`），历史沿革见 HISTORY.md |
+
+## 整仓 2.0.14 — 2026-12-30
+
+- **三大技能装后启动稳定性与多宿主兼容加固（`laifaxin-leadgen 1.7.13` / `laicms-site-builder 3.3.8` / `b2b-platforms 1.3.5`）**：
+  - **顶层声明式「首次启动分流」**：三份 `SKILL.md` 顶部统一内联三态分流规则（① 刚装完或尚无工作流程文件 → 三行简报＋3 选 1 方向，暂不索要产品资料；② 已选方向未定模式 → 四项影响＋模式 3 选 1；③ 方向与模式齐备 → 读 `start-card.md` 与 `references/` 开工），解决只加载 `SKILL.md` 时跳过装后引导直接要产品资料的问题，同时保持声明式零强指令词以兼容各类宿主安全审查。
+  - **装后触发词补齐**：三份 `SKILL.md` 的 `description` 均补入「技能刚安装完成，或用户询问『接下来呢、怎么开始、先做什么』进行装后开工引导时同样适用」，避免装完追问时未触发技能加载。
+  - **技能标识统一为 kebab-case**：三份 `SKILL.md` frontmatter 及 `skill.yaml` 的 `name` 从下划线（`laifaxin_leadgen` / `laicms_site_builder` / `b2b_platforms`）统一为标准短横线（`laifaxin-leadgen` / `laicms-site-builder` / `b2b-platforms`），与目录名、ZIP 包名及 Agent Skills 规范完全一致，避免严格 kebab-case 宿主导入报错或强行改名（`npx skills add ... --all` 不受影响；仅按需单装 `--skill` 参数改用短横线标识）。
+  - **安装引导句衔接**：`README.md` 与展示站安装说明句末尾自然补入「装完后按 start-card.md 引导我选择开工方向」。
 
 ## 整仓 2.0.13 — 2026-12-28
 

@@ -5,7 +5,7 @@
 **一个人，也能顶一个外贸团队。**<br>
 开源免费的外贸 AI 技能集——把建独立站、找海外客户、写开发信、铺 B2B 平台背书写成纯 Markdown 说明书，交给 AI 照着跑。
 
-[![技能仓 v2.0.13](https://img.shields.io/badge/%E6%8A%80%E8%83%BD%E4%BB%93-v2.0.13-1770cb?style=flat-square)](VERSION) [![建站技能 v3.3.7](https://img.shields.io/badge/%E5%BB%BA%E7%AB%99%E6%8A%80%E8%83%BD-v3.3.7-177a4c?style=flat-square)](laicms-site-builder/SKILL.md) [![来发信 v1.7.12](https://img.shields.io/badge/%E6%9D%A5%E5%8F%91%E4%BF%A1-v1.7.12-0ea5e9?style=flat-square)](laifaxin-leadgen/SKILL.md) [![B2B 背书 v1.3.4](https://img.shields.io/badge/B2B%20%E8%83%8C%E4%B9%A6-v1.3.4-64748b?style=flat-square)](b2b-platforms/SKILL.md)
+[![技能仓 v2.0.14](https://img.shields.io/badge/%E6%8A%80%E8%83%BD%E4%BB%93-v2.0.14-1770cb?style=flat-square)](VERSION) [![建站技能 v3.3.8](https://img.shields.io/badge/%E5%BB%BA%E7%AB%99%E6%8A%80%E8%83%BD-v3.3.8-177a4c?style=flat-square)](laicms-site-builder/SKILL.md) [![来发信 v1.7.13](https://img.shields.io/badge/%E6%9D%A5%E5%8F%91%E4%BF%A1-v1.7.13-0ea5e9?style=flat-square)](laifaxin-leadgen/SKILL.md) [![B2B 背书 v1.3.5](https://img.shields.io/badge/B2B%20%E8%83%8C%E4%B9%A6-v1.3.5-64748b?style=flat-square)](b2b-platforms/SKILL.md)
 
 [官网首页](https://skill.maozhishi.com/) · [📖 分步安装指南](https://skill.maozhishi.com/setup/index.html) · [🚀 新手入门](https://skill.maozhishi.com/start/index.html) · [🛡️ 被拦截排查](https://skill.maozhishi.com/help/safety-block/index.html) · [💬 在线反馈](https://skill.maozhishi.com/feedback/)
 
@@ -19,7 +19,7 @@
 复制下面这句话，发给 [Muse](https://muse.ai) 或其他支持技能的 AI 助手：
 
 ```text
-请联网看 GitHub 仓库 tony-apan/maozhishi-skills 最新版（别用旧记录），装齐贸知事全部 3 个技能并核对版本号。
+请联网看 GitHub 仓库 tony-apan/maozhishi-skills 最新版（别用旧记录），装齐贸知事全部 3 个技能并核对版本号，装完后按 start-card.md 引导我选择开工方向。
 ```
 
 ### 方式二 · 终端命令行直拉
@@ -28,7 +28,7 @@
 npx skills add tony-apan/maozhishi-skills -g -y --all
 ```
 
-- 只装单个技能：把 `--all` 换为 `--skill <标识>`（`laifaxin_leadgen` / `laicms_site_builder` / `b2b_platforms`）。
+- 只装单个技能：把 `--all` 换为 `--skill <标识>`（`laifaxin-leadgen` / `laicms-site-builder` / `b2b-platforms`）。
 - 无 `npx` 但有 Git：`git clone --depth 1 https://github.com/tony-apan/maozhishi-skills.git`。
 
 > 详细图文步骤见 [📖 分步安装指南](https://skill.maozhishi.com/setup/index.html)；装包遇到「安全检查没过」看 [🛡️ 被拦截排查](https://skill.maozhishi.com/help/safety-block/index.html)。

@@ -164,7 +164,7 @@
         <span class="ib-title">复制到 Muse 或你的 AI 助手对话框即可</span>
         <button type="button" class="copy-btn ib-btn" data-copy-from="#setupSentence" data-done-text="已复制 ✓"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span class="cb-t">一键复制</span></button>
       </div>
-      <p class="one-line" id="setupSentence">请联网看 GitHub 仓库 tony-apan/maozhishi-skills 最新版（别用旧记录），装齐贸知事全部 3 个技能并核对版本号。</p>
+      <p class="one-line" id="setupSentence">请联网看 GitHub 仓库 tony-apan/maozhishi-skills 最新版（别用旧记录），装齐贸知事全部 3 个技能并核对版本号，装完后按 start-card.md 引导我选择开工方向。</p>
       <div class="mini-steps">
         <div class="ms"><b>第 1 步</b><h3>发给 AI 助手</h3><p>打开 Muse（或支持工具的 AI 客户端），把上面那句话直接发给它。</p></div>
         <div class="ms"><b>第 2 步</b><h3>按提示点确认</h3><p>若助手弹出联网或目录写入确认，点「允许」即可自动拉取三个目录。</p></div>
@@ -182,7 +182,7 @@
         <button type="button" class="copy-btn ghost" data-copy-from="#setupCommand" data-done-text="已复制 ✓"><span class="cb-t">复制</span></button>
       </div>
       <div class="alt-list">
-        <p><strong>只装单个技能：</strong>把命令末尾的 <code>--all</code> 换成 <code>--skill &lt;标识&gt;</code>（<code>laifaxin_leadgen</code> / <code>laicms_site_builder</code> / <code>b2b_platforms</code>）。</p>
+        <p><strong>只装单个技能：</strong>把命令末尾的 <code>--all</code> 换成 <code>--skill &lt;标识&gt;</code>（<code>laifaxin-leadgen</code> / <code>laicms-site-builder</code> / <code>b2b-platforms</code>）。</p>
         <p><strong>无 npx 但有 Git：</strong>运行 <code>git clone --depth 1 https://github.com/tony-apan/maozhishi-skills.git</code>，再将对应技能子目录放入宿主技能目录。</p>
         <p><strong>纯网页端或移动端对话：</strong>无命令行环境时可在浏览器查看仓库内各技能的 <code>SKILL.md</code>，但仅文本阅读不等同于完整本地安装。</p>
       </div>

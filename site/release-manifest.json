@@ -1,6 +1,17 @@
 {
-  "latest": "2.0.13",
+  "latest": "2.0.14",
   "releases": [
+    {
+      "version": "2.0.14",
+      "date": "2026-12-30",
+      "skills": {
+        "laifaxin-leadgen": "1.7.13",
+        "laicms-site-builder": "3.3.8",
+        "b2b-platforms": "1.3.5"
+      },
+      "summary": "三大技能（来发信 1.7.13、建站 3.3.8、B2B 背书 1.3.5）同步提升多宿主装后启动稳定性：SKILL.md 顶部内联声明式三态「首次启动分流」（装后简报＋三方向选择 → 四项影响＋模式选择 → 读 start-card 开工，避免跳步直接要产品资料），description 补齐装后与「接下来呢/怎么开始/先做什么」触发词，frontmatter 与 skill.yaml 的 name 统一改用标准 kebab-case（laifaxin-leadgen / laicms-site-builder / b2b-platforms，与目录名对齐），安装说明句补齐装完衔接 start-card 选方向引导",
+      "renames": []
+    },
     {
       "version": "2.0.13",
       "date": "2026-12-28",

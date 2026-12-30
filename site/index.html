@@ -422,7 +422,7 @@
             <span class="ib-title-main">方式一 · 发给 AI 助手 <span class="rec-tag">新手推荐</span></span>
             <button type="button" class="copy-btn ib-btn" data-copy-from="#heroSentence" data-done-text="已复制 ✓"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span class="cb-t">一键复制</span></button>
           </div>
-          <p class="one-line" id="heroSentence">请联网看 GitHub 仓库 tony-apan/maozhishi-skills 最新版（别用旧记录），装齐贸知事全部 3 个技能并核对版本号。</p>
+          <p class="one-line" id="heroSentence">请联网看 GitHub 仓库 tony-apan/maozhishi-skills 最新版（别用旧记录），装齐贸知事全部 3 个技能并核对版本号，装完后按 start-card.md 引导我选择开工方向。</p>
         </div>
         <div class="install-block cmd-block">
           <span class="ib-title">方式二 · 终端命令行</span>
@@ -529,13 +529,13 @@
     <div class="sec-head"><h2>怎么装</h2></div>
     <div class="steps">
       <div class="step"><span class="num">01</span><div><h3>选对使用方式</h3><p>推荐直接发给支持工具的 AI 助手（如 Muse 云端助手）；习惯用本机终端的用户也可以直接用命令行一键拉取。</p></div></div>
-      <div class="step"><span class="num">02</span><div><h3>发给 AI，或终端直拉</h3><div class="step-body" style="grid-area:body;display:flex;flex-direction:column;gap:10px;margin-top:8px;"><div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px;"><span style="font-size:14px;color:var(--ink);"><strong>发给 AI：</strong><span id="cmdSentence2">请联网看 GitHub 仓库 tony-apan/maozhishi-skills 最新版（别用旧记录），装齐贸知事全部 3 个技能并核对版本号。</span></span><button type="button" class="copy-btn ib-btn" data-copy-from="#cmdSentence2" data-done-text="已复制 ✓">复制说明句</button></div><div class="cmd-inline"><span class="cmd-prompt" aria-hidden="true">$</span><code id="cmdCommand2">npx skills add tony-apan/maozhishi-skills -g -y --all</code><button type="button" class="copy-btn ghost" data-copy-from="#cmdCommand2" data-done-text="已复制 ✓">复制命令</button></div><p style="margin:0;font-size:13.5px;">完整图文步骤与故障排查入口见 <a href="/setup/index.html">📖 分步指南 →</a></p></div></div></div>
+      <div class="step"><span class="num">02</span><div><h3>发给 AI，或终端直拉</h3><div class="step-body" style="grid-area:body;display:flex;flex-direction:column;gap:10px;margin-top:8px;"><div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px;"><span style="font-size:14px;color:var(--ink);"><strong>发给 AI：</strong><span id="cmdSentence2">请联网看 GitHub 仓库 tony-apan/maozhishi-skills 最新版（别用旧记录），装齐贸知事全部 3 个技能并核对版本号，装完后按 start-card.md 引导我选择开工方向。</span></span><button type="button" class="copy-btn ib-btn" data-copy-from="#cmdSentence2" data-done-text="已复制 ✓">复制说明句</button></div><div class="cmd-inline"><span class="cmd-prompt" aria-hidden="true">$</span><code id="cmdCommand2">npx skills add tony-apan/maozhishi-skills -g -y --all</code><button type="button" class="copy-btn ghost" data-copy-from="#cmdCommand2" data-done-text="已复制 ✓">复制命令</button></div><p style="margin:0;font-size:13.5px;">完整图文步骤与故障排查入口见 <a href="/setup/index.html">📖 分步指南 →</a></p></div></div></div>
       <div class="step"><span class="num">03</span><div><h3>装好再开工，按需连平台</h3><p>安装只是把技能说明放进本机目录，不会自动外发或扣点。装好后按 AI 简报点选方向，需要建站再开 <a href="https://www.allincms.com" target="_blank" rel="noopener">AllinCMS</a>，需要获客再连 <a href="https://laifa.xin" target="_blank" rel="noopener">来发信</a>。</p></div></div>
     </div>
     <details class="cmd-wrap">
       <summary>更多环境说明、权限与旧版入口</summary>
       <p class="note">权限与确认提示：拉取过程中 AI 助手或宿主可能弹出网址或命令确认，由你当场决定是否允许；实际拉取与识别结果取决于运行环境与网络条件。</p>
-      <p class="note">按需单装：仅需安装其中某一个技能时，将命令中的 --all 替换为 --skill &lt;技能标识&gt;（标识分别为 b2b_platforms、laicms_site_builder、laifaxin_leadgen；图文指南位于 <a href="/setup/index.html">/setup/index.html</a>，纯文本版位于 /doc/skill-setup.md）。</p>
+      <p class="note">按需单装：仅需安装其中某一个技能时，将命令中的 --all 替换为 --skill &lt;技能标识&gt;（标识分别为 b2b-platforms、laicms-site-builder、laifaxin-leadgen；图文指南位于 <a href="/setup/index.html">/setup/index.html</a>，纯文本版位于 /doc/skill-setup.md）。</p>
       <p class="note">无 npx 但有 git 的环境：可通过 git clone --depth 1 https://github.com/tony-apan/maozhishi-skills.git 获取公开仓库的明文目录，并按所用助手的目录规范存放对应子目录。</p>
       <p class="note">无终端环境：网页或移动端纯对话工具无法直接执行本地拉取；在浏览器查阅单个 SKILL.md 仅属于文本阅读，不等同于完整本地安装。</p>
       <p class="note">其他入口与救援：独立官方来发信 Agent 客户端位于 <a href="https://github.com/tony-apan/laifaxin-agent" target="_blank" rel="noopener">tony-apan/laifaxin-agent</a>（配套登记站 <code>agent.laifa.xin/client-registry.html</code>）；历史未版本化旧 zip 入口已退役，站内 <code>.well-known/agent-skills/</code> 仅保留当前版本带校验归档。安全拦截排查见 /help/safety-block/index.html，环境救援见 /laifaxin/rescue/index.html，技术支持邮箱 help@zhijixinxi.com。</p>
@@ -563,7 +563,7 @@
   </section>
 
   <footer>
-    <span>贸知事 AI 工作技能仓 v2.0.13</span>
+    <span>贸知事 AI 工作技能仓 v2.0.14</span>
     <span>运营：南京知机信息科技有限公司</span>
     <span><a href="https://github.com/tony-apan/maozhishi-skills" target="_blank" rel="noopener">GitHub</a></span>
   </footer>
@@ -710,7 +710,7 @@
   </div>
   <div class="sm-body">
     <ul>
-      <li><strong>纯文档公开仓：</strong>贸知事公开技能托管于 GitHub 公开仓库（<code>tony-apan/maozhishi-skills</code>，三个纯 Markdown 文档技能，不含可执行脚本；当前版本以仓库为准）。具备所需工具、网络访问及目录权限的环境可直接以明文目录一次拉取全部三个技能（安装后标识为 <code>b2b_platforms</code>、<code>laicms_site_builder</code>、<code>laifaxin_leadgen</code>），无需经过官网说明中转，旧版双源核对口径不再作为前置条件；实际落盘与宿主识别情况分别核实。</li>
+      <li><strong>纯文档公开仓：</strong>贸知事公开技能托管于 GitHub 公开仓库（<code>tony-apan/maozhishi-skills</code>，三个纯 Markdown 文档技能，不含可执行脚本；当前版本以仓库为准）。具备所需工具、网络访问及目录权限的环境可直接以明文目录一次拉取全部三个技能（安装后标识为 <code>b2b-platforms</code>、<code>laicms-site-builder</code>、<code>laifaxin-leadgen</code>），无需经过官网说明中转，旧版双源核对口径不再作为前置条件；实际落盘与宿主识别情况分别核实。</li>
       <li><strong>操作与授权独立：</strong>文件落盘与后续业务启用、平台授权及数据备份相互独立；面向用户的分步操作说明位于 <a href="/setup/index.html">/setup/index.html</a>（纯文本版 <a href="/doc/skill-setup.md">/doc/skill-setup.md</a>），面向 AI 的安全边界与事实说明位于 <code>https://skill.maozhishi.com/cli-setup.md</code>。</li>
       <li><strong>被拦截时的处理边界：</strong>仅当最新拒绝明确属于历史官网来源拦截或旧双源约束（而非当前内容／执行安全硬拒或原因不明）、且宿主明确允许对用户亲手上传的文件做纯文件级比对放置时，才可由用户浏览器从 GitHub Release 页面下载官方源码包直传安装；否则须停办并联系客服（详见 <a href="/help/safety-block/index.html">被拦截排查</a>）。</li>
       <li><strong>归档说明：</strong>历史未版本化旧 zip 入口已退役，站内 <code>.well-known/agent-skills/</code> 仅保留当前版本带 SHA-256 校验的技能归档。</li>
